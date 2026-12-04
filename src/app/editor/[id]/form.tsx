@@ -5,6 +5,7 @@ import {
   EyeIcon,
   EyeOffIcon,
   GlobeIcon,
+  ImageIcon,
   Loader2Icon,
   LockIcon,
   PlusIcon,
@@ -73,6 +74,8 @@ const Form = (props: FormProps) => {
   const { post, isAdmin = true } = props
   const [title, setTitle] = useState(post.title)
   const [description, setDescription] = useState(post.description)
+  const [banner, setBanner] = useState(post.banner ?? '')
+  const [bannerError, setBannerError] = useState(false)
   const [content, setContent] = useState(post.content)
   const [tags, setTags] = useState<string[]>(post.tags)
   const [tagInput, setTagInput] = useState('')
@@ -81,6 +84,7 @@ const Form = (props: FormProps) => {
   const [savedSnapshot, setSavedSnapshot] = useState(() => ({
     title: post.title,
     description: post.description ?? '',
+    banner: post.banner ?? '',
     content: post.content,
     tags: post.tags
   }))
@@ -99,10 +103,12 @@ const Form = (props: FormProps) => {
         return
       }
       const nextDescription = input.description === undefined ? description : input.description
+      const nextBanner = input.banner === undefined ? banner : (input.banner ?? '')
       const nextContent = input.content === undefined ? content : input.content
       setSavedSnapshot({
         title: input.title ?? title,
         description: nextDescription ?? '',
+        banner: nextBanner,
         content: nextContent,
         tags: input.tags ?? tags
       })
@@ -124,6 +130,7 @@ const Form = (props: FormProps) => {
       const validationErrorMessage =
         error.validationErrors?.title?.[0] ??
         error.validationErrors?.description?.[0] ??
+        error.validationErrors?.banner?.[0] ??
         error.validationErrors?.content?.[0] ??
         error.validationErrors?.tags?.[0] ??
         (error.validationErrors ? Object.values(error.validationErrors).flat()[0] : undefined)
@@ -136,9 +143,10 @@ const Form = (props: FormProps) => {
     () =>
       title !== savedSnapshot.title ||
       (description ?? '') !== savedSnapshot.description ||
+      banner.trim() !== savedSnapshot.banner ||
       content !== savedSnapshot.content ||
       JSON.stringify(tags) !== JSON.stringify(savedSnapshot.tags),
-    [title, description, content, tags, savedSnapshot]
+    [title, description, banner, content, tags, savedSnapshot]
   )
 
   const handleAddTag = (tagToAdd: string) => {
@@ -182,6 +190,7 @@ const Form = (props: FormProps) => {
         title: trimmedTitle || undefined,
         content,
         description,
+        banner: banner.trim() || null,
         tags,
         ...(isAdmin ? { published } : {})
       })
@@ -215,7 +224,7 @@ const Form = (props: FormProps) => {
     globalThis.addEventListener('keydown', handleKeyDown)
     return () => globalThis.removeEventListener('keydown', handleKeyDown)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- re-bind only when executing state changes
-  }, [action.isExecuting, isPublished, isAdmin, title, description, content, tags])
+  }, [action.isExecuting, isPublished, isAdmin, title, description, banner, content, tags])
 
   return (
     <div className='relative z-10 w-full'>
@@ -377,6 +386,61 @@ const Form = (props: FormProps) => {
                 className='text-muted-foreground resize-none border-0 bg-transparent px-0 text-sm leading-relaxed shadow-none focus-visible:border-0 focus-visible:ring-0'
                 aria-label='Post description'
               />
+            </div>
+
+            {/* Banner Image */}
+            <div className='border-border/70 space-y-2.5 border-t border-dashed pt-4'>
+              <div className='flex items-center justify-between gap-2'>
+                <Label
+                  htmlFor='banner'
+                  className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-widest uppercase'
+                >
+                  <ImageIcon className='size-3' aria-hidden />
+                  Banner Image (optional)
+                </Label>
+                {banner.trim() && (
+                  <button
+                    type='button'
+                    onClick={() => {
+                      setBanner('')
+                      setBannerError(false)
+                    }}
+                    className='text-muted-foreground hover:text-destructive inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] tracking-wider uppercase transition-colors'
+                  >
+                    <XIcon className='size-3' aria-hidden />
+                    Remove
+                  </button>
+                )}
+              </div>
+              <Input
+                id='banner'
+                type='text'
+                placeholder='https://example.com/banner.jpg or /images/cover.png'
+                value={banner}
+                maxLength={500}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                  setBanner(e.target.value)
+                  setBannerError(false)
+                }}
+                className='h-8 font-mono text-xs'
+                aria-label='Post banner image URL'
+              />
+              {banner.trim() && !bannerError && (
+                <div className='border-border bg-muted/10 relative h-44 w-full max-w-2xl overflow-hidden border sm:h-52'>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary user-supplied URL preview */}
+                  <img
+                    src={banner.trim()}
+                    alt='Post banner preview'
+                    className='size-full object-contain'
+                    onError={() => setBannerError(true)}
+                  />
+                </div>
+              )}
+              {banner.trim() && bannerError && (
+                <p className='text-destructive font-mono text-[11px]'>
+                  Unable to load banner preview. Verify the URL or path is accessible.
+                </p>
+              )}
             </div>
           </div>
 

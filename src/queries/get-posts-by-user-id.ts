@@ -11,6 +11,7 @@ export const getPostsByUserId = async (userId: string) => {
       id: true,
       title: true,
       description: true,
+      banner: true,
       published: true,
       createdAt: true,
       views: true,

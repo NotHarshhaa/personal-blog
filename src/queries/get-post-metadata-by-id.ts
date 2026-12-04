@@ -9,6 +9,7 @@ export const getPostMetadataById = async (id: string) => {
     columns: {
       title: true,
       description: true,
+      banner: true,
       authorId: true,
       updatedAt: true,
       createdAt: true,

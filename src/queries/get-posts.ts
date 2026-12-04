@@ -11,6 +11,7 @@ export const getPosts = async () => {
       id: true,
       title: true,
       description: true,
+      banner: true,
       createdAt: true,
       published: true,
       views: true,

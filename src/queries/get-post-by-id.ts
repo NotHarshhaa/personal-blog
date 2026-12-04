@@ -11,6 +11,7 @@ export const getPostById = async (id: string) => {
       id: true,
       title: true,
       description: true,
+      banner: true,
       content: true,
       createdAt: true,
       updatedAt: true,

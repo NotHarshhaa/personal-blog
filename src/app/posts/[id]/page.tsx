@@ -34,6 +34,11 @@ import { formatPostDate } from '@/utils/format-post-date'
 
 import LikeButton from './like-button'
 
+const resolveBannerUrl = (banner: string | null | undefined, fallback: string): string => {
+  if (!banner) return fallback
+  return banner.startsWith('/') ? `${SITE_URL}${banner}` : banner
+}
+
 const getTechnicalDepth = (minutes: number): string => {
   if (minutes <= 3) return 'QUICK GUIDE'
   if (minutes <= 7) return 'TUTORIAL'
@@ -60,7 +65,10 @@ export const generateMetadata = async (props: PostPageProps): Promise<Metadata> 
     : ''
   const tagsQuery =
     post.tags.length > 0 ? `&tags=${encodeURIComponent(post.tags.slice(0, 4).join(','))}` : ''
-  const ogImageUrl = `${SITE_URL}/api/og?title=${encodeURIComponent(post.title)}${descriptionQuery}${tagsQuery}`
+  const ogImageUrl = resolveBannerUrl(
+    post.banner,
+    `${SITE_URL}/api/og?title=${encodeURIComponent(post.title)}${descriptionQuery}${tagsQuery}`
+  )
 
   return {
     title: post.title,
@@ -105,6 +113,7 @@ const PostPage = async (props: PostPageProps) => {
   const {
     title,
     description,
+    banner,
     content,
     createdAt,
     updatedAt,
@@ -126,12 +135,17 @@ const PostPage = async (props: PostPageProps) => {
   const strippedContent = content ? content.replaceAll(/<[^>]*>?/g, ' ') : ''
   const wordCount = strippedContent.split(/\s+/).filter(Boolean).length
 
+  const bannerImageUrl = resolveBannerUrl(
+    banner,
+    `${SITE_URL}/api/og?title=${encodeURIComponent(title)}`
+  )
+
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: title,
     description: description,
-    image: `${SITE_URL}/api/og?title=${encodeURIComponent(title)}`,
+    image: bannerImageUrl,
     datePublished: createdAt.toISOString(),
     dateModified: updatedAt.toISOString(),
     author: {
@@ -276,6 +290,18 @@ const PostPage = async (props: PostPageProps) => {
                   </li>
                 ))}
               </ul>
+            )}
+
+            {/* Compact Banner */}
+            {banner && (
+              <div className='border-border bg-muted/10 mx-auto w-full max-w-2xl overflow-hidden border'>
+                {/* eslint-disable-next-line @next/next/no-img-element -- supports arbitrary external URLs and local paths */}
+                <img
+                  src={banner}
+                  alt={title}
+                  className='block h-auto max-h-[340px] w-full object-contain'
+                />
+              </div>
             )}
           </FrameBody>
         </Frame>

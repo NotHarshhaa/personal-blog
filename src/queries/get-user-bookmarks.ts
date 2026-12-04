@@ -14,6 +14,7 @@ export const getUserBookmarks = async (userId: string) => {
           id: true,
           title: true,
           description: true,
+          banner: true,
           createdAt: true,
           published: true,
           visibility: true,

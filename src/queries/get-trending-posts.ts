@@ -14,6 +14,7 @@ export const getTrendingPosts = async (limit = 5) => {
       id: true,
       title: true,
       description: true,
+      banner: true,
       createdAt: true,
       published: true,
       views: true,

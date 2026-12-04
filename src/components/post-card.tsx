@@ -17,6 +17,7 @@ import UserAvatar from './user-avatar'
 
 export type PostCardProps = {
   post: Pick<Post, 'id' | 'title' | 'description' | 'published' | 'createdAt' | 'views'> & {
+    banner?: string | null
     tags?: string[]
     likes: Array<Pick<Like, 'id'> & { userId?: string }>
     likeCount: number
@@ -250,7 +251,17 @@ const PostCardFooter = ({
 
 const PostCard = memo((props: PostCardProps) => {
   const { post, user, showAuthor = true, activeTag, featured = false, onTagClick } = props
-  const { id, title, description, published, createdAt, likeCount, views, user: author } = post
+  const {
+    id,
+    title,
+    description,
+    banner,
+    published,
+    createdAt,
+    likeCount,
+    views,
+    user: author
+  } = post
   const router = useRouter()
 
   const href = `/${published ? 'posts' : 'editor'}/${id}`
@@ -292,6 +303,23 @@ const PostCard = memo((props: PostCardProps) => {
         isNew={isNew}
         readTime={readTime}
       />
+
+      {banner && (
+        <Link
+          href={href}
+          tabIndex={-1}
+          aria-hidden
+          className='border-border bg-muted/10 relative block h-40 w-full overflow-hidden border-b sm:h-44'
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- supports arbitrary external URLs and local paths */}
+          <img
+            src={banner}
+            alt=''
+            className='size-full object-contain p-1 transition-transform duration-300 ease-out group-hover/card:scale-[1.02]'
+            loading='lazy'
+          />
+        </Link>
+      )}
 
       {/* Main Content Area */}
       <div className={cn('flex flex-1 flex-col', featured ? 'p-5 sm:p-6' : 'p-5')}>

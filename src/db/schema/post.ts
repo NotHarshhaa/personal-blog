@@ -42,6 +42,7 @@ export const posts = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     title: text('title').notNull(),
     description: text('description'),
+    banner: text('banner'),
     content: text('content'),
     published: boolean('published').notNull().default(false),
     views: integer('views').notNull().default(0),

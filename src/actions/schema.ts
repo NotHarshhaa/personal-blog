@@ -31,7 +31,7 @@ const httpUrlSchema = z
     }
   }, 'URL must use http:// or https://')
 
-const avatarImageSchema = z
+const imagePathOrUrlSchema = z
   .string()
   .trim()
   .max(500, 'Image URL is too long')
@@ -44,7 +44,7 @@ const avatarImageSchema = z
     } catch {
       return false
     }
-  }, 'Avatar must be an http(s) URL or relative path')
+  }, 'Must be an http(s) URL or relative path')
 
 export const toggleBookmarkSchema = z.object({
   postId: z.string(),
@@ -61,6 +61,13 @@ export const updatePostSchema = z.object({
     .optional(),
   content: z.string().nullable().optional(),
   description: z.string().nullable().optional(),
+  banner: imagePathOrUrlSchema
+    .nullable()
+    .optional()
+    .transform((val) => {
+      if (!val) return null
+      return val
+    }),
   published: z.boolean().optional(),
   visibility: z.nativeEnum(Visibility).optional(),
   tags: z.array(z.string().trim().min(1).max(50)).max(20).optional()
@@ -68,7 +75,7 @@ export const updatePostSchema = z.object({
 
 export const updateUserSchema = z.object({
   name: z.string().trim().min(1, 'Name cannot be empty').max(100),
-  image: avatarImageSchema,
+  image: imagePathOrUrlSchema,
   bio: z.string().trim().max(500, 'Bio cannot exceed 500 characters'),
   github: httpUrlSchema.optional().or(z.literal('')),
   twitter: httpUrlSchema.optional().or(z.literal('')),
