@@ -171,13 +171,13 @@ export const TableMenu = ({ editor }: TableMenuProps) => {
                 <span>
                   {size} × {size} table
                   {size === 3 && (
-                    <span className='text-muted-foreground ml-auto text-[10px]'>with header</span>
+                    <span className='text-muted-foreground ml-auto text-3xs'>with header</span>
                   )}
                 </span>
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator />
-            <div className='text-muted-foreground flex items-center gap-1.5 px-2 py-1.5 text-[10px]'>
+            <div className='text-muted-foreground flex items-center gap-1.5 px-2 py-1.5 text-3xs'>
               <SplitSquareHorizontalIcon className='size-3 shrink-0' aria-hidden />
               <span>Tip: select multiple cells to merge them</span>
             </div>

@@ -222,7 +222,7 @@ export const extensions: AnyExtension[] = [
     defaultLanguage: 'plaintext',
     HTMLAttributes: {
       class:
-        'not-prose code-block-blueprint relative my-6 w-full border border-border bg-card font-mono text-[13px]'
+        'not-prose code-block-blueprint relative my-6 w-full border border-border bg-card font-mono text-13'
     },
     languageClassPrefix: 'language-'
   }),

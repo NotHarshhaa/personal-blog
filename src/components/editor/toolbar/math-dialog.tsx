@@ -131,7 +131,7 @@ export const MathDialog = ({ editor }: MathDialogProps) => {
               <Label htmlFor='display-mode' className='cursor-pointer text-xs font-medium'>
                 Centered Block Equation
               </Label>
-              <p className='text-muted-foreground text-[11px]'>
+              <p className='text-muted-foreground text-2xs'>
                 Render formula as a standalone centered block ($$) instead of inline ($)
               </p>
             </div>

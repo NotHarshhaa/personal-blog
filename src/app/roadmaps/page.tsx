@@ -136,7 +136,7 @@ const RoadmapsPage = async () => {
       {/* HEADER HERO */}
       <Frame as='header'>
         <FrameHeader label='CURRICULUM // ENGINEERING SYLLABUS'>
-          <div className='text-muted-foreground flex items-center gap-2 font-mono text-[10px]'>
+          <div className='text-muted-foreground flex items-center gap-2 font-mono text-3xs'>
             <span className='border-border bg-muted/40 inline-flex items-center gap-1.5 border px-2 py-0.5'>
               <span className='bg-success size-1.5 rounded-full' />
               <span>{tracks.length} PRODUCTION TRACKS ACTIVE</span>
@@ -202,7 +202,7 @@ const RoadmapsPage = async () => {
               <Frame key={track.id} className='relative'>
                 <FrameHeader label={`TRACK // ${String(trackIdx + 1).padStart(2, '0')}`}>
                   <div className='text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-xs sm:gap-3'>
-                    <span className='border-border/80 bg-muted/40 text-foreground border px-2 py-0.5 text-[10px] font-semibold'>
+                    <span className='border-border/80 bg-muted/40 text-foreground border px-2 py-0.5 text-3xs font-semibold'>
                       {track.difficulty}
                     </span>
                     <span>{track.posts.length} MODULES</span>
@@ -226,7 +226,7 @@ const RoadmapsPage = async () => {
 
                   {/* Competencies Checklist */}
                   <div className='space-y-2.5'>
-                    <p className='text-muted-foreground font-mono text-[10px] font-bold tracking-widest uppercase'>
+                    <p className='text-muted-foreground font-mono text-3xs font-bold tracking-widest uppercase'>
                       {'// CORE COMPETENCIES COVERED IN THIS TRACK:'}
                     </p>
                     <div className='grid gap-2 sm:grid-cols-2'>
@@ -245,10 +245,10 @@ const RoadmapsPage = async () => {
                   {/* Sequential Architecture Pipeline Nodes */}
                   <div className='space-y-3 pt-2'>
                     <div className='flex items-center justify-between'>
-                      <p className='text-muted-foreground font-mono text-[10px] font-bold tracking-widest uppercase'>
+                      <p className='text-muted-foreground font-mono text-3xs font-bold tracking-widest uppercase'>
                         {'// SEQUENTIAL MODULE PIPELINE'}
                       </p>
-                      <span className='text-muted-foreground font-mono text-[11px]'>
+                      <span className='text-muted-foreground font-mono text-2xs'>
                         READ IN ORDER
                       </span>
                     </div>
@@ -277,7 +277,7 @@ const RoadmapsPage = async () => {
                                 </div>
 
                                 <div className='min-w-0 flex-1 space-y-1'>
-                                  <div className='text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-[10px]'>
+                                  <div className='text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-3xs'>
                                     <span className='text-foreground font-semibold'>
                                       {phaseName}
                                     </span>
@@ -329,7 +329,7 @@ const RoadmapsPage = async () => {
       <section aria-labelledby='lab-heading'>
         <Frame>
           <FrameHeader label='EXECUTION LAB // RECOMMENDED LOCAL TOOLING'>
-            <div className='text-muted-foreground flex items-center gap-2 font-mono text-[10px]'>
+            <div className='text-muted-foreground flex items-center gap-2 font-mono text-3xs'>
               <span>ZERO-COST TESTING LABS</span>
             </div>
           </FrameHeader>
@@ -350,11 +350,11 @@ const RoadmapsPage = async () => {
                   <LayersIcon className='text-foreground size-4' />
                   <span>KIND / K3D</span>
                 </div>
-                <p className='text-muted-foreground text-[11px] leading-relaxed'>
+                <p className='text-muted-foreground text-2xs leading-relaxed'>
                   Run multi-node Kubernetes clusters inside Docker containers in seconds. Supports
                   Cilium eBPF installation.
                 </p>
-                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-[10px]'>
+                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-3xs'>
                   <code>kind create cluster --config k8s.yaml</code>
                 </div>
               </div>
@@ -364,11 +364,11 @@ const RoadmapsPage = async () => {
                   <FileCodeIcon className='text-foreground size-4' />
                   <span>LOCALSTACK</span>
                 </div>
-                <p className='text-muted-foreground text-[11px] leading-relaxed'>
+                <p className='text-muted-foreground text-2xs leading-relaxed'>
                   Emulate AWS services (S3, SQS, IAM, DynamoDB, VPC) locally on your laptop without
                   AWS credentials or charges.
                 </p>
-                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-[10px]'>
+                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-3xs'>
                   <code>docker run -p 4566:4566 localstack</code>
                 </div>
               </div>
@@ -378,11 +378,11 @@ const RoadmapsPage = async () => {
                   <CpuIcon className='text-foreground size-4' />
                   <span>OLLAMA / vLLM</span>
                 </div>
-                <p className='text-muted-foreground text-[11px] leading-relaxed'>
+                <p className='text-muted-foreground text-2xs leading-relaxed'>
                   Benchmark OpenAI-compatible model serving APIs locally with quantized weights
                   (Q4/AWQ) on consumer GPUs or Apple Silicon.
                 </p>
-                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-[10px]'>
+                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-3xs'>
                   <code>vllm serve meta-llama/Llama-3-8B</code>
                 </div>
               </div>

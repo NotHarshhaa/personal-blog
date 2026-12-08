@@ -105,7 +105,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
         value={filename}
         placeholder='filename (e.g. main.tf, deployment.yaml)'
         onChange={(e) => updateAttributes({ filename: e.target.value })}
-        className='border-border bg-background text-foreground placeholder:text-muted-foreground/50 focus:border-foreground h-6 w-44 border px-2 font-mono text-[11px] outline-none'
+        className='border-border bg-background text-foreground placeholder:text-muted-foreground/50 focus:border-foreground h-6 w-44 border px-2 font-mono text-2xs outline-none'
       />
     )
 
@@ -120,7 +120,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
               contentEditable={false}
               value={currentLanguage}
               onChange={(e) => updateAttributes({ language: e.target.value })}
-              className='border-border bg-background text-foreground hover:border-foreground focus:border-foreground h-6 cursor-pointer border px-2 font-mono text-[11px] font-medium transition-colors outline-none'
+              className='border-border bg-background text-foreground hover:border-foreground focus:border-foreground h-6 cursor-pointer border px-2 font-mono text-2xs font-medium transition-colors outline-none'
             >
               {LANGUAGES.map((lang) => (
                 <option key={lang.value} value={lang.value}>
@@ -141,7 +141,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
                 updateAttributes({ showLineNumbers: next })
               }}
               className={cn(
-                'inline-flex cursor-pointer items-center gap-1.5 border px-2 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors active:translate-y-px',
+                'inline-flex cursor-pointer items-center gap-1.5 border px-2 py-1 font-mono text-2xs tracking-wider uppercase transition-colors active:translate-y-px',
                 showLineNumbers
                   ? 'border-foreground bg-foreground text-background'
                   : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
@@ -157,7 +157,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
             <button
               type='button'
               onClick={handleCopy}
-              className='border-border bg-background text-muted-foreground hover:border-foreground hover:bg-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider uppercase transition-colors active:translate-y-px'
+              className='border-border bg-background text-muted-foreground hover:border-foreground hover:bg-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 font-mono text-2xs font-medium tracking-wider uppercase transition-colors active:translate-y-px'
               title='Copy code to clipboard'
             >
               {copied ? (
@@ -190,7 +190,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
 
           <pre
             className={cn(
-              'selection:bg-foreground selection:text-background w-full max-w-full overflow-x-auto p-3.5 font-mono text-[13px] leading-relaxed break-normal whitespace-pre',
+              'selection:bg-foreground selection:text-background w-full max-w-full overflow-x-auto p-3.5 font-mono text-13 leading-relaxed break-normal whitespace-pre',
               isDiff && 'bg-background/40',
               showLineNumbers && 'pl-3'
             )}
@@ -214,7 +214,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
     >
       <CornerBrackets className='size-2 opacity-60' />
       {/* Title row */}
-      <figcaption className='border-border bg-muted/35 text-muted-foreground flex items-center gap-2 border-b py-2 pr-12 pl-3 font-mono text-[11px] tracking-wider uppercase select-none'>
+      <figcaption className='border-border bg-muted/35 text-muted-foreground flex items-center gap-2 border-b py-2 pr-12 pl-3 font-mono text-2xs tracking-wider uppercase select-none'>
         {languageIcon}
         <span className='text-foreground font-semibold'>{selectedLanguageLabel}</span>
         {filename && (
@@ -226,7 +226,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
           </>
         )}
         {hasCustomizations && (
-          <span className='border-foreground/30 bg-foreground/10 py-0.2 text-foreground mr-1 ml-auto border px-1.5 font-mono text-[9px] font-medium normal-case'>
+          <span className='border-foreground/30 bg-foreground/10 py-0.2 text-foreground mr-1 ml-auto border px-1.5 font-mono text-4xs font-medium normal-case'>
             Parameters Injected
           </span>
         )}
@@ -237,7 +237,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
         {showLineNumbers && (
           <div
             aria-hidden
-            className='border-border bg-muted/60 text-muted-foreground/80 sticky left-0 z-[1] flex shrink-0 flex-col border-r px-3 text-right font-mono text-[13px] leading-relaxed select-none'
+            className='border-border bg-muted/60 text-muted-foreground/80 sticky left-0 z-[1] flex shrink-0 flex-col border-r px-3 text-right font-mono text-13 leading-relaxed select-none'
           >
             {Array.from({ length: lineCount }, (_, i) => (
               <span key={i}>{i + 1}</span>
@@ -247,7 +247,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
 
         <pre
           className={cn(
-            'selection:bg-foreground selection:text-background w-full max-w-full overflow-x-auto pr-4 font-mono text-[13px] leading-relaxed break-normal whitespace-pre',
+            'selection:bg-foreground selection:text-background w-full max-w-full overflow-x-auto pr-4 font-mono text-13 leading-relaxed break-normal whitespace-pre',
             showLineNumbers ? 'pl-3' : 'pl-4'
           )}
         >

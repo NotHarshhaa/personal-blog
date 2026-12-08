@@ -113,7 +113,7 @@ const SettingsForm = (props: SettingsFormProps) => {
 
       {/* Sticky save bar */}
       <div className='border-border bg-card/95 sticky top-0 z-10 flex items-center justify-between gap-3 border-b px-4 py-2.5 backdrop-blur-md'>
-        <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase'>
+        <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
           {isDirty ? (
             <>
               <span className='relative flex size-1.5'>
@@ -141,7 +141,7 @@ const SettingsForm = (props: SettingsFormProps) => {
         <form id='settings-form' className='space-y-0' onSubmit={form.handleSubmit(onSubmit)}>
           {/* 01: Identity */}
           <div className='space-y-5 p-5'>
-            <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-widest uppercase'>
+            <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
               {'// 01: Identity'}
             </p>
 
@@ -149,7 +149,7 @@ const SettingsForm = (props: SettingsFormProps) => {
               {/* Live preview card */}
               <div className='border-border bg-muted/20 relative w-full max-w-xs shrink-0 border p-4 md:w-56'>
                 <CornerBrackets className='size-2' />
-                <span className='bg-card text-muted-foreground absolute -top-2.5 right-2 px-1.5 font-mono text-[9px] tracking-widest uppercase'>
+                <span className='bg-card text-muted-foreground absolute -top-2.5 right-2 px-1.5 font-mono text-4xs tracking-widest uppercase'>
                   Live preview
                 </span>
                 <div className='flex flex-col items-center gap-3'>
@@ -229,7 +229,7 @@ const SettingsForm = (props: SettingsFormProps) => {
 
           {/* 02: Social links */}
           <div className='space-y-5 p-5'>
-            <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-widest uppercase'>
+            <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
               {'// 02: Social links'}
             </p>
 
@@ -307,7 +307,7 @@ const SettingsForm = (props: SettingsFormProps) => {
 
           {/* 03: Appearance */}
           <div className='space-y-4 p-5'>
-            <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-widest uppercase'>
+            <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
               {'// 03: Appearance'}
             </p>
 

@@ -83,7 +83,7 @@ const Danger = () => {
         </div>
 
         <div className='border-border bg-muted/30 border p-4 text-sm sm:p-5'>
-          <div className='text-muted-foreground mb-3 flex items-center gap-2 font-mono text-[10px] font-semibold tracking-widest uppercase'>
+          <div className='text-muted-foreground mb-3 flex items-center gap-2 font-mono text-3xs font-semibold tracking-widest uppercase'>
             <AlertTriangle className='size-3.5' aria-hidden />
             What will be deleted
           </div>

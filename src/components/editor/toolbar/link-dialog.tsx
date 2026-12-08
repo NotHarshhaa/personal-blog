@@ -140,14 +140,14 @@ export const LinkDialog = ({ editor }: LinkDialogProps) => {
                 disabled={!isValid || isInputEmpty}
                 onClick={handleTestLink}
                 title='Open link in a new tab to test it'
-                className='h-9 shrink-0 cursor-pointer gap-1.5 px-2.5 font-mono text-[10px] tracking-wider uppercase'
+                className='h-9 shrink-0 cursor-pointer gap-1.5 px-2.5 font-mono text-3xs tracking-wider uppercase'
               >
                 <ExternalLinkIcon className='size-3.5' />
                 Test
               </Button>
             </div>
             {Boolean(url) && !isValid && (
-              <p className='text-destructive font-mono text-[11px]'>
+              <p className='text-destructive font-mono text-2xs'>
                 Must start with https://, http://, mailto:, /, or #
               </p>
             )}
@@ -158,7 +158,7 @@ export const LinkDialog = ({ editor }: LinkDialogProps) => {
               <Label htmlFor='link-new-tab' className='cursor-pointer text-sm font-medium'>
                 Open in new tab
               </Label>
-              <p className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
+              <p className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
                 target=&quot;_blank&quot;
               </p>
             </div>

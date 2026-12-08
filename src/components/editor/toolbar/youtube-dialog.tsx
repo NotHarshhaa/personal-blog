@@ -115,7 +115,7 @@ export const YoutubeDialog = ({ editor }: YoutubeDialogProps) => {
                 <Label htmlFor='yt-controls' className='cursor-pointer text-sm font-medium'>
                   Show player controls
                 </Label>
-                <p className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
+                <p className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
                   play / volume / fullscreen bar
                 </p>
               </div>
@@ -131,7 +131,7 @@ export const YoutubeDialog = ({ editor }: YoutubeDialogProps) => {
                 <Label htmlFor='yt-nocookie' className='cursor-pointer text-sm font-medium'>
                   Privacy-enhanced mode
                 </Label>
-                <p className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
+                <p className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
                   youtube-nocookie.com embed
                 </p>
               </div>

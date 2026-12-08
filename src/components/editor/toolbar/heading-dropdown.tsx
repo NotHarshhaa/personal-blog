@@ -54,7 +54,7 @@ const HEADING_OPTIONS = [
   {
     level: 6,
     label: 'Heading 6',
-    previewClass: 'text-[11px] font-medium uppercase tracking-widest',
+    previewClass: 'text-2xs font-medium uppercase tracking-widest',
     shortcut: 'Ctrl+Alt+6'
   }
 ] as const
@@ -106,13 +106,13 @@ export const HeadingDropdown = ({ editor }: HeadingDropdownProps) => {
               <span className={cn('min-w-0 flex-1 truncate', option.previewClass)}>
                 {option.label}
               </span>
-              <span className='text-muted-foreground ml-auto shrink-0 text-[10px]'>
+              <span className='text-muted-foreground ml-auto shrink-0 text-3xs'>
                 {option.shortcut}
               </span>
             </DropdownMenuItem>
           )
         })}
-        <div className='border-border text-muted-foreground flex items-center gap-1.5 border-t px-2 py-1.5 text-[10px]'>
+        <div className='border-border text-muted-foreground flex items-center gap-1.5 border-t px-2 py-1.5 text-3xs'>
           <PilcrowIcon className='size-3 shrink-0' aria-hidden />
           <span>Levels 5-6 render as small caps labels</span>
         </div>

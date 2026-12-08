@@ -265,7 +265,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
               <button
                 type='button'
                 onClick={handleClearAllFilters}
-                className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-px text-[9px] font-semibold transition-colors'
+                className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-px text-4xs font-semibold transition-colors'
                 aria-label='Clear all filters'
               >
                 <X className='size-2.5' aria-hidden />
@@ -293,7 +293,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
                   type='button'
                   onClick={() => setActiveCategory(tab.id)}
                   className={cn(
-                    'cursor-pointer border px-2.5 py-1 font-mono text-[11px] tracking-wider uppercase transition-[color,background-color,border-color] duration-150',
+                    'cursor-pointer border px-2.5 py-1 font-mono text-2xs tracking-wider uppercase transition-[color,background-color,border-color] duration-150',
                     isTabActive
                       ? 'border-foreground bg-foreground text-background font-semibold'
                       : 'border-border bg-background text-muted-foreground hover:border-border-strong hover:text-foreground'
@@ -339,7 +339,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
                     type='button'
                     onClick={() => setSortBy(option.value)}
                     className={cn(
-                      'focus-visible:ring-foreground/50 inline-flex h-8 cursor-pointer items-center gap-1 border px-2 font-mono text-[10px] tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
+                      'focus-visible:ring-foreground/50 inline-flex h-8 cursor-pointer items-center gap-1 border px-2 font-mono text-3xs tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
                       isActive
                         ? 'border-foreground bg-foreground text-background font-semibold'
                         : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
@@ -362,7 +362,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
             type='button'
             onClick={() => handleSelectTag(null)}
             className={cn(
-              'group focus-visible:ring-foreground/50 inline-flex cursor-pointer items-center gap-1 border px-2.5 py-0.5 font-mono text-[11px] tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
+              'group focus-visible:ring-foreground/50 inline-flex cursor-pointer items-center gap-1 border px-2.5 py-0.5 font-mono text-2xs tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
               selectedTag
                 ? 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
                 : 'border-foreground bg-foreground text-background font-semibold'
@@ -370,7 +370,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
             aria-pressed={!selectedTag}
           >
             <span>All</span>
-            <span className='text-[10px] opacity-80'>[{posts.length}]</span>
+            <span className='text-3xs opacity-80'>[{posts.length}]</span>
           </button>
 
           {tagsToShow.map((topic) => {
@@ -383,7 +383,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
                 type='button'
                 onClick={() => (isSelected ? handleSelectTag(null) : handleSelectTag(topic))}
                 className={cn(
-                  'group focus-visible:ring-foreground/50 inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-[11px] tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
+                  'group focus-visible:ring-foreground/50 inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-2xs tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
                   isSelected
                     ? 'border-foreground bg-foreground text-background font-semibold'
                     : 'border-border bg-background text-muted-foreground hover:border-foreground hover:bg-muted/50 hover:text-foreground'
@@ -402,7 +402,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
                 {count > 0 && (
                   <span
                     className={cn(
-                      'text-[10px]',
+                      'text-3xs',
                       isSelected ? 'text-background/85 font-bold' : 'text-muted-foreground'
                     )}
                   >
@@ -420,7 +420,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
             <button
               type='button'
               onClick={() => setShowAllTags((v) => !v)}
-              className='border-border text-muted-foreground hover:border-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border border-dashed px-2 py-0.5 font-mono text-[11px] tracking-wider uppercase transition-colors'
+              className='border-border text-muted-foreground hover:border-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border border-dashed px-2 py-0.5 font-mono text-2xs tracking-wider uppercase transition-colors'
               aria-expanded={expandedTags}
             >
               {expandedTags ? (
@@ -443,20 +443,20 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
       {hasActiveFilter && (
         <div className='border-border bg-muted/40 text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 font-mono text-xs sm:px-4'>
           <div className='flex flex-wrap items-center gap-2'>
-            <span className='text-foreground text-[10px] font-semibold tracking-widest uppercase'>
+            <span className='text-foreground text-3xs font-semibold tracking-widest uppercase'>
               ACTIVE FILTER:
             </span>
             {selectedTag && (
-              <span className='border-foreground bg-foreground text-background inline-flex items-center gap-1 border px-1.5 py-0.5 text-[10px] font-bold uppercase'>
+              <span className='border-foreground bg-foreground text-background inline-flex items-center gap-1 border px-1.5 py-0.5 text-3xs font-bold uppercase'>
                 #{selectedTag}
               </span>
             )}
             {searchQuery && (
-              <span className='border-border bg-background text-foreground inline-flex items-center gap-1 border px-1.5 py-0.5 text-[10px]'>
+              <span className='border-border bg-background text-foreground inline-flex items-center gap-1 border px-1.5 py-0.5 text-3xs'>
                 Keyword: &quot;{searchQuery}&quot;
               </span>
             )}
-            <span className='text-[10px]'>
+            <span className='text-3xs'>
               ({sortedPosts.length} {sortedPosts.length === 1 ? 'match' : 'matches'})
             </span>
           </div>
@@ -464,7 +464,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
           <button
             type='button'
             onClick={handleClearAllFilters}
-            className='text-foreground decoration-border hover:decoration-foreground inline-flex cursor-pointer items-center gap-1 text-[11px] underline'
+            className='text-foreground decoration-border hover:decoration-foreground inline-flex cursor-pointer items-center gap-1 text-2xs underline'
           >
             Clear filters
           </button>

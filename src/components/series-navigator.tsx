@@ -61,7 +61,7 @@ export const SeriesNavigator = ({
             <LayersIcon className="size-3.5 text-foreground" />
           </div>
           <div className="leading-tight">
-            <p className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+            <p className="font-mono text-3xs tracking-widest text-muted-foreground uppercase">
               Part of Track
             </p>
             <h2 className="text-sm font-semibold tracking-tight text-foreground">
@@ -71,13 +71,13 @@ export const SeriesNavigator = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="border border-border bg-background px-2 py-0.5 font-mono text-[11px] font-medium text-foreground">
+          <span className="border border-border bg-background px-2 py-0.5 font-mono text-2xs font-medium text-foreground">
             PART {currentOrder} OF {total}
           </span>
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="inline-flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-[11px] uppercase transition-colors hover:border-foreground hover:text-foreground cursor-pointer"
+            className="inline-flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-2xs uppercase transition-colors hover:border-foreground hover:text-foreground cursor-pointer"
             aria-expanded={isOpen}
             aria-label="Toggle series overview"
           >
@@ -95,7 +95,7 @@ export const SeriesNavigator = ({
       {/* Expandable Series Track Outline */}
       {isOpen && (
         <div className="border-b border-border bg-muted/10 p-3 sm:p-4">
-          <p className="mb-2.5 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+          <p className="mb-2.5 font-mono text-3xs tracking-widest text-muted-foreground uppercase">
             Track Roadmap ({total} Steps)
           </p>
           <ul className="space-y-1.5">
@@ -117,7 +117,7 @@ export const SeriesNavigator = ({
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={cn(
-                          'font-mono text-[10px]',
+                          'font-mono text-3xs',
                           isCurrent
                             ? 'text-background/80'
                             : 'text-muted-foreground'
@@ -130,7 +130,7 @@ export const SeriesNavigator = ({
 
                     <div className="flex shrink-0 items-center gap-1">
                       {isCurrent && (
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-background">
+                        <span className="font-mono text-3xs uppercase tracking-wider text-background">
                           Current
                         </span>
                       )}
@@ -154,12 +154,12 @@ export const SeriesNavigator = ({
             className="group inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeftIcon className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
-            <span className="font-mono text-[10px] uppercase">
+            <span className="font-mono text-3xs uppercase">
               Prev: {prevPost.title}
             </span>
           </Link>
         ) : (
-          <span className="font-mono text-[10px] text-muted-foreground/40 uppercase">
+          <span className="font-mono text-3xs text-muted-foreground/40 uppercase">
             First step in track
           </span>
         )}
@@ -169,13 +169,13 @@ export const SeriesNavigator = ({
             href={`/posts/${nextPost.id}`}
             className="group inline-flex items-center gap-2 text-right text-xs text-muted-foreground transition-colors hover:text-foreground sm:ml-auto"
           >
-            <span className="font-mono text-[10px] uppercase">
+            <span className="font-mono text-3xs uppercase">
               Next: {nextPost.title}
             </span>
             <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
         ) : (
-          <span className="font-mono text-[10px] text-muted-foreground/40 uppercase sm:ml-auto">
+          <span className="font-mono text-3xs text-muted-foreground/40 uppercase sm:ml-auto">
             Completed track
           </span>
         )}

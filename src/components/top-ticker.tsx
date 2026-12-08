@@ -6,7 +6,7 @@ export const TopTicker = () => {
   return (
     <aside
       aria-label='Announcement'
-      className='border-border bg-card/95 relative z-40 w-full overflow-hidden border-b py-1.5 font-mono text-[11px] tracking-wide backdrop-blur-xs select-none'
+      className='border-border bg-card/95 relative z-40 w-full overflow-hidden border-b py-1.5 font-mono text-2xs tracking-wide backdrop-blur-xs select-none'
     >
       <div className='mx-auto flex w-full max-w-[90rem] items-center justify-between px-4 sm:px-6 lg:px-8'>
         <div className='text-muted-foreground flex min-w-0 items-center gap-2 overflow-hidden'>
@@ -26,7 +26,7 @@ export const TopTicker = () => {
           </Link>
         </div>
 
-        <div className='text-muted-foreground hidden shrink-0 items-center gap-4 text-[10px] uppercase md:flex'>
+        <div className='text-muted-foreground hidden shrink-0 items-center gap-4 text-3xs uppercase md:flex'>
           <span>SYS.SEC: VERIFIED</span>
           <span className='text-border'>|</span>
           <span>LATENCY: &lt;14MS</span>

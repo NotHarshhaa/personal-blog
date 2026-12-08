@@ -210,7 +210,7 @@ const PostPage = async (props: PostPageProps) => {
           {tags.length > 0 && (
             <Link
               href={`/?tag=${encodeURIComponent(tags[0]!)}`}
-              className='border-border bg-background hover:border-foreground hover:text-foreground hidden items-center gap-1 border px-2 py-0.5 text-[11px] tracking-wider uppercase transition-colors sm:inline-flex'
+              className='border-border bg-background hover:border-foreground hover:text-foreground hidden items-center gap-1 border px-2 py-0.5 text-2xs tracking-wider uppercase transition-colors sm:inline-flex'
             >
               <span>Topic: #{tags[0]}</span>
             </Link>
@@ -224,7 +224,7 @@ const PostPage = async (props: PostPageProps) => {
             left={<span className='truncate'>DOC // {id.slice(0, 8)}</span>}
             right={
               <>
-                <span className='border-border bg-background/80 text-foreground inline-flex items-center gap-1 border px-1.5 py-px text-[8px] font-semibold'>
+                <span className='border-border bg-background/80 text-foreground inline-flex items-center gap-1 border px-1.5 py-px text-4xs font-semibold'>
                   <Sparkles className='size-2.5' aria-hidden />
                   {technicalDepth}
                 </span>
@@ -283,7 +283,7 @@ const PostPage = async (props: PostPageProps) => {
                   <li key={tag}>
                     <Link
                       href={`/?tag=${encodeURIComponent(tag)}`}
-                      className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2.5 py-1 font-mono text-[11px] tracking-wide uppercase transition-colors'
+                      className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2.5 py-1 font-mono text-2xs tracking-wide uppercase transition-colors'
                     >
                       #{tag}
                     </Link>
@@ -354,7 +354,7 @@ const PostPage = async (props: PostPageProps) => {
                       />
                     </Link>
                     <div className='min-w-0 space-y-0.5'>
-                      <p className='text-muted-foreground font-mono text-[10px] tracking-widest uppercase'>
+                      <p className='text-muted-foreground font-mono text-3xs tracking-widest uppercase'>
                         Written by
                       </p>
                       <Link
@@ -373,7 +373,7 @@ const PostPage = async (props: PostPageProps) => {
 
                   <Link
                     href={`/users/${author.id}`}
-                    className='border-border bg-background text-foreground hover:border-foreground inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors'
+                    className='border-border bg-background text-foreground hover:border-foreground inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-2xs tracking-wider uppercase transition-colors'
                   >
                     <span>View Profile</span>
                   </Link>
@@ -413,7 +413,7 @@ const PostPage = async (props: PostPageProps) => {
                 </div>
 
                 <div className='flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end'>
-                  <span className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
+                  <span className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
                     Share article:
                   </span>
                   <ShareButtons title={title} description={description ?? undefined} postId={id} />

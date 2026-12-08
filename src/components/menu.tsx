@@ -79,11 +79,11 @@ const Menu = ({ user }: MenuProps) => {
         <CornerBrackets />
         <div className='border-border bg-muted/40 border-b px-3.5 py-2 font-mono'>
           <div className='flex items-center justify-between'>
-            <span className='text-muted-foreground text-[10px] font-bold tracking-widest uppercase'>
+            <span className='text-muted-foreground text-3xs font-bold tracking-widest uppercase'>
               {'// User session'}
             </span>
             {role && (
-              <span className='border-border bg-foreground text-background border px-1.5 py-0.5 text-[9px] font-bold uppercase'>
+              <span className='border-border bg-foreground text-background border px-1.5 py-0.5 text-4xs font-bold uppercase'>
                 {role}
               </span>
             )}
@@ -100,7 +100,7 @@ const Menu = ({ user }: MenuProps) => {
             </Avatar>
             <div className='min-w-0 flex-1'>
               <p className='text-foreground truncate text-xs font-bold'>{name}</p>
-              <p className='text-muted-foreground truncate font-mono text-[10px]'>{email}</p>
+              <p className='text-muted-foreground truncate font-mono text-3xs'>{email}</p>
             </div>
           </div>
         </div>
@@ -170,7 +170,7 @@ const Menu = ({ user }: MenuProps) => {
           </DropdownMenuItem>
         </div>
 
-        <div className='border-border bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-3.5 py-2 font-mono text-[9px] tracking-widest uppercase'>
+        <div className='border-border bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-3.5 py-2 font-mono text-4xs tracking-widest uppercase'>
           <span className='inline-flex items-center gap-1.5'>
             <span className='bg-success size-1.5 animate-pulse rounded-full' aria-hidden />
             <span>Session active</span>

@@ -251,25 +251,25 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
       <div className='border-border bg-muted/40 flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2 select-none sm:px-4'>
         <div className='flex items-center gap-2'>
           <LayersIcon className='text-foreground size-3.5' />
-          <span className='text-foreground text-[11px] font-semibold tracking-wider uppercase'>
+          <span className='text-foreground text-2xs font-semibold tracking-wider uppercase'>
             Architecture Blueprint // System Topology
           </span>
           {caption && (
-            <span className='border-border bg-background py-0.2 text-muted-foreground hidden border px-1.5 text-[9px] sm:inline'>
+            <span className='border-border bg-background py-0.2 text-muted-foreground hidden border px-1.5 text-4xs sm:inline'>
               {caption}
             </span>
           )}
         </div>
 
         {/* Action Controls */}
-        <div className='flex items-center gap-1 text-[11px]'>
+        <div className='flex items-center gap-1 text-2xs'>
           {editor.isEditable && (
             <div className='border-border bg-background mr-2 flex items-center border'>
               <button
                 type='button'
                 onClick={() => setActiveTab('code')}
                 className={cn(
-                  'inline-flex items-center gap-1 px-2 py-0.5 text-[10px] transition-colors',
+                  'inline-flex items-center gap-1 px-2 py-0.5 text-3xs transition-colors',
                   activeTab === 'code'
                     ? 'bg-foreground text-background font-semibold'
                     : 'text-muted-foreground hover:text-foreground'
@@ -282,7 +282,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
                 type='button'
                 onClick={() => setActiveTab('preview')}
                 className={cn(
-                  'inline-flex items-center gap-1 px-2 py-0.5 text-[10px] transition-colors',
+                  'inline-flex items-center gap-1 px-2 py-0.5 text-3xs transition-colors',
                   activeTab === 'preview'
                     ? 'bg-foreground text-background font-semibold'
                     : 'text-muted-foreground hover:text-foreground'
@@ -305,7 +305,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
               >
                 <ZoomOutIcon className='size-3' />
               </button>
-              <span className='text-muted-foreground min-w-10 text-center text-[10px] font-medium'>
+              <span className='text-muted-foreground min-w-10 text-center text-3xs font-medium'>
                 {Math.round(scale * 100)}%
               </span>
               <button
@@ -344,7 +344,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
             type='button'
             onClick={handleCopySvg}
             title='Copy Clean SVG'
-            className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground hidden items-center gap-1 border px-1.5 py-0.5 text-[10px] transition-colors sm:inline-flex'
+            className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground hidden items-center gap-1 border px-1.5 py-0.5 text-3xs transition-colors sm:inline-flex'
           >
             {copiedSvg ? <CheckIcon className='text-foreground size-2.5' /> : null}
             <span>SVG</span>
@@ -369,7 +369,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
       {editor.isEditable && activeTab === 'code' && (
         <div className='space-y-3 p-3.5 sm:p-4'>
           <div className='flex flex-wrap items-center justify-between gap-2'>
-            <label htmlFor={textareaId} className='text-muted-foreground text-[11px] font-medium'>
+            <label htmlFor={textareaId} className='text-muted-foreground text-2xs font-medium'>
               Mermaid Diagram Code:
             </label>
             <div className='flex flex-wrap gap-1'>
@@ -378,7 +378,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
                   key={tmpl.label}
                   type='button'
                   onClick={() => updateAttributes({ code: tmpl.code })}
-                  className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground border px-2 py-0.5 text-[10px] transition-colors'
+                  className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground border px-2 py-0.5 text-3xs transition-colors'
                 >
                   +{tmpl.label}
                 </button>
@@ -396,7 +396,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
           />
 
           <div className='flex items-center gap-2'>
-            <label htmlFor={captionInputId} className='text-muted-foreground shrink-0 text-[11px]'>
+            <label htmlFor={captionInputId} className='text-muted-foreground shrink-0 text-2xs'>
               Caption:
             </label>
             <input
@@ -440,7 +440,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
               />
 
               {/* Floating pan instructions */}
-              <div className='border-border/80 bg-background/90 text-muted-foreground pointer-events-none absolute right-2 bottom-2 flex items-center gap-1 border px-1.5 py-0.5 text-[9px] opacity-70'>
+              <div className='border-border/80 bg-background/90 text-muted-foreground pointer-events-none absolute right-2 bottom-2 flex items-center gap-1 border px-1.5 py-0.5 text-4xs opacity-70'>
                 <MoveIcon className='size-2.5' />
                 <span>Drag to pan · + / - to zoom</span>
               </div>
@@ -451,7 +451,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
 
       {/* Footer Caption */}
       {caption && (
-        <div className='border-border bg-muted/20 text-muted-foreground border-t px-3 py-1.5 text-center font-mono text-[11px]'>
+        <div className='border-border bg-muted/20 text-muted-foreground border-t px-3 py-1.5 text-center font-mono text-2xs'>
           FIG // {caption}
         </div>
       )}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 
 import '@/styles/globals.css'
 
+import { GeistMono } from 'geist/font/mono'
 import { Instrument_Sans, Space_Grotesk } from 'next/font/google'
 
 import BottomBlur from '@/components/bottom-blur'
@@ -19,12 +20,14 @@ import Providers from './providers'
 
 const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  variable: '--font-instrument-sans'
+  variable: '--font-instrument-sans',
+  display: 'swap'
 })
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-space-grotesk'
+  variable: '--font-space-grotesk',
+  display: 'swap'
 })
 
 type RootLayoutProps = {
@@ -129,7 +132,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f6f5ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#14171f' }
+    { media: '(prefers-color-scheme: dark)', color: '#0e1015' }
   ]
 }
 
@@ -162,7 +165,8 @@ const RootLayout = (props: RootLayoutProps) => {
       className={cn(
         'min-h-screen font-sans antialiased',
         instrumentSans.variable,
-        spaceGrotesk.variable
+        spaceGrotesk.variable,
+        GeistMono.variable
       )}
       suppressHydrationWarning
     >

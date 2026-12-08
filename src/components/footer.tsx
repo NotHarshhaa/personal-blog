@@ -105,7 +105,7 @@ const Footer = () => {
           <div className='grid grid-cols-1 lg:grid-cols-12'>
             {/* CELL 1: ABOUT */}
             <div className='border-border space-y-3 border-b p-5 lg:col-span-4 lg:border-r lg:border-b-0'>
-              <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-widest uppercase'>
+              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
                 {'// 01: Architecture'}
               </p>
               <p className='text-muted-foreground text-xs leading-relaxed sm:text-sm'>
@@ -113,7 +113,7 @@ const Footer = () => {
                 Kubernetes, Terraform, Platform Engineering, AI/ML, and LLMOps. Built for engineers
                 deploying systems at scale.
               </p>
-              <div className='flex flex-wrap gap-1.5 font-mono text-[10px]'>
+              <div className='flex flex-wrap gap-1.5 font-mono text-3xs'>
                 {['K8S', 'TERRAFORM', 'GITOPS', 'LLMOps', 'AI_INFRA', 'AWS', 'DOCKER'].map(
                   (tag) => (
                     <span
@@ -125,7 +125,7 @@ const Footer = () => {
                   )
                 )}
               </div>
-              <p className='text-muted-foreground pt-1 font-mono text-[11px]'>
+              <p className='text-muted-foreground pt-1 font-mono text-2xs'>
                 Author &amp; Maintainer:{' '}
                 <span className='text-foreground font-semibold'>Harshhaa Reddy</span>
               </p>
@@ -133,7 +133,7 @@ const Footer = () => {
 
             {/* CELL 2: DISPATCH NEWSLETTER */}
             <div className='border-border space-y-3 border-b p-5 lg:col-span-4 lg:border-r lg:border-b-0'>
-              <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-widest uppercase'>
+              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
                 {'// 02: Dispatch'}
               </p>
               <p className='text-muted-foreground text-xs leading-relaxed sm:text-sm'>
@@ -169,14 +169,14 @@ const Footer = () => {
                 </form>
               )}
 
-              <p className='text-muted-foreground font-mono text-[10px]'>
+              <p className='text-muted-foreground font-mono text-3xs'>
                 Strictly technical writeups. Zero marketing fluff.
               </p>
             </div>
 
             {/* CELL 3: DIRECTORY */}
             <div className='border-border space-y-3 border-b p-5 lg:col-span-2 lg:border-r lg:border-b-0'>
-              <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-widest uppercase'>
+              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
                 {'// 03: Directory'}
               </p>
               <ul className='-mx-1 space-y-1 font-mono text-xs'>
@@ -210,7 +210,7 @@ const Footer = () => {
 
             {/* CELL 4: NETWORK & TELEMETRY */}
             <div className='space-y-3 p-5 lg:col-span-2'>
-              <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-widest uppercase'>
+              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
                 {'// 04: Connect'}
               </p>
               <ul className='-mx-1 space-y-1 font-mono text-xs'>
@@ -231,7 +231,7 @@ const Footer = () => {
                 ))}
               </ul>
 
-              <div className='flex flex-wrap gap-1.5 pt-1 font-mono text-[9px]'>
+              <div className='flex flex-wrap gap-1.5 pt-1 font-mono text-4xs'>
                 {['NEXT.JS 15', 'DRIZZLE', 'POSTGRESQL'].map((tech) => (
                   <span
                     key={tech}
@@ -245,7 +245,7 @@ const Footer = () => {
           </div>
 
           {/* SUB-FOOTER SYSTEM BAR */}
-          <div className='border-border text-muted-foreground bg-muted/10 flex flex-col items-center justify-between gap-3 border-t px-4 py-3 font-mono text-[11px] sm:flex-row sm:px-5'>
+          <div className='border-border text-muted-foreground bg-muted/10 flex flex-col items-center justify-between gap-3 border-t px-4 py-3 font-mono text-2xs sm:flex-row sm:px-5'>
             <div className='flex items-center gap-2'>
               <span>© {new Date().getFullYear()} HARSHHAA REDDY. ALL RIGHTS RESERVED.</span>
             </div>

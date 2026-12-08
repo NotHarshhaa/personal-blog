@@ -60,7 +60,7 @@ function UnsubscribedContent() {
       <Frame>
         <CornerBrackets />
         <FrameHeader label="DISPATCH PROTOCOL // STATUS">
-          <span className="font-mono text-[10px] text-muted-foreground uppercase">
+          <span className="font-mono text-3xs text-muted-foreground uppercase">
             STATUS: {isInvalidToken ? '403 INVALID' : '200 OK'}
           </span>
         </FrameHeader>

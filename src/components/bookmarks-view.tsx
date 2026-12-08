@@ -267,7 +267,7 @@ export const BookmarksView = ({
                 className='group hover:bg-muted/30 flex flex-col justify-between gap-4 p-4 transition-colors sm:flex-row sm:items-center sm:p-5'
               >
                 <div className='min-w-0 flex-1 space-y-2'>
-                  <div className='text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-[11px]'>
+                  <div className='text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-2xs'>
                     <span className='text-foreground font-semibold'>
                       [{String(idx + 1).padStart(2, '0')}/
                       {String(filteredPosts.length).padStart(2, '0')}]
@@ -304,7 +304,7 @@ export const BookmarksView = ({
                           type='button'
                           onClick={() => setSelectedTag(tag.toLowerCase())}
                           aria-pressed={selectedTag === tag.toLowerCase()}
-                          className='border-border/80 bg-background text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer border px-1.5 py-0.5 font-mono text-[10px] uppercase transition-colors'
+                          className='border-border/80 bg-background text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer border px-1.5 py-0.5 font-mono text-3xs uppercase transition-colors'
                         >
                           #{tag}
                         </button>
@@ -368,7 +368,7 @@ export const BookmarksView = ({
         />
         <div className='grid grid-cols-1 sm:grid-cols-3'>
           <div className='border-border space-y-1 border-b p-4 sm:border-r sm:border-b-0'>
-            <p className='text-muted-foreground font-mono text-[10px] tracking-widest uppercase'>
+            <p className='text-muted-foreground font-mono text-3xs tracking-widest uppercase'>
               {'// saved_articles'}
             </p>
             <div className='flex items-baseline gap-2'>
@@ -380,7 +380,7 @@ export const BookmarksView = ({
           </div>
 
           <div className='border-border space-y-1 border-b p-4 sm:border-r sm:border-b-0'>
-            <p className='text-muted-foreground font-mono text-[10px] tracking-widest uppercase'>
+            <p className='text-muted-foreground font-mono text-3xs tracking-widest uppercase'>
               {'// est_reading_time'}
             </p>
             <div className='flex items-baseline gap-2'>
@@ -392,7 +392,7 @@ export const BookmarksView = ({
           </div>
 
           <div className='space-y-1 p-4'>
-            <p className='text-muted-foreground font-mono text-[10px] tracking-widest uppercase'>
+            <p className='text-muted-foreground font-mono text-3xs tracking-widest uppercase'>
               {'// topics_indexed'}
             </p>
             <div className='flex items-baseline gap-2'>
@@ -414,7 +414,7 @@ export const BookmarksView = ({
               <button
                 type='button'
                 onClick={handleExportMarkdown}
-                className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-px text-[9px] font-semibold tracking-widest uppercase transition-colors'
+                className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-px text-4xs font-semibold tracking-widest uppercase transition-colors'
                 title='Export list as Markdown'
               >
                 <DownloadIcon className='size-2.5' aria-hidden />
@@ -440,7 +440,7 @@ export const BookmarksView = ({
 
             {/* Sort chips */}
             <div className='border-border flex flex-wrap items-center gap-1.5 border-t pt-3'>
-              <span className='text-muted-foreground mr-1 font-mono text-[10px] tracking-widest uppercase'>
+              <span className='text-muted-foreground mr-1 font-mono text-3xs tracking-widest uppercase'>
                 Sort
               </span>
               {SORT_OPTIONS.map((option) => (
@@ -450,7 +450,7 @@ export const BookmarksView = ({
                   onClick={() => setSortBy(option.value)}
                   aria-pressed={sortBy === option.value}
                   className={cn(
-                    'inline-flex cursor-pointer items-center gap-1.5 border px-2 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors',
+                    'inline-flex cursor-pointer items-center gap-1.5 border px-2 py-1 font-mono text-3xs tracking-wider uppercase transition-colors',
                     sortBy === option.value
                       ? 'border-foreground bg-foreground text-background font-semibold'
                       : 'border-border/70 bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
@@ -465,14 +465,14 @@ export const BookmarksView = ({
             {/* Tag Filter Pills */}
             {allTags.length > 0 && (
               <div className='flex flex-wrap items-center gap-1.5 pt-1'>
-                <span className='text-muted-foreground mr-1 font-mono text-[10px] uppercase'>
+                <span className='text-muted-foreground mr-1 font-mono text-3xs uppercase'>
                   TAGS:
                 </span>
                 <button
                   type='button'
                   onClick={() => setSelectedTag(null)}
                   className={cn(
-                    'cursor-pointer border px-2 py-0.5 font-mono text-[11px] uppercase transition-colors',
+                    'cursor-pointer border px-2 py-0.5 font-mono text-2xs uppercase transition-colors',
                     selectedTag === null
                       ? 'border-foreground bg-foreground text-background font-semibold'
                       : 'border-border bg-background text-muted-foreground hover:border-foreground'
@@ -486,7 +486,7 @@ export const BookmarksView = ({
                     type='button'
                     onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
                     className={cn(
-                      'cursor-pointer border px-2 py-0.5 font-mono text-[11px] uppercase transition-colors',
+                      'cursor-pointer border px-2 py-0.5 font-mono text-2xs uppercase transition-colors',
                       selectedTag === tag
                         ? 'border-foreground bg-foreground text-background font-semibold'
                         : 'border-border bg-background text-muted-foreground hover:border-foreground'

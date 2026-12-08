@@ -218,7 +218,7 @@ export const TechStack = ({ className }: { className?: string }) => {
                 <span>{cat}</span>
                 <span
                   className={cn(
-                    'text-[10px]',
+                    'text-3xs',
                     isSelected ? 'text-background/80' : 'text-muted-foreground/60'
                   )}
                 >
@@ -244,13 +244,13 @@ export const TechStack = ({ className }: { className?: string }) => {
                   <p className='font-heading text-foreground truncate text-xs font-medium'>
                     {tech.name}
                   </p>
-                  <p className='text-muted-foreground font-mono text-[9px] tracking-wider uppercase'>
+                  <p className='text-muted-foreground font-mono text-4xs tracking-wider uppercase'>
                     {tech.category}
                   </p>
                 </div>
 
                 <div className='flex shrink-0 flex-col items-end gap-1'>
-                  <span className='border-border bg-muted/50 text-muted-foreground border px-1.5 py-0.5 font-mono text-[9px] uppercase'>
+                  <span className='border-border bg-muted/50 text-muted-foreground border px-1.5 py-0.5 font-mono text-4xs uppercase'>
                     {tech.tag}
                   </span>
                   <div aria-hidden className='flex items-center gap-0.5'>

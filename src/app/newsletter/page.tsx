@@ -132,7 +132,7 @@ const NewsletterPage = async () => {
       {/* HEADER HERO */}
       <Frame as='header'>
         <FrameHeader label='PUBLICATION // DISPATCH ARCHIVE'>
-          <div className='text-muted-foreground flex items-center gap-2 font-mono text-[10px]'>
+          <div className='text-muted-foreground flex items-center gap-2 font-mono text-3xs'>
             <span className='border-border bg-muted/40 inline-flex items-center gap-1.5 border px-2 py-0.5'>
               <span className='bg-success size-1.5 animate-pulse rounded-full' />
               <span>FREQ: BI-WEEKLY</span>
@@ -183,7 +183,7 @@ const NewsletterPage = async () => {
           >
             {'//'} WHAT EVERY DISPATCH COVERS
           </h2>
-          <span className='text-muted-foreground font-mono text-[11px]'>4 CORE DOMAINS</span>
+          <span className='text-muted-foreground font-mono text-2xs'>4 CORE DOMAINS</span>
         </div>
 
         <Frame>
@@ -203,7 +203,7 @@ const NewsletterPage = async () => {
                   <p className='text-muted-foreground text-xs leading-relaxed'>
                     {pillar.description}
                   </p>
-                  <div className='flex flex-wrap gap-1.5 pt-1 font-mono text-[10px]'>
+                  <div className='flex flex-wrap gap-1.5 pt-1 font-mono text-3xs'>
                     {pillar.tags.map((tag) => (
                       <span
                         key={tag}
@@ -229,20 +229,20 @@ const NewsletterPage = async () => {
           >
             {'//'} RECENT DISPATCH SAMPLE EDITIONS
           </h2>
-          <span className='text-muted-foreground font-mono text-[11px]'>DEEP-DIVES</span>
+          <span className='text-muted-foreground font-mono text-2xs'>DEEP-DIVES</span>
         </div>
 
         <div className='grid gap-4 sm:grid-cols-3'>
           {SAMPLE_ISSUES.map((issue) => (
             <Frame key={issue.edition} className='flex flex-col justify-between'>
               <FrameHeader label={issue.edition}>
-                <span className='text-muted-foreground font-mono text-[10px]'>
+                <span className='text-muted-foreground font-mono text-3xs'>
                   {issue.category}
                 </span>
               </FrameHeader>
               <FrameBody className='flex flex-1 flex-col justify-between space-y-3'>
                 <div className='space-y-2'>
-                  <div className='text-muted-foreground flex items-center gap-2 font-mono text-[10px]'>
+                  <div className='text-muted-foreground flex items-center gap-2 font-mono text-3xs'>
                     <ClockIcon className='size-3' />
                     <span>{issue.readTime}</span>
                     <span>•</span>
@@ -254,7 +254,7 @@ const NewsletterPage = async () => {
                   <p className='text-muted-foreground text-xs leading-relaxed'>{issue.summary}</p>
                 </div>
                 <div className='border-border/60 border-t pt-2'>
-                  <span className='text-muted-foreground flex items-center gap-1 font-mono text-[10px]'>
+                  <span className='text-muted-foreground flex items-center gap-1 font-mono text-3xs'>
                     <CheckCircle2Icon className='text-foreground size-3' />
                     <span>SENT TO ALL ACTIVE SUBSCRIBERS</span>
                   </span>

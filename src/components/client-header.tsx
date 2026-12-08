@@ -299,7 +299,7 @@ const ClientHeader = ({ user }: Props) => {
                   >
                     {notif.title}
                   </span>
-                  <span className='text-muted-foreground shrink-0 font-mono text-[10px]'>
+                  <span className='text-muted-foreground shrink-0 font-mono text-3xs'>
                     {formatPostDate(notif.createdAt, { relative: true })}
                   </span>
                 </div>
@@ -320,16 +320,16 @@ const ClientHeader = ({ user }: Props) => {
       <div className='border-border bg-muted/40 flex items-center justify-between border-b px-3.5 py-2 font-mono'>
         <div className='flex items-center gap-2'>
           <span className='bg-success size-1.5 animate-pulse rounded-full' />
-          <h2 className='text-foreground text-[11px] font-bold tracking-wider uppercase'>
+          <h2 className='text-foreground text-2xs font-bold tracking-wider uppercase'>
             {'// DISPATCHES'}
           </h2>
         </div>
         {unread > 0 ? (
-          <span className='border-border bg-foreground text-background border px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider'>
+          <span className='border-border bg-foreground text-background border px-1.5 py-0.5 font-mono text-4xs font-bold tracking-wider'>
             {unread} NEW
           </span>
         ) : (
-          <span className='text-muted-foreground font-mono text-[10px] uppercase'>
+          <span className='text-muted-foreground font-mono text-3xs uppercase'>
             ALL CAUGHT UP
           </span>
         )}
@@ -338,7 +338,7 @@ const ClientHeader = ({ user }: Props) => {
         {notificationsList}
       </div>
       {notifications.length > 0 && (
-        <div className='border-border bg-muted/30 flex items-center justify-between border-t p-2 font-mono text-[10px]'>
+        <div className='border-border bg-muted/30 flex items-center justify-between border-t p-2 font-mono text-3xs'>
           <button
             type='button'
             onClick={handleClearAll}
@@ -433,16 +433,16 @@ const ClientHeader = ({ user }: Props) => {
               <span className='font-heading text-foreground truncate text-sm font-bold tracking-tight sm:text-base'>
                 {SITE_NAME}
               </span>
-              <span className='text-border hidden sm:inline' aria-hidden>
+              <span className='text-border hidden sm:inline lg:hidden xl:inline' aria-hidden>
                 /
               </span>
-              <span className='text-muted-foreground hidden shrink-0 font-mono text-[10px] tracking-[0.14em] uppercase sm:inline'>
+              <span className='text-muted-foreground hidden shrink-0 font-mono text-3xs tracking-[0.14em] uppercase sm:inline lg:hidden xl:inline'>
                 by Harshhaa
               </span>
             </div>
           </Link>
 
-          <div className='border-border bg-muted/50 hidden items-center gap-1.5 border px-2 py-0.5 font-mono text-[9px] tracking-wider uppercase 2xl:flex'>
+          <div className='border-border bg-muted/50 hidden items-center gap-1.5 border px-2 py-0.5 font-mono text-4xs tracking-wider uppercase 2xl:flex'>
             <span className='relative flex size-1.5'>
               <span className='bg-success/60 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75' />
               <span className='bg-success relative inline-flex size-1.5 rounded-full' />
@@ -460,9 +460,9 @@ const ClientHeader = ({ user }: Props) => {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'relative flex h-14 items-center px-3 font-mono text-[11px] tracking-wider uppercase transition-colors duration-150',
+                  'relative flex h-14 items-center px-3 font-mono text-2xs tracking-wider uppercase transition-colors duration-150',
                   isActive
-                    ? 'text-foreground after:bg-foreground font-semibold after:absolute after:inset-x-2 after:bottom-0 after:h-0.5'
+                    ? 'text-foreground after:bg-signal font-semibold after:absolute after:inset-x-2 after:bottom-0 after:h-0.5'
                     : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'
                 )}
               >
@@ -483,7 +483,7 @@ const ClientHeader = ({ user }: Props) => {
           >
             <Search className='size-3.5' />
             <span className='hidden font-mono text-xs xl:inline'>Search...</span>
-            <kbd className='border-border bg-muted text-foreground rounded-none border px-1.5 py-0.5 font-mono text-[10px] font-semibold'>
+            <kbd className='border-border bg-muted text-foreground rounded-none border px-1.5 py-0.5 font-mono text-3xs font-semibold'>
               ⌘K
             </kbd>
           </button>
@@ -574,14 +574,14 @@ const ClientHeader = ({ user }: Props) => {
         <div className='border-border bg-card max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t lg:hidden'>
           <div className='mx-auto max-w-[90rem] space-y-5 px-4 py-5 sm:px-6'>
             <div>
-              <p className='text-muted-foreground mb-2 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase'>
+              <p className='text-muted-foreground mb-2 font-mono text-3xs font-semibold tracking-[0.18em] uppercase'>
                 Search
               </p>
               {searchField}
             </div>
 
             <div className='space-y-2'>
-              <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-[0.18em] uppercase'>
+              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-[0.18em] uppercase'>
                 Navigation
               </p>
               <div className='grid grid-cols-2 gap-2 font-mono text-xs'>
@@ -609,11 +609,11 @@ const ClientHeader = ({ user }: Props) => {
 
             <div className='space-y-2'>
               <div className='flex items-center justify-between'>
-                <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-[0.18em] uppercase'>
+                <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-[0.18em] uppercase'>
                   Notifications
                 </p>
                 {unread > 0 && (
-                  <span className='border-border bg-muted border px-2 py-0.5 font-mono text-[10px] font-medium'>
+                  <span className='border-border bg-muted border px-2 py-0.5 font-mono text-3xs font-medium'>
                     {unread} new
                   </span>
                 )}
@@ -637,7 +637,7 @@ const ClientHeader = ({ user }: Props) => {
             </div>
 
             <div className='space-y-2'>
-              <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-[0.18em] uppercase'>
+              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-[0.18em] uppercase'>
                 Theme
               </p>
               <ThemeToggle className='flex w-full [&>button]:flex-1' />

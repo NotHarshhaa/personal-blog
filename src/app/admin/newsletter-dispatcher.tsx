@@ -197,7 +197,7 @@ export function NewsletterDispatcher({
                   {selectedPost.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="border border-border/80 bg-background px-1.5 py-0.2 text-[10px] text-muted-foreground"
+                      className="border border-border/80 bg-background px-1.5 py-0.2 text-3xs text-muted-foreground"
                     >
                       #{tag}
                     </span>

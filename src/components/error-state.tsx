@@ -24,7 +24,7 @@ const ErrorState = ({
   return (
     <Frame className={cn("mx-auto max-w-3xl", className)}>
       <FrameHeader label="System response">
-        <span className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
+        <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground uppercase">
           {status}
         </span>
       </FrameHeader>

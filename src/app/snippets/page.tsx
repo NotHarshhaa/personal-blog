@@ -41,7 +41,7 @@ const SnippetsPage = async (props: SnippetsPageProps) => {
         >
           <Frame>
             <FrameHeader label='CLI Vault // Micro-dispatches'>
-              <p className='text-muted-foreground hidden font-mono text-[10px] tracking-wider uppercase md:block'>
+              <p className='text-muted-foreground hidden font-mono text-3xs tracking-wider uppercase md:block'>
                 30-second fixes · copy raw · curl-ready
               </p>
             </FrameHeader>

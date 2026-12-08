@@ -123,7 +123,7 @@ const SnippetPage = async (props: SnippetPageProps) => {
           href={`/raw/${snippet.id}`}
           target='_blank'
           rel='noopener noreferrer'
-          className='border-border bg-background hover:border-foreground hover:text-foreground inline-flex items-center gap-1 border px-2 py-0.5 text-[11px] tracking-wider uppercase transition-colors'
+          className='border-border bg-background hover:border-foreground hover:text-foreground inline-flex items-center gap-1 border px-2 py-0.5 text-2xs tracking-wider uppercase transition-colors'
         >
           <TerminalIcon className='size-3' />
           <span>View raw</span>
@@ -132,7 +132,7 @@ const SnippetPage = async (props: SnippetPageProps) => {
 
       <Frame as='header'>
         <FrameHeader label='Snippet'>
-          <div className='text-muted-foreground flex items-center gap-2 font-mono text-[10px] uppercase'>
+          <div className='text-muted-foreground flex items-center gap-2 font-mono text-3xs uppercase'>
             <span className='border-border bg-background text-foreground inline-flex items-center gap-1 border px-2 py-0.5 font-semibold'>
               <Icon className='size-3' />
               {snippet.language}
@@ -143,11 +143,11 @@ const SnippetPage = async (props: SnippetPageProps) => {
 
         <FrameBody className='space-y-5'>
           <div className='flex flex-wrap items-center gap-2'>
-            <div className='border-border bg-background text-muted-foreground inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px]'>
+            <div className='border-border bg-background text-muted-foreground inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-2xs'>
               <UserIcon className='size-3' />
               <span>{snippet.user.name}</span>
             </div>
-            <div className='border-border bg-background/80 text-muted-foreground inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px]'>
+            <div className='border-border bg-background/80 text-muted-foreground inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-2xs'>
               <Calendar className='size-3' />
               <time dateTime={dateTime}>
                 {formatPostDate(snippet.createdAt, { relative: true })}
@@ -173,7 +173,7 @@ const SnippetPage = async (props: SnippetPageProps) => {
                 <li key={tag}>
                   <Link
                     href={`/snippets?tag=${encodeURIComponent(tag)}`}
-                    className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2.5 py-1 font-mono text-[11px] tracking-wide uppercase transition-colors'
+                    className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2.5 py-1 font-mono text-2xs tracking-wide uppercase transition-colors'
                   >
                     #{tag}
                   </Link>
@@ -208,7 +208,7 @@ const SnippetPage = async (props: SnippetPageProps) => {
           />
           <div className='border-border bg-muted/40 relative border p-3.5'>
             <CornerBrackets className='size-2' />
-            <p className='text-muted-foreground font-mono text-[11px] leading-relaxed'>
+            <p className='text-muted-foreground font-mono text-2xs leading-relaxed'>
               <span className='text-foreground font-semibold'>PERMANENT URL:</span>{' '}
               <a
                 href={`/raw/${snippet.id}`}

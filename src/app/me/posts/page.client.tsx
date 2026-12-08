@@ -93,7 +93,7 @@ const MetricsRow = ({
         activeTab === 'published' ? 'bg-muted/50' : 'hover:bg-muted/20'
       )}
     >
-      <span className='text-muted-foreground flex items-center justify-between font-mono text-[10px] tracking-widest uppercase'>
+      <span className='text-muted-foreground flex items-center justify-between font-mono text-3xs tracking-widest uppercase'>
         Published
         <FileCheck2 className='text-foreground size-3.5' aria-hidden />
       </span>
@@ -101,7 +101,7 @@ const MetricsRow = ({
         <span className='text-foreground font-mono text-2xl font-bold tracking-tight tabular-nums sm:text-3xl'>
           {publishedCount.toString().padStart(2, '0')}
         </span>
-        <span className='text-muted-foreground font-mono text-[10px] uppercase'>live</span>
+        <span className='text-muted-foreground font-mono text-3xs uppercase'>live</span>
       </span>
     </button>
 
@@ -114,7 +114,7 @@ const MetricsRow = ({
         activeTab === 'drafts' ? 'bg-muted/50' : 'hover:bg-muted/20'
       )}
     >
-      <span className='text-muted-foreground flex items-center justify-between font-mono text-[10px] tracking-widest uppercase'>
+      <span className='text-muted-foreground flex items-center justify-between font-mono text-3xs tracking-widest uppercase'>
         Drafts
         <FileEdit className='text-foreground size-3.5' aria-hidden />
       </span>
@@ -122,13 +122,13 @@ const MetricsRow = ({
         <span className='text-foreground font-mono text-2xl font-bold tracking-tight tabular-nums sm:text-3xl'>
           {draftCount.toString().padStart(2, '0')}
         </span>
-        <span className='text-muted-foreground font-mono text-[10px] uppercase'>wip</span>
+        <span className='text-muted-foreground font-mono text-3xs uppercase'>wip</span>
       </span>
     </button>
 
     {/* Total Views Tile */}
     <div className='border-border flex flex-col justify-between border-t p-3.5 sm:border-t-0 sm:border-r'>
-      <span className='text-muted-foreground flex items-center justify-between font-mono text-[10px] tracking-widest uppercase'>
+      <span className='text-muted-foreground flex items-center justify-between font-mono text-3xs tracking-widest uppercase'>
         Total reads
         <Eye className='text-foreground size-3.5' aria-hidden />
       </span>
@@ -136,13 +136,13 @@ const MetricsRow = ({
         <span className='text-foreground font-mono text-2xl font-bold tracking-tight tabular-nums sm:text-3xl'>
           {totalViews.toLocaleString()}
         </span>
-        <span className='text-muted-foreground font-mono text-[10px] uppercase'>views</span>
+        <span className='text-muted-foreground font-mono text-3xs uppercase'>views</span>
       </span>
     </div>
 
     {/* Total Likes Tile */}
     <div className='border-border flex flex-col justify-between border-t p-3.5 sm:border-t-0'>
-      <span className='text-muted-foreground flex items-center justify-between font-mono text-[10px] tracking-widest uppercase'>
+      <span className='text-muted-foreground flex items-center justify-between font-mono text-3xs tracking-widest uppercase'>
         Reactions
         <Heart className='text-destructive size-3.5' aria-hidden />
       </span>
@@ -150,7 +150,7 @@ const MetricsRow = ({
         <span className='text-foreground font-mono text-2xl font-bold tracking-tight tabular-nums sm:text-3xl'>
           {totalLikes.toLocaleString()}
         </span>
-        <span className='text-muted-foreground font-mono text-[10px] uppercase'>likes</span>
+        <span className='text-muted-foreground font-mono text-3xs uppercase'>likes</span>
       </span>
     </div>
   </div>
@@ -189,7 +189,7 @@ const TabSelector = ({
     >
       <FileCheck2 className='size-3.5' />
       <span>Published</span>
-      <span className='text-[10px] opacity-75'>[{publishedCount.toString().padStart(2, '0')}]</span>
+      <span className='text-3xs opacity-75'>[{publishedCount.toString().padStart(2, '0')}]</span>
     </button>
 
     <button
@@ -206,7 +206,7 @@ const TabSelector = ({
     >
       <FileEdit className='size-3.5' />
       <span>Drafts</span>
-      <span className='text-[10px] opacity-75'>[{draftCount.toString().padStart(2, '0')}]</span>
+      <span className='text-3xs opacity-75'>[{draftCount.toString().padStart(2, '0')}]</span>
     </button>
 
     <button
@@ -223,7 +223,7 @@ const TabSelector = ({
     >
       <FolderOpen className='size-3.5' />
       <span>All Posts</span>
-      <span className='text-[10px] opacity-75'>[{totalCount.toString().padStart(2, '0')}]</span>
+      <span className='text-3xs opacity-75'>[{totalCount.toString().padStart(2, '0')}]</span>
     </button>
   </div>
 )
@@ -236,7 +236,7 @@ const SortChips = ({
   onSortChange: (option: SortOption) => void
 }) => (
   <div className='border-border mt-3 flex flex-wrap items-center gap-1.5 border-t pt-3'>
-    <span className='text-muted-foreground mr-1 font-mono text-[10px] tracking-widest uppercase'>
+    <span className='text-muted-foreground mr-1 font-mono text-3xs tracking-widest uppercase'>
       Sort
     </span>
     {(['newest', 'views', 'popular', 'title'] as SortOption[]).map((option) => (
@@ -246,7 +246,7 @@ const SortChips = ({
         onClick={() => onSortChange(option)}
         aria-pressed={sortBy === option}
         className={cn(
-          'inline-flex cursor-pointer items-center gap-1.5 border px-2 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors',
+          'inline-flex cursor-pointer items-center gap-1.5 border px-2 py-1 font-mono text-3xs tracking-wider uppercase transition-colors',
           sortBy === option
             ? 'border-foreground bg-foreground text-background font-semibold'
             : 'border-border/70 bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
@@ -386,7 +386,7 @@ export const PostsClient = ({ posts, user }: ContentProps) => {
           }
           right={
             isAdmin ? (
-              <NewPostButton className='border-border bg-background text-foreground hover:border-foreground hover:bg-foreground hover:text-background inline-flex cursor-pointer items-center gap-1.5 border px-2 py-px text-[9px] font-semibold tracking-widest uppercase transition-colors' />
+              <NewPostButton className='border-border bg-background text-foreground hover:border-foreground hover:bg-foreground hover:text-background inline-flex cursor-pointer items-center gap-1.5 border px-2 py-px text-4xs font-semibold tracking-widest uppercase transition-colors' />
             ) : (
               <span>ID: {user.name || user.email}</span>
             )
@@ -405,7 +405,7 @@ export const PostsClient = ({ posts, user }: ContentProps) => {
               </p>
             </div>
             {isAdmin && (
-              <span className='text-muted-foreground font-mono text-[10px] tracking-widest uppercase'>
+              <span className='text-muted-foreground font-mono text-3xs tracking-widest uppercase'>
                 ID: {user.name || user.email}
               </span>
             )}
@@ -437,7 +437,7 @@ export const PostsClient = ({ posts, user }: ContentProps) => {
                 <button
                   type='button'
                   onClick={() => setSearch('')}
-                  className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-px text-[9px] font-semibold transition-colors'
+                  className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-px text-4xs font-semibold transition-colors'
                 >
                   <X className='size-2.5' aria-hidden />
                   Reset
@@ -511,7 +511,7 @@ export const PostsClient = ({ posts, user }: ContentProps) => {
               size='sm'
               onClick={() => setIsDeleteAllOpen(true)}
               disabled={deleteDraftsAction.isExecuting}
-              className='cursor-pointer gap-1.5 font-mono text-[11px] uppercase'
+              className='cursor-pointer gap-1.5 font-mono text-2xs uppercase'
             >
               <Trash2Icon className='size-3.5' />
               Delete all drafts

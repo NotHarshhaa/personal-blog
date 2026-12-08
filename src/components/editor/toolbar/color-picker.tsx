@@ -108,7 +108,7 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
             <BaselineIcon className='size-3.5' aria-hidden />
             <span>Text color</span>
             {currentColor && (
-              <span className='ml-auto flex items-center gap-1 font-mono text-[10px] uppercase'>
+              <span className='ml-auto flex items-center gap-1 font-mono text-3xs uppercase'>
                 <span
                   className='border-border inline-block size-3 border'
                   style={{ backgroundColor: currentColor || 'transparent' }}
@@ -133,7 +133,7 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
                   )}
                   style={{ backgroundColor: c.value || undefined }}
                 >
-                  {!c.value && <span className='text-foreground text-[9px] font-bold'>A</span>}
+                  {!c.value && <span className='text-foreground text-4xs font-bold'>A</span>}
                   {isSelected && c.value && (
                     <CheckIcon
                       className={cn(
@@ -181,7 +181,7 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
               type='button'
               onClick={handleCustomColor}
               disabled={!isValidHex}
-              className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex h-7 shrink-0 cursor-pointer items-center border px-2 font-mono text-[10px] font-semibold tracking-wider uppercase transition-colors disabled:pointer-events-none disabled:opacity-40'
+              className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex h-7 shrink-0 cursor-pointer items-center border px-2 font-mono text-3xs font-semibold tracking-wider uppercase transition-colors disabled:pointer-events-none disabled:opacity-40'
             >
               Set
             </button>
@@ -196,7 +196,7 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
             <HighlighterIcon className='size-3.5' aria-hidden />
             <span>Highlight</span>
             {currentHighlight && (
-              <span className='ml-auto flex items-center gap-1 font-mono text-[10px] uppercase'>
+              <span className='ml-auto flex items-center gap-1 font-mono text-3xs uppercase'>
                 <span
                   className='border-border inline-block size-3 border'
                   style={{ backgroundColor: currentHighlight }}
@@ -222,7 +222,7 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
                   style={{ backgroundColor: h.value || undefined }}
                 >
                   {!h.value && (
-                    <span className='text-muted-foreground text-[8px] font-bold'>OFF</span>
+                    <span className='text-muted-foreground text-4xs font-bold'>OFF</span>
                   )}
                   {isSelected && h.value && <CheckIcon className='size-3 text-black' />}
                 </button>

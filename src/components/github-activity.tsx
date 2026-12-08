@@ -62,7 +62,7 @@ export const GithubActivity = ({ username = 'NotHarshhaa', className }: GithubAc
         <div className='overflow-x-auto pb-2'>
           <div className='min-w-[680px]'>
             {/* Month labels at the top */}
-            <div className='text-muted-foreground/75 mb-2 flex justify-between pr-4 font-mono text-[10px] tracking-wider uppercase'>
+            <div className='text-muted-foreground/75 mb-2 flex justify-between pr-4 font-mono text-3xs tracking-wider uppercase'>
               {monthLabels.map((m, i) => (
                 <span key={`${m}-${i}`}>{m}</span>
               ))}
@@ -85,7 +85,7 @@ export const GithubActivity = ({ username = 'NotHarshhaa', className }: GithubAc
             </div>
 
             {/* Info and stats at the bottom */}
-            <div className='border-border/60 text-muted-foreground mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 font-mono text-[11px]'>
+            <div className='border-border/60 text-muted-foreground mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 font-mono text-2xs'>
               <span className='flex items-center gap-2'>
                 <GitCommit className='text-foreground size-3.5' />
                 <span>
@@ -93,13 +93,13 @@ export const GithubActivity = ({ username = 'NotHarshhaa', className }: GithubAc
                     ? `${heatmap.total.toLocaleString()} contributions in the last year`
                     : '650+ contributions in the last year'}
                 </span>
-                <span className='text-muted-foreground text-[10px]'>
+                <span className='text-muted-foreground text-3xs'>
                   {heatmap.live ? '[LIVE SYNC]' : '[TELEMETRY CACHE]'}
                 </span>
               </span>
 
               {/* Legend */}
-              <div className='flex items-center gap-1.5 text-[10px] uppercase'>
+              <div className='flex items-center gap-1.5 text-3xs uppercase'>
                 <span>Less</span>
                 {HEAT_OPACITY.map((opacity, idx) => (
                   <span

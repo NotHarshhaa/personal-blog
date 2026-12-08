@@ -408,7 +408,7 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
         </div>
       </label>
 
-      <div className='border-border text-muted-foreground flex items-center justify-between gap-2 border-t px-4 py-2 font-mono text-[9px] tracking-widest uppercase sm:px-5'>
+      <div className='border-border text-muted-foreground flex items-center justify-between gap-2 border-t px-4 py-2 font-mono text-4xs tracking-widest uppercase sm:px-5'>
         <span>type 'help' — ↑↓ history — tab completes</span>
         <span className='hidden sm:inline'>session: guest // clearance: read-only</span>
       </div>

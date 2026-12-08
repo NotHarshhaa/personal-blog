@@ -127,13 +127,13 @@ const UserPage = async (props: UserPageProps) => {
                     href={link.href}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='hover-fill border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors'
+                    className='hover-fill border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-2xs tracking-wider uppercase transition-colors'
                   >
                     <link.icon className='size-3.5' aria-hidden />
                     <span>{link.label}</span>
                   </a>
                 ))}
-                <span className='border-border/80 text-muted-foreground inline-flex items-center gap-1.5 border border-dashed px-2.5 py-1.5 font-mono text-[11px] tracking-wider uppercase'>
+                <span className='border-border/80 text-muted-foreground inline-flex items-center gap-1.5 border border-dashed px-2.5 py-1.5 font-mono text-2xs tracking-wider uppercase'>
                   <CalendarDaysIcon className='size-3.5' aria-hidden />
                   <span>{joined}</span>
                 </span>
@@ -144,7 +144,7 @@ const UserPage = async (props: UserPageProps) => {
           {/* Stats row — telemetry style, divided cells */}
           <div className='border-border grid grid-cols-2 border'>
             <div className='border-border flex items-center justify-between border-r p-3.5'>
-              <span className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase'>
+              <span className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
                 <FileIcon className='size-3.5' aria-hidden />
                 Articles
               </span>
@@ -153,7 +153,7 @@ const UserPage = async (props: UserPageProps) => {
               </span>
             </div>
             <div className='flex items-center justify-between p-3.5'>
-              <span className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase'>
+              <span className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
                 <HeartIcon className='size-3.5' aria-hidden />
                 Appreciations
               </span>

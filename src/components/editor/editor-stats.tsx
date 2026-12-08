@@ -92,7 +92,7 @@ export const EditorStats = ({ text }: EditorStatsProps) => {
                     {group.items.map((item) => (
                       <div key={item.label} className='flex items-center justify-between text-xs'>
                         <span className='text-muted-foreground'>{item.label}</span>
-                        <kbd className='border-border bg-muted text-foreground border px-1.5 py-0.5 font-mono text-[11px]'>
+                        <kbd className='border-border bg-muted text-foreground border px-1.5 py-0.5 font-mono text-2xs'>
                           {item.shortcut}
                         </kbd>
                       </div>
@@ -105,7 +105,7 @@ export const EditorStats = ({ text }: EditorStatsProps) => {
         </Dialog>
       </div>
 
-      <div className='flex items-center gap-3 font-mono text-[11px]'>
+      <div className='flex items-center gap-3 font-mono text-2xs'>
         <span>
           {words} {words === 1 ? 'word' : 'words'}
         </span>

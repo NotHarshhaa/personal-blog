@@ -52,7 +52,7 @@ const CommandDialog = (props: CommandDialogProps) => {
         <Command
           className={cn(
             '**:data-[slot=command-input-wrapper]:h-14',
-            '[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:uppercase',
+            '[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-3xs [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:uppercase',
             '[&_[cmdk-group]]:px-2 [&_[cmdk-group]]:py-1',
             '[&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-2',
             '[&_[cmdk-input-wrapper]_svg]:size-5',
@@ -88,7 +88,7 @@ const CommandInput = (props: CommandInputProps) => {
         )}
         {...rest}
       />
-      <kbd className='border-border bg-background text-muted-foreground hidden items-center border px-1.5 py-0.5 font-mono text-[10px] uppercase select-none sm:inline-flex'>
+      <kbd className='border-border bg-background text-muted-foreground hidden items-center border px-1.5 py-0.5 font-mono text-3xs uppercase select-none sm:inline-flex'>
         ESC
       </kbd>
     </div>
@@ -137,7 +137,7 @@ const CommandGroup = (props: CommandGroupProps) => {
       data-slot='command-group'
       className={cn(
         'text-foreground overflow-hidden',
-        '[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:uppercase',
+        '[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-3xs [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:uppercase',
         className
       )}
       {...rest}
@@ -188,7 +188,7 @@ const CommandShortcut = (props: CommandShortcutProps) => {
     <span
       data-slot='command-shortcut'
       className={cn(
-        'text-muted-foreground ml-auto font-mono text-[10px] tracking-wider',
+        'text-muted-foreground ml-auto font-mono text-3xs tracking-wider',
         className
       )}
       {...rest}

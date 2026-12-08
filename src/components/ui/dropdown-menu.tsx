@@ -187,7 +187,7 @@ const DropdownMenuShortcut = (props: DropdownMenuShortcutProps) => {
     <kbd
       data-slot='dropdown-menu-shortcut'
       className={cn(
-        'text-muted-foreground border-border bg-muted ml-auto border px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-widest',
+        'text-muted-foreground border-border bg-muted ml-auto border px-1.5 py-0.5 font-mono text-3xs font-semibold tracking-widest',
         className
       )}
       {...rest}

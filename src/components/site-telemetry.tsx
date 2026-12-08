@@ -77,7 +77,7 @@ const SiteTelemetry = async ({ compact = false }: { compact?: boolean }) => {
             key={stat.label}
             className={cn(compact ? 'p-3.5 sm:p-4' : 'p-4 sm:p-5', cellBorders[index])}
           >
-            <div className='text-muted-foreground flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase'>
+            <div className='text-muted-foreground flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
               <stat.icon className='size-3' aria-hidden />
               <span>{stat.label}</span>
             </div>
@@ -89,7 +89,7 @@ const SiteTelemetry = async ({ compact = false }: { compact?: boolean }) => {
             >
               {stat.value}
             </p>
-            <p className='text-muted-foreground mt-1 font-mono text-[10px] uppercase'>
+            <p className='text-muted-foreground mt-1 font-mono text-3xs uppercase'>
               {stat.note}
             </p>
           </div>

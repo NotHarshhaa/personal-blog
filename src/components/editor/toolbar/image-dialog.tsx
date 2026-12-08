@@ -108,7 +108,7 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
               className='h-9 font-mono text-xs'
             />
             {Boolean(trimmedSrc) && !isSrcValid && (
-              <p className='text-destructive font-mono text-[11px]'>
+              <p className='text-destructive font-mono text-2xs'>
                 Must be an https://, http://, or /relative image path
               </p>
             )}
@@ -145,7 +145,7 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
 
           {/* Quick preset for uploaded post images */}
           <div className='flex items-center gap-1.5 pt-0.5'>
-            <span className='text-muted-foreground font-mono text-[10px] uppercase'>Preset:</span>
+            <span className='text-muted-foreground font-mono text-3xs uppercase'>Preset:</span>
             <button
               type='button'
               onClick={() => {
@@ -154,7 +154,7 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
                 setTitle('NVIDIA GB200 NVL72 liquid-cooled rack architecture. Source: NVIDIA Developer')
                 setPreviewError(false)
               }}
-              className='border-border hover:border-foreground hover:text-foreground text-muted-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-[10px] transition-colors'
+              className='border-border hover:border-foreground hover:text-foreground text-muted-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-3xs transition-colors'
             >
               + NVIDIA GB200 NVL72 Rack
             </button>
@@ -164,11 +164,11 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
           {isSrcValid ? (
             <div className='border-border bg-muted/30 border p-3 rounded-lg'>
               <div className='flex items-center justify-between'>
-                <span className='text-muted-foreground font-mono text-[10px] tracking-widest uppercase'>
+                <span className='text-muted-foreground font-mono text-3xs tracking-widest uppercase'>
                   Preview (Clickable with rounded corners)
                 </span>
                 {previewError && (
-                  <span className='text-destructive font-mono text-[10px]'>Failed to load</span>
+                  <span className='text-destructive font-mono text-3xs'>Failed to load</span>
                 )}
               </div>
               <div className='mt-2 flex flex-col items-center justify-center overflow-hidden'>

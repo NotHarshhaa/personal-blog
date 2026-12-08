@@ -5,7 +5,7 @@ import { cn } from '@/utils'
 
 const badgeVariants = cva({
   base: [
-    'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-none border px-2 py-0.5 font-mono text-[11px] font-medium tracking-wider whitespace-nowrap uppercase transition-[color,background-color,border-color]',
+    'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-none border px-2 py-0.5 font-mono text-2xs font-medium tracking-wider whitespace-nowrap uppercase transition-[color,background-color,border-color]',
     'dark:aria-invalid:ring-destructive/40',
     'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
     'aria-invalid:ring-destructive/20 aria-invalid:border-destructive',

@@ -83,7 +83,7 @@ export const HacktronHero = () => {
               Deep dives into{' '}
               <TypingAnimation
                 words={TYPING_WORDS}
-                className='text-foreground decoration-border font-medium underline underline-offset-4'
+                className='text-foreground decoration-signal/60 font-medium underline decoration-1 underline-offset-4'
               />
               , platform engineering, and high-reliability systems design.
             </p>
@@ -113,14 +113,14 @@ export const HacktronHero = () => {
 
           {/* Quick topic tags */}
           <div className='border-border/70 flex flex-wrap items-center gap-1.5 border-t pt-4'>
-            <span className='text-muted-foreground mr-1 font-mono text-[10px] tracking-widest uppercase'>
+            <span className='text-muted-foreground mr-1 font-mono text-3xs tracking-widest uppercase'>
               Index:
             </span>
             {SITE_TOPICS.slice(0, 6).map((topic) => (
               <Link
                 key={topic}
                 href={`/?tag=${encodeURIComponent(topic)}`}
-                className='hover-fill border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex items-center gap-0.5 border px-2 py-0.5 font-mono text-[10px] tracking-wide uppercase transition-colors'
+                className='hover-fill border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex items-center gap-0.5 border px-2 py-0.5 font-mono text-3xs tracking-wide uppercase transition-colors'
               >
                 <span className='text-muted-foreground/80'>#</span>
                 <span>{topic}</span>
@@ -134,7 +134,7 @@ export const HacktronHero = () => {
           aria-label='Workspace directory'
           className='border-border bg-muted/25 flex flex-col justify-between border-t lg:col-span-4 lg:border-t-0 lg:border-l'
         >
-          <div className='border-border flex items-center justify-between border-b px-5 py-2.5 font-mono text-[10px] tracking-widest uppercase'>
+          <div className='border-border flex items-center justify-between border-b px-5 py-2.5 font-mono text-3xs tracking-widest uppercase'>
             <span className='text-foreground font-semibold'>{'// Workspace index'}</span>
             <span className='text-muted-foreground'>03 Modules</span>
           </div>
@@ -147,7 +147,7 @@ export const HacktronHero = () => {
                 className='hover-fill group flex items-center justify-between gap-3 px-5 py-4 transition-colors'
               >
                 <div className='flex min-w-0 items-start gap-3'>
-                  <span className='border-border bg-background text-muted-foreground group-hover:border-foreground group-hover:text-foreground mt-0.5 flex size-7 shrink-0 items-center justify-center border font-mono text-[10px] font-bold transition-colors'>
+                  <span className='border-border bg-background text-muted-foreground group-hover:border-foreground group-hover:text-foreground mt-0.5 flex size-7 shrink-0 items-center justify-center border font-mono text-3xs font-bold transition-colors'>
                     {item.code}
                   </span>
                   <div className='min-w-0'>
@@ -166,7 +166,7 @@ export const HacktronHero = () => {
             ))}
           </div>
 
-          <div className='border-border bg-card/60 text-muted-foreground flex items-center justify-between border-t px-5 py-2.5 font-mono text-[10px] tracking-wider uppercase'>
+          <div className='border-border bg-card/60 text-muted-foreground flex items-center justify-between border-t px-5 py-2.5 font-mono text-3xs tracking-wider uppercase'>
             <a
               href='#terminal'
               className='hover:text-foreground inline-flex items-center gap-1.5 transition-colors'

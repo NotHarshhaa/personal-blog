@@ -31,6 +31,9 @@
   --color-warning: var(--warning);
   --color-info: var(--info);
 
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
@@ -50,11 +53,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
 
   --animate-tree-view-content-down: tree-view-content-down 0.2s ease-out;
   --animate-tree-view-content-up: tree-view-content-up 0.2s ease-out;
@@ -134,7 +132,13 @@
   --border: oklch(0.865 0.009 88);
   --border-strong: oklch(0.75 0.012 88);
   --input: oklch(0.855 0.009 88);
-  --ring: oklch(0.42 0.11 250);
+  --ring: oklch(0.52 0.17 256);
+  --signal: oklch(0.52 0.17 256);
+  --signal-foreground: oklch(0.985 0.004 88);
+  --elev-0: 0 1px 0 oklch(0 0 0 / 0.03);
+  --elev-1: 0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px oklch(0 0 0 / 0.04);
+  --elev-2: 0 2px 4px oklch(0 0 0 / 0.05), 0 12px 28px -6px oklch(0 0 0 / 0.12);
+  --elev-3: 0 4px 8px oklch(0 0 0 / 0.06), 0 24px 56px -12px oklch(0 0 0 / 0.22);
   --chart-1: oklch(0.48 0.155 252);
   --chart-2: oklch(0.46 0.14 155);
   --chart-3: oklch(0.54 0.155 64);
@@ -147,7 +151,7 @@
   --sidebar-accent: oklch(0.93 0.009 88);
   --sidebar-accent-foreground: oklch(0.155 0.012 250);
   --sidebar-border: oklch(0.865 0.009 88);
-  --sidebar-ring: oklch(0.42 0.11 250);
+  --sidebar-ring: oklch(0.52 0.17 256);
   --radius: 0;
 }
 
@@ -174,7 +178,13 @@
   --border: oklch(0.295 0.01 255);
   --border-strong: oklch(0.43 0.014 255);
   --input: oklch(0.31 0.01 255);
-  --ring: oklch(0.72 0.13 245);
+  --ring: oklch(0.74 0.14 240);
+  --signal: oklch(0.74 0.14 240);
+  --signal-foreground: oklch(0.145 0.008 255);
+  --elev-0: inset 0 1px 0 oklch(1 0 0 / 0.04);
+  --elev-1: inset 0 1px 0 oklch(1 0 0 / 0.05), 0 4px 14px oklch(0 0 0 / 0.3);
+  --elev-2: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 14px 32px -6px oklch(0 0 0 / 0.5);
+  --elev-3: inset 0 1px 0 oklch(1 0 0 / 0.07), 0 28px 64px -12px oklch(0 0 0 / 0.65);
   --chart-1: oklch(0.72 0.145 245);
   --chart-2: oklch(0.73 0.145 155);
   --chart-3: oklch(0.78 0.14 74);
@@ -187,7 +197,7 @@
   --sidebar-accent: oklch(0.225 0.01 255);
   --sidebar-accent-foreground: oklch(0.945 0.005 88);
   --sidebar-border: oklch(0.295 0.01 255);
-  --sidebar-ring: oklch(0.72 0.13 245);
+  --sidebar-ring: oklch(0.74 0.14 240);
 }
 
 @layer base {
@@ -230,5 +240,27 @@
 
   ::selection {
     @apply bg-foreground text-background;
+  }
+
+  /* Titles always speak in the display face */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  /* Numbers in HUD/mono readouts never jitter */
+  .font-mono,
+  kbd {
+    font-variant-numeric: tabular-nums slashed-zero;
   }
 }

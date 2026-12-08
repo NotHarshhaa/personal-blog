@@ -53,7 +53,7 @@ const PostCardHeaderStrip = ({
         <span className='flex items-center gap-2 truncate'>
           <span>DOC // {id.slice(0, 8)}</span>
           {featured && (
-            <span className='border-border bg-background text-foreground border px-1.5 py-px text-[8px] font-semibold'>
+            <span className='border-border bg-background text-foreground border px-1.5 py-px text-4xs font-semibold'>
               Featured
             </span>
           )}
@@ -62,13 +62,13 @@ const PostCardHeaderStrip = ({
       right={
         <>
           {!published && (
-            <span className='border-muted-foreground/50 border border-dashed px-1.5 py-px text-[8px] font-semibold'>
+            <span className='border-muted-foreground/50 border border-dashed px-1.5 py-px text-4xs font-semibold'>
               Draft
             </span>
           )}
           {isNew && (
             <span
-              className='bg-foreground text-background px-1.5 py-px text-[8px] font-semibold'
+              className='bg-foreground text-background px-1.5 py-px text-4xs font-semibold'
               aria-label='Published within the last week'
             >
               New
@@ -120,7 +120,7 @@ const PostCardMetaRow = ({
           <span aria-hidden>·</span>
           <time
             dateTime={createdAt.toISOString()}
-            className='shrink-0 text-[11px] whitespace-nowrap'
+            className='shrink-0 text-2xs whitespace-nowrap'
           >
             {formatPostDate(createdAt, { relative: true })}
           </time>
@@ -129,7 +129,7 @@ const PostCardMetaRow = ({
     ) : (
       <time
         dateTime={createdAt.toISOString()}
-        className='text-muted-foreground font-mono text-[11px] whitespace-nowrap'
+        className='text-muted-foreground font-mono text-2xs whitespace-nowrap'
       >
         {formatPostDate(createdAt, { relative: true })}
       </time>
@@ -177,7 +177,7 @@ const PostCardFooter = ({
                 onTagSelect(tag)
               }}
               className={cn(
-                'hover-fill focus-visible:ring-foreground/50 relative z-20 inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
+                'hover-fill focus-visible:ring-foreground/50 relative z-20 inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-3xs tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
                 isSelected
                   ? 'border-foreground bg-foreground text-background font-semibold'
                   : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
@@ -195,7 +195,7 @@ const PostCardFooter = ({
       </div>
     )}
 
-    <div className='border-border flex items-center justify-between gap-2 border-t pt-3 font-mono text-[11px]'>
+    <div className='border-border flex items-center justify-between gap-2 border-t pt-3 font-mono text-2xs'>
       <div className='flex items-center gap-4'>
         <span
           className='inline-flex items-center gap-1.5'
@@ -237,7 +237,7 @@ const PostCardFooter = ({
 
       <span
         aria-hidden
-        className='text-muted-foreground group-hover/card:text-foreground inline-flex items-center gap-1 text-[10px] font-semibold tracking-widest uppercase transition-colors duration-150'
+        className='text-muted-foreground group-hover/card:text-foreground inline-flex items-center gap-1 text-3xs font-semibold tracking-widest uppercase transition-colors duration-150'
       >
         {published ? 'Read' : 'Edit'}
         <ArrowUpRightIcon

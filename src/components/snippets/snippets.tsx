@@ -38,7 +38,7 @@ const Snippets = async ({ tag }: SnippetsProps) => {
       {allTags.length > 0 && (
         <nav
           aria-label='Snippet topic filters'
-          className='flex flex-wrap items-center gap-1.5 font-mono text-[11px]'
+          className='flex flex-wrap items-center gap-1.5 font-mono text-2xs'
         >
           <span className='text-muted-foreground mr-1 tracking-wider uppercase'>Filter:</span>
           <Link
@@ -75,7 +75,7 @@ const Snippets = async ({ tag }: SnippetsProps) => {
             </p>
             <Link
               href='/snippets'
-              className='border-border text-muted-foreground hover:border-foreground hover:text-foreground mt-3 inline-block border px-3 py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors'
+              className='border-border text-muted-foreground hover:border-foreground hover:text-foreground mt-3 inline-block border px-3 py-1.5 font-mono text-2xs tracking-wider uppercase transition-colors'
             >
               Clear filter
             </Link>

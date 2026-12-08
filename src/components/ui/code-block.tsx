@@ -59,7 +59,7 @@ const CodeBlock = (props: CodeBlockProps) => {
       <ScrollArea className={scrollAreaClassName}>
         <pre
           ref={mergeRefs(textInput, ref)}
-          className={cn('p-4 font-mono text-[13px] leading-relaxed', className)}
+          className={cn('p-4 font-mono text-13 leading-relaxed', className)}
           {...rest}
         >
           {children}

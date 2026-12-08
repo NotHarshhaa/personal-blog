@@ -56,7 +56,7 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
               className='hover-hatch group/related flex items-center gap-3.5 p-4 transition-colors sm:gap-4 sm:p-5'
             >
               {/* Compact technical preview banner */}
-              <div className='border-border/80 bg-muted/40 text-muted-foreground group-hover/related:bg-muted/70 flex aspect-[16/9] w-24 shrink-0 flex-col justify-between overflow-hidden border p-1.5 font-mono text-[8px] tracking-widest uppercase transition-colors sm:w-36 sm:p-2'>
+              <div className='border-border/80 bg-muted/40 text-muted-foreground group-hover/related:bg-muted/70 flex aspect-[16/9] w-24 shrink-0 flex-col justify-between overflow-hidden border p-1.5 font-mono text-4xs tracking-widest uppercase transition-colors sm:w-36 sm:p-2'>
                 <span className='flex items-center justify-between gap-1'>
                   <span>DOC</span>
                   <span className='truncate'>{post.id.slice(0, 6)}</span>
@@ -86,7 +86,7 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
                     {sharedTags.slice(0, 3).map((tag) => (
                       <li
                         key={tag}
-                        className='border-border/70 text-muted-foreground border px-1.5 py-0.5 font-mono text-[9px] tracking-wide uppercase'
+                        className='border-border/70 text-muted-foreground border px-1.5 py-0.5 font-mono text-4xs tracking-wide uppercase'
                       >
                         #{tag}
                       </li>
@@ -95,7 +95,7 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
                 )}
 
                 <div className='mt-2 flex flex-wrap items-center justify-between gap-2'>
-                  <div className='text-muted-foreground flex min-w-0 items-center gap-1.5 font-mono text-[11px]'>
+                  <div className='text-muted-foreground flex min-w-0 items-center gap-1.5 font-mono text-2xs'>
                     <UserAvatar
                       width={16}
                       height={16}
@@ -111,9 +111,9 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
                     </time>
                   </div>
 
-                  <div className='flex shrink-0 items-center gap-1.5 font-mono text-[11px]'>
+                  <div className='flex shrink-0 items-center gap-1.5 font-mono text-2xs'>
                     <div
-                      className='border-border/80 bg-background/80 text-muted-foreground group-hover/related:border-foreground/30 inline-flex items-center gap-1 border px-1.5 py-0.5 text-[10px] transition-colors'
+                      className='border-border/80 bg-background/80 text-muted-foreground group-hover/related:border-foreground/30 inline-flex items-center gap-1 border px-1.5 py-0.5 text-3xs transition-colors'
                       aria-label={`${post.views.toLocaleString()} views`}
                       title={`${post.views.toLocaleString()} views`}
                     >
@@ -126,7 +126,7 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
                       </span>
                     </div>
                     <div
-                      className='border-border/80 bg-background/80 text-muted-foreground group-hover/related:border-foreground/30 inline-flex items-center gap-1 border px-1.5 py-0.5 text-[10px] transition-colors'
+                      className='border-border/80 bg-background/80 text-muted-foreground group-hover/related:border-foreground/30 inline-flex items-center gap-1 border px-1.5 py-0.5 text-3xs transition-colors'
                       aria-label={`${post.likeCount.toLocaleString()} likes`}
                       title={`${post.likeCount.toLocaleString()} likes`}
                     >
@@ -139,7 +139,7 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
                       </span>
                     </div>
                     <div
-                      className='border-border/60 bg-muted/20 text-muted-foreground hidden items-center gap-1 border px-1.5 py-0.5 text-[10px] sm:inline-flex'
+                      className='border-border/60 bg-muted/20 text-muted-foreground hidden items-center gap-1 border px-1.5 py-0.5 text-3xs sm:inline-flex'
                       title={`Estimated read time: ${readTime}`}
                     >
                       <ClockIcon className='text-muted-foreground/70 size-2.5' aria-hidden />

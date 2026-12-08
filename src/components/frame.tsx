@@ -102,7 +102,7 @@ export function StripHeader({ left, right, className }: Readonly<StripHeaderProp
         aria-hidden
         className='absolute inset-0 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_80%)] [background-size:14px_14px] opacity-35'
       />
-      <div className='text-muted-foreground relative flex items-center justify-between gap-2 px-4 py-2 font-mono text-[10px] tracking-widest uppercase sm:px-5'>
+      <div className='text-muted-foreground relative flex items-center justify-between gap-2 px-4 py-2 font-mono text-3xs tracking-widest uppercase sm:px-5'>
         <div className='flex min-w-0 items-center gap-2'>{left}</div>
         <div className='flex shrink-0 items-center gap-2'>{right}</div>
       </div>

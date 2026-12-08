@@ -190,7 +190,7 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
                 onClick={(e) => handleClick(e, heading.id)}
                 className={cn(
                   'group relative flex items-start py-1 text-xs leading-snug transition-colors duration-150',
-                  isSubheading ? 'pl-2 text-[11px]' : 'pl-0',
+                  isSubheading ? 'pl-2 text-2xs' : 'pl-0',
                   isActive
                     ? 'text-foreground font-semibold'
                     : 'text-muted-foreground hover:text-foreground'
@@ -209,7 +209,7 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
                     <span
                       aria-hidden
                       className={cn(
-                        'mt-0.5 shrink-0 font-mono text-[9px]',
+                        'mt-0.5 shrink-0 font-mono text-4xs',
                         isActive ? 'text-foreground' : 'text-muted-foreground/75'
                       )}
                     >
@@ -219,7 +219,7 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
                     <span
                       aria-hidden
                       className={cn(
-                        'mt-0.5 shrink-0 font-mono text-[10px] tracking-tight',
+                        'mt-0.5 shrink-0 font-mono text-3xs tracking-tight',
                         isActive ? 'text-foreground font-bold' : 'text-muted-foreground/80'
                       )}
                     >
@@ -238,14 +238,14 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
       <button
         type='button'
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className='border-border text-muted-foreground hover:border-foreground hover:text-foreground mt-3.5 flex w-full cursor-pointer items-center justify-between border-t pt-2.5 font-mono text-[10px] tracking-wider uppercase transition-colors'
+        className='border-border text-muted-foreground hover:border-foreground hover:text-foreground mt-3.5 flex w-full cursor-pointer items-center justify-between border-t pt-2.5 font-mono text-3xs tracking-wider uppercase transition-colors'
         aria-label='Scroll to top of article'
       >
         <span className='inline-flex items-center gap-1.5'>
           <ArrowUp className='size-3' />
           <span>Top of page</span>
         </span>
-        <span className='text-muted-foreground text-[9px]'>[{headings.length} items]</span>
+        <span className='text-muted-foreground text-4xs'>[{headings.length} items]</span>
       </button>
     </div>
   )
@@ -257,11 +257,11 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
         <Frame>
           {/* Compact mono header: fits the 256px sidebar without wrapping */}
           <div className='border-border flex items-center justify-between gap-2 border-b px-3.5 py-2.5 sm:px-4'>
-            <span className='text-foreground inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-widest uppercase'>
+            <span className='text-foreground inline-flex items-center gap-1.5 font-mono text-3xs font-semibold tracking-widest uppercase'>
               <List className='size-3' aria-hidden />
               Contents
             </span>
-            <span className='text-muted-foreground font-mono text-[10px] tabular-nums'>
+            <span className='text-muted-foreground font-mono text-3xs tabular-nums'>
               [{String(activeIndex).padStart(2, '0')}/{String(headings.length).padStart(2, '0')}]
             </span>
           </div>
@@ -299,7 +299,7 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
                     <List className='size-3.5' />
                     Contents
                   </span>
-                  <span className='text-muted-foreground text-[10px]'>
+                  <span className='text-muted-foreground text-3xs'>
                     [{String(activeIndex).padStart(2, '0')}/
                     {String(headings.length).padStart(2, '0')}]
                   </span>

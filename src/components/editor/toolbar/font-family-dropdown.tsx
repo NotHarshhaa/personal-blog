@@ -30,7 +30,7 @@ const FONTS = [
   {
     label: 'Monospace',
     value: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-    previewClass: 'text-[11px]'
+    previewClass: 'text-2xs'
   }
 ]
 

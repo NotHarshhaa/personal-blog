@@ -60,7 +60,7 @@ const LoginPage = async () => {
           </div>
 
           {/* Security Badge */}
-          <div className='border-border bg-muted/40 text-muted-foreground inline-flex items-center gap-1.5 border px-3 py-1 font-mono text-[11px]'>
+          <div className='border-border bg-muted/40 text-muted-foreground inline-flex items-center gap-1.5 border px-3 py-1 font-mono text-2xs'>
             <ShieldCheckIcon className='text-success size-3.5' />
             <span>Secure & fast authentication via OAuth 2.0</span>
           </div>

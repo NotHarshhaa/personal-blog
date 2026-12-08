@@ -8,7 +8,7 @@ import { cn } from '@/utils'
 const buttonVariants = cva({
   base: [
     'group/btn relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-mono text-xs font-medium tracking-wide whitespace-nowrap transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-out outline-none select-none enabled:active:scale-[0.96]',
-    'focus-visible:ring-foreground focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
+    'focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
     'aria-invalid:border-destructive aria-invalid:ring-destructive aria-invalid:ring-1',
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',

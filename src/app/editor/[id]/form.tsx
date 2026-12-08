@@ -234,11 +234,11 @@ const Form = (props: FormProps) => {
             <>
               <span className='truncate'>DOC // {post.id.slice(0, 8)}</span>
               {isPublished ? (
-                <span className='bg-foreground text-background px-1.5 py-px text-[8px] font-semibold'>
+                <span className='bg-foreground text-background px-1.5 py-px text-4xs font-semibold'>
                   Live
                 </span>
               ) : (
-                <span className='border-muted-foreground/50 border border-dashed px-1.5 py-px text-[8px] font-semibold'>
+                <span className='border-muted-foreground/50 border border-dashed px-1.5 py-px text-4xs font-semibold'>
                   Draft
                 </span>
               )}
@@ -275,7 +275,7 @@ const Form = (props: FormProps) => {
           {/* Meta: title, description, visibility */}
           <div className='space-y-4 p-5'>
             <div className='flex items-start justify-between gap-3'>
-              <p className='text-muted-foreground pt-1.5 font-mono text-[10px] font-semibold tracking-widest uppercase'>
+              <p className='text-muted-foreground pt-1.5 font-mono text-3xs font-semibold tracking-widest uppercase'>
                 {'// 01: Meta'}
               </p>
               {isAdmin && isPublished && (
@@ -283,7 +283,7 @@ const Form = (props: FormProps) => {
                   <DialogTrigger asChild>
                     <button
                       type='button'
-                      className='border-border bg-background text-foreground hover:border-foreground inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-[10px] font-semibold tracking-wider uppercase transition-colors'
+                      className='border-border bg-background text-foreground hover:border-foreground inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-3xs font-semibold tracking-wider uppercase transition-colors'
                       aria-label='Change post visibility'
                     >
                       {visibility === Visibility.Public ? (
@@ -393,7 +393,7 @@ const Form = (props: FormProps) => {
               <div className='flex items-center justify-between gap-2'>
                 <Label
                   htmlFor='banner'
-                  className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-widest uppercase'
+                  className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs font-semibold tracking-widest uppercase'
                 >
                   <ImageIcon className='size-3' aria-hidden />
                   Banner Image (optional)
@@ -405,7 +405,7 @@ const Form = (props: FormProps) => {
                       setBanner('')
                       setBannerError(false)
                     }}
-                    className='text-muted-foreground hover:text-destructive inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] tracking-wider uppercase transition-colors'
+                    className='text-muted-foreground hover:text-destructive inline-flex cursor-pointer items-center gap-1 font-mono text-3xs tracking-wider uppercase transition-colors'
                   >
                     <XIcon className='size-3' aria-hidden />
                     Remove
@@ -437,7 +437,7 @@ const Form = (props: FormProps) => {
                 </div>
               )}
               {banner.trim() && bannerError && (
-                <p className='text-destructive font-mono text-[11px]'>
+                <p className='text-destructive font-mono text-2xs'>
                   Unable to load banner preview. Verify the URL or path is accessible.
                 </p>
               )}
@@ -449,11 +449,11 @@ const Form = (props: FormProps) => {
           {/* Tags & Topics */}
           <div className='space-y-3 p-5'>
             <div className='flex items-center justify-between gap-2'>
-              <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-widest uppercase'>
+              <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs font-semibold tracking-widest uppercase'>
                 <TagIcon className='size-3' aria-hidden />
                 {'// 02: Topics & tags'}
               </p>
-              <span className='text-muted-foreground font-mono text-[10px]'>
+              <span className='text-muted-foreground font-mono text-3xs'>
                 {tags.length} {tags.length === 1 ? 'tag' : 'tags'}
               </span>
             </div>
@@ -505,7 +505,7 @@ const Form = (props: FormProps) => {
 
             {/* Quick Suggestions from SITE_TOPICS */}
             <div className='pt-1'>
-              <p className='text-muted-foreground mb-1.5 font-mono text-[10px] tracking-widest uppercase'>
+              <p className='text-muted-foreground mb-1.5 font-mono text-3xs tracking-widest uppercase'>
                 Quick topic presets
               </p>
               <div className='flex flex-wrap gap-1.5'>
@@ -517,7 +517,7 @@ const Form = (props: FormProps) => {
                       type='button'
                       onClick={() => (isSelected ? handleRemoveTag(topic) : handleAddTag(topic))}
                       className={cn(
-                        'hover-fill inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-[11px] transition-colors',
+                        'hover-fill inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-2xs transition-colors',
                         isSelected
                           ? 'border-foreground bg-foreground text-background font-medium'
                           : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
@@ -540,7 +540,7 @@ const Form = (props: FormProps) => {
           {/* Content */}
           <div>
             <div className='border-border bg-muted/20 flex flex-col justify-between gap-2 border-b px-5 py-3 sm:flex-row sm:items-center'>
-              <p className='text-muted-foreground font-mono text-[10px] font-semibold tracking-widest uppercase'>
+              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
                 {'// 03: Content'}
               </p>
               <div className='flex items-center gap-2.5'>
@@ -552,7 +552,7 @@ const Form = (props: FormProps) => {
                 />
                 <Label
                   htmlFor='preview-toggle'
-                  className='inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase select-none'
+                  className='inline-flex cursor-pointer items-center gap-1.5 font-mono text-3xs tracking-widest uppercase select-none'
                 >
                   {showPreview ? (
                     <EyeIcon className='size-3' aria-hidden />
@@ -591,8 +591,8 @@ const Form = (props: FormProps) => {
 
           {/* Sticky Action Bar */}
           <div className='border-border bg-card/95 sticky bottom-0 z-10 mt-0 flex flex-col-reverse items-stretch justify-between gap-2 border-t px-4 py-3 backdrop-blur-md sm:flex-row sm:items-center sm:gap-3'>
-            <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase'>
-              <kbd className='border-border bg-muted text-foreground border px-1 py-0.5 font-mono text-[9px]'>
+            <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
+              <kbd className='border-border bg-muted text-foreground border px-1 py-0.5 font-mono text-4xs'>
                 Ctrl+S
               </kbd>
               <span>to save in place</span>

@@ -90,7 +90,7 @@ const TrendingPosts = async () => {
                     {post.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className='border-border/60 bg-background/80 text-muted-foreground inline-block border px-1.5 py-0.5 font-mono text-[9px] tracking-wider uppercase'
+                        className='border-border/60 bg-background/80 text-muted-foreground inline-block border px-1.5 py-0.5 font-mono text-4xs tracking-wider uppercase'
                       >
                         #{tag}
                       </span>

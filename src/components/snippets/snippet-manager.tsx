@@ -243,7 +243,7 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
               placeholder={'terraform force-unlock <LOCK_ID>'}
               rows={10}
               required
-              className='resize-y font-mono text-[13px]'
+              className='resize-y font-mono text-13'
             />
           </div>
 
@@ -268,7 +268,7 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
 
       <Frame as='section'>
         <FrameHeader label='Vault inventory'>
-          <span className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
+          <span className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
             {initialSnippets.length} total
           </span>
         </FrameHeader>
@@ -290,12 +290,12 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
                 <p className='truncate text-sm font-semibold'>
                   {snippet.title}
                   {!snippet.published && (
-                    <span className='border-border text-muted-foreground ml-2 border px-1.5 py-0.5 align-middle font-mono text-[9px] tracking-wider uppercase'>
+                    <span className='border-border text-muted-foreground ml-2 border px-1.5 py-0.5 align-middle font-mono text-4xs tracking-wider uppercase'>
                       Draft
                     </span>
                   )}
                 </p>
-                <p className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
+                <p className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
                   {snippet.language} · {formatPostDate(snippet.createdAt, { relative: true })} ·{' '}
                   {snippet.code.split('\n').length} lines
                 </p>
@@ -327,7 +327,7 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
         </div>
         {initialSnippets.length > 0 && (
           <div className='border-border border-t px-4 py-2 sm:px-5'>
-            <p className='text-muted-foreground font-mono text-[10px]'>
+            <p className='text-muted-foreground font-mono text-3xs'>
               Raw endpoint per snippet:{' '}
               <span className='text-foreground'>/raw/&lt;snippet-id&gt;</span> — drafts return 404
             </p>

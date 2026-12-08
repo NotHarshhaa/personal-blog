@@ -321,7 +321,7 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
           {/* Recently used */}
           {!search && recents.length > 0 && (
             <div>
-              <div className='text-muted-foreground mb-1 flex items-center gap-1 text-[11px] font-semibold'>
+              <div className='text-muted-foreground mb-1 flex items-center gap-1 text-2xs font-semibold'>
                 <ClockIcon className='size-3' aria-hidden />
                 <span>Recently used</span>
               </div>
@@ -347,7 +347,7 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
           ) : (
             filteredCategories.map((cat) => (
               <div key={cat.name}>
-                <div className='text-muted-foreground mb-1 text-[11px] font-semibold'>
+                <div className='text-muted-foreground mb-1 text-2xs font-semibold'>
                   {search ? `${cat.name} (${cat.emojis.length})` : cat.name}
                 </div>
                 <div className='grid grid-cols-8 gap-1'>

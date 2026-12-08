@@ -77,7 +77,7 @@ const DispatchLog = async () => {
 
                   <div className='min-w-0 flex-1 space-y-1'>
                     {/* Mono meta line: sha + ref + date */}
-                    <div className='text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] tracking-wider'>
+                    <div className='text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-3xs tracking-wider'>
                       <span className='text-muted-foreground/70 tabular-nums'>{sha}</span>
                       {isHead && (
                         <span className='border-foreground/40 bg-foreground/5 text-foreground border px-1 py-px font-semibold'>
@@ -97,13 +97,13 @@ const DispatchLog = async () => {
                       {post.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className='border-border/60 bg-background/80 text-muted-foreground inline-flex items-center gap-0.5 border px-1.5 py-0.5 font-mono text-[9px] tracking-wider uppercase'
+                          className='border-border/60 bg-background/80 text-muted-foreground inline-flex items-center gap-0.5 border px-1.5 py-0.5 font-mono text-4xs tracking-wider uppercase'
                         >
                           <TagIcon className='size-2.5' aria-hidden />
                           {tag}
                         </span>
                       ))}
-                      <span className='text-muted-foreground/60 ml-auto font-mono text-[10px] tabular-nums'>
+                      <span className='text-muted-foreground/60 ml-auto font-mono text-3xs tabular-nums'>
                         {post.views.toLocaleString()} views
                       </span>
                     </div>
@@ -119,7 +119,7 @@ const DispatchLog = async () => {
 
       <Link
         href='/#archive'
-        className='text-muted-foreground hover:bg-foreground hover:text-background flex items-center justify-between gap-2 px-4 py-2.5 font-mono text-[11px] tracking-widest uppercase transition-colors sm:px-5'
+        className='text-muted-foreground hover:bg-foreground hover:text-background flex items-center justify-between gap-2 px-4 py-2.5 font-mono text-2xs tracking-widest uppercase transition-colors sm:px-5'
       >
         <span>full log ↓ {posts.length} commits total</span>
         <ArrowDownIcon className='size-3' aria-hidden />

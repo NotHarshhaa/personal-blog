@@ -117,7 +117,7 @@ export const ImageNodeView = (props: ReactNodeViewProps) => {
 
           {/* Hover overlay hint */}
           <div className='pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-200 group-hover/img:opacity-100'>
-            <span className='inline-flex items-center gap-1.5 rounded-none border border-white/25 bg-black/80 px-3 py-1 font-mono text-[11px] font-medium text-white shadow-lg backdrop-blur-sm'>
+            <span className='inline-flex items-center gap-1.5 rounded-none border border-white/25 bg-black/80 px-3 py-1 font-mono text-2xs font-medium text-white shadow-lg backdrop-blur-sm'>
               <Maximize2 className='size-3.5' />
               <span>Click to expand</span>
             </span>

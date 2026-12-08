@@ -93,12 +93,12 @@ export const MathNodeView = (props: ReactNodeViewProps) => {
       <div className='relative w-full max-w-full'>
         {/* Header bar with Edit button in edit mode */}
         {editor.isEditable && (
-          <div className='border-border/60 bg-muted/50 text-muted-foreground flex items-center justify-between border-b px-3 py-1 text-[11px]'>
-            <span className='font-mono text-[10px] tracking-wider uppercase'>LaTeX Math Block</span>
+          <div className='border-border/60 bg-muted/50 text-muted-foreground flex items-center justify-between border-b px-3 py-1 text-2xs'>
+            <span className='font-mono text-3xs tracking-wider uppercase'>LaTeX Math Block</span>
             <button
               type='button'
               onClick={() => setIsEditing(true)}
-              className='border-border/50 bg-background/60 text-muted-foreground hover:bg-background hover:text-foreground inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-medium transition-colors'
+              className='border-border/50 bg-background/60 text-muted-foreground hover:bg-background hover:text-foreground inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-0.5 text-2xs font-medium transition-colors'
               title='Edit formula'
             >
               <Edit2Icon className='size-3' />

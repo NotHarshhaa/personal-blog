@@ -52,7 +52,7 @@ export const HudFooter = () => {
   return (
     <footer
       aria-label='System telemetry'
-      className='border-border/60 bg-background/80 text-muted-foreground pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden border-t px-4 py-2 font-mono text-[10px] tracking-wider uppercase backdrop-blur-xs select-none sm:block lg:px-8'
+      className='border-border/60 bg-background/80 text-muted-foreground pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden border-t px-4 py-2 font-mono text-3xs tracking-wider uppercase backdrop-blur-xs select-none sm:block lg:px-8'
     >
       <div className='mx-auto flex w-full max-w-[90rem] items-center justify-between'>
         {/* Left Telemetry */}

@@ -952,7 +952,7 @@ export function AudioDispatchTopBar() {
         <button
           type='button'
           onClick={() => setIsCollapsed(false)}
-          className='border-border bg-card/95 text-foreground hover:border-foreground flex cursor-pointer items-center gap-1.5 border border-t-0 px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase shadow-sm backdrop-blur-md transition-colors'
+          className='border-border bg-card/95 text-foreground hover:border-foreground flex cursor-pointer items-center gap-1.5 border border-t-0 px-2.5 py-1 font-mono text-3xs tracking-wider uppercase shadow-sm backdrop-blur-md transition-colors'
           title='Expand audio player'
           aria-label='Expand audio player'
         >
@@ -985,12 +985,12 @@ export function AudioDispatchTopBar() {
             )}
           </button>
 
-          <div className='text-muted-foreground flex items-center gap-1.5 text-[10px] uppercase'>
+          <div className='text-muted-foreground flex items-center gap-1.5 text-3xs uppercase'>
             <HeadphonesIcon className='text-foreground size-3' />
             <span className='text-foreground hidden font-semibold sm:inline'>AUDIO DISPATCH</span>
             <span className='text-muted-foreground/60'>{'//'}</span>
             <span className='text-muted-foreground'>COMMUTER BRIEF</span>
-            <span className='border-border/80 bg-card text-foreground ml-1 border px-1 py-0.5 text-[8px] tracking-wider'>
+            <span className='border-border/80 bg-card text-foreground ml-1 border px-1 py-0.5 text-4xs tracking-wider'>
               {playbackStatus}
             </span>
           </div>
@@ -1037,7 +1037,7 @@ export function AudioDispatchTopBar() {
         </div>
 
         {/* Right: Timestamp, Speed Toggle & Collapse */}
-        <div className='flex items-center gap-2 text-[10px]'>
+        <div className='flex items-center gap-2 text-3xs'>
           <span className='text-muted-foreground xs:inline hidden tabular-nums'>
             <span className='text-foreground font-semibold'>{formatTime(currentTime)}</span>
             <span className='text-muted-foreground/50'> / </span>
@@ -1116,7 +1116,7 @@ export function AudioDispatchHero() {
               Audio dispatch // engine offline
             </span>
           </div>
-          <span className='border-border/80 bg-muted/40 text-muted-foreground border px-1.5 py-0.5 text-[9px] uppercase'>
+          <span className='border-border/80 bg-muted/40 text-muted-foreground border px-1.5 py-0.5 text-4xs uppercase'>
             DEEP DIVE ({minutes} MIN READ)
           </span>
         </div>
@@ -1139,12 +1139,12 @@ export function AudioDispatchHero() {
           <span className='text-foreground text-xs font-bold tracking-wider uppercase'>
             Audio Dispatch // Commuter Briefing
           </span>
-          <span className='border-border/80 bg-muted/40 text-muted-foreground border px-1.5 py-0.5 text-[9px] uppercase'>
+          <span className='border-border/80 bg-muted/40 text-muted-foreground border px-1.5 py-0.5 text-4xs uppercase'>
             DEEP DIVE ({minutes} MIN READ)
           </span>
         </div>
 
-        <div className='text-muted-foreground flex items-center gap-2 text-[10px]'>
+        <div className='text-muted-foreground flex items-center gap-2 text-3xs'>
           <span className='bg-foreground size-1.5' />
           <span>SOURCE: BROWSER VOICE</span>
         </div>
@@ -1194,7 +1194,7 @@ export function AudioDispatchHero() {
 
       {/* Narration Voice: language group + narrator gender */}
       <div className='border-border/80 bg-background flex flex-wrap items-center gap-2 border px-2.5 py-1.5'>
-        <span className='text-muted-foreground/70 flex items-center gap-1 font-mono text-[9px] tracking-widest uppercase'>
+        <span className='text-muted-foreground/70 flex items-center gap-1 font-mono text-4xs tracking-widest uppercase'>
           <LanguagesIcon className='size-3' aria-hidden />
           Voice
         </span>
@@ -1203,7 +1203,7 @@ export function AudioDispatchHero() {
           value={voiceLang}
           onChange={(e) => setVoicePreference(e.target.value, voiceGender)}
           aria-label='Narration language'
-          className='border-border bg-background text-foreground focus:border-foreground h-6 cursor-pointer border px-1.5 font-mono text-[10px] uppercase outline-none'
+          className='border-border bg-background text-foreground focus:border-foreground h-6 cursor-pointer border px-1.5 font-mono text-3xs uppercase outline-none'
         >
           <option value='auto'>Auto</option>
           {voiceGroups.map((group) => (
@@ -1222,7 +1222,7 @@ export function AudioDispatchHero() {
               aria-pressed={voiceGender === gender}
               title={`Narrator gender: ${gender}`}
               className={cn(
-                'cursor-pointer px-2 py-0.5 font-mono text-[10px] uppercase transition-colors',
+                'cursor-pointer px-2 py-0.5 font-mono text-3xs uppercase transition-colors',
                 voiceGender === gender
                   ? 'bg-foreground text-background font-semibold'
                   : 'text-muted-foreground hover:text-foreground'
@@ -1234,7 +1234,7 @@ export function AudioDispatchHero() {
         </div>
 
         {activeVoiceName && (
-          <span className='text-muted-foreground/60 ml-auto truncate font-mono text-[9px] uppercase'>
+          <span className='text-muted-foreground/60 ml-auto truncate font-mono text-4xs uppercase'>
             {activeVoiceName}
           </span>
         )}
@@ -1274,7 +1274,7 @@ export function AudioDispatchHero() {
             className='px-2'
           >
             <RewindIcon className='size-3' />
-            <span className='text-[10px]'>15s</span>
+            <span className='text-3xs'>15s</span>
           </Button>
 
           <Button
@@ -1286,13 +1286,13 @@ export function AudioDispatchHero() {
             className='px-2'
           >
             <FastForwardIcon className='size-3' />
-            <span className='text-[10px]'>15s</span>
+            <span className='text-3xs'>15s</span>
           </Button>
         </div>
 
         {/* Time Elapsed & Duration Display */}
         <div className='flex items-center gap-2'>
-          <div className='border-border/80 bg-background border px-2 py-1 font-mono text-[11px] tabular-nums'>
+          <div className='border-border/80 bg-background border px-2 py-1 font-mono text-2xs tabular-nums'>
             <span className='text-foreground font-semibold'>{formatTime(currentTime)}</span>
             <span className='text-muted-foreground/60'> / </span>
             <span className='text-muted-foreground'>{formatTime(duration)}</span>
@@ -1308,7 +1308,7 @@ export function AudioDispatchHero() {
                 aria-label={`Play at ${rate} times speed`}
                 aria-pressed={playbackRate === rate}
                 className={cn(
-                  'cursor-pointer px-2 py-1 text-[10px] transition-colors',
+                  'cursor-pointer px-2 py-1 text-3xs transition-colors',
                   playbackRate === rate
                     ? 'bg-foreground text-background font-semibold'
                     : 'text-muted-foreground hover:text-foreground'

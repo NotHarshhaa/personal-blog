@@ -67,7 +67,21 @@
   :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     font-weight: 500;
     text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklch, var(--signal) 55%, transparent);
     text-underline-offset: 3px;
+    transition:
+      color 0.15s ease-out,
+      text-decoration-color 0.15s ease-out;
+
+    &:hover {
+      color: var(--signal);
+      text-decoration-color: var(--signal);
+    }
+  }
+
+  :where(h1, h2, h3, h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
 
   :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *)):not(:where(pre *)) {

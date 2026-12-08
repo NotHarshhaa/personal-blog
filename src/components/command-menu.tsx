@@ -340,7 +340,7 @@ export const CommandMenu = ({
                 >
                   <TagIcon className='text-muted-foreground size-3.5 shrink-0' />
                   <span className='font-mono text-xs tracking-wider uppercase'>#{topic}</span>
-                  <CommandShortcut className='font-mono text-[9px]'>Filter</CommandShortcut>
+                  <CommandShortcut className='font-mono text-4xs'>Filter</CommandShortcut>
                 </CommandItem>
               ))}
             </div>
@@ -377,16 +377,16 @@ export const CommandMenu = ({
         </CommandList>
 
         {/* Keyboard Shortcuts Footer */}
-        <div className='border-border bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-4 py-2.5 font-mono text-[11px] select-none'>
+        <div className='border-border bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-4 py-2.5 font-mono text-2xs select-none'>
           <div className='flex items-center gap-3'>
             <span className='flex items-center gap-1.5'>
-              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-[10px]'>
+              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-3xs'>
                 ↑↓
               </kbd>
               <span>Navigate</span>
             </span>
             <span className='flex items-center gap-1.5'>
-              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-[10px]'>
+              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-3xs'>
                 ↵
               </kbd>
               <span>Select</span>
@@ -395,7 +395,7 @@ export const CommandMenu = ({
           <div className='flex items-center gap-2.5'>
             <span className='text-muted-foreground/70 hidden sm:inline'>DevOps, Cloud & AI</span>
             <span className='flex items-center gap-1'>
-              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-[10px]'>
+              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-3xs'>
                 ESC
               </kbd>
               <span>Close</span>
@@ -436,7 +436,7 @@ const PostItem = ({ post, onSelect, showScore = false }: PostItemProps) => (
           {post.tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className='border-border/80 bg-background/80 text-muted-foreground group-data-[selected=true]:border-foreground/60 group-data-[selected=true]:text-foreground border px-1.5 py-0.5 font-mono text-[9px] tracking-wider uppercase'
+              className='border-border/80 bg-background/80 text-muted-foreground group-data-[selected=true]:border-foreground/60 group-data-[selected=true]:text-foreground border px-1.5 py-0.5 font-mono text-4xs tracking-wider uppercase'
             >
               #{tag}
             </span>
@@ -445,7 +445,7 @@ const PostItem = ({ post, onSelect, showScore = false }: PostItemProps) => (
       )}
     </div>
     {showScore && typeof post.score === 'number' && (
-      <span className='border-border bg-muted/40 text-muted-foreground mt-0.5 shrink-0 border px-1.5 py-0.5 font-mono text-[9px]'>
+      <span className='border-border bg-muted/40 text-muted-foreground mt-0.5 shrink-0 border px-1.5 py-0.5 font-mono text-4xs'>
         {post.score.toFixed(3)}
       </span>
     )}
@@ -491,7 +491,7 @@ const NavItems = ({
       >
         <DicesIcon className='text-muted-foreground size-4 shrink-0' />
         <span>Open a Random Article</span>
-        <CommandShortcut className='font-mono text-[10px]'>Random</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>Random</CommandShortcut>
       </CommandItem>
     )}
 
@@ -503,7 +503,7 @@ const NavItems = ({
       >
         <SquareTerminalIcon className='text-muted-foreground size-4 shrink-0' />
         <span>Guest Shell — interactive reader terminal</span>
-        <CommandShortcut className='font-mono text-[10px]'>Shell</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>Shell</CommandShortcut>
       </CommandItem>
     )}
 
@@ -515,7 +515,7 @@ const NavItems = ({
       >
         <SquareTerminalIcon className='text-muted-foreground size-4 shrink-0' />
         <span>Snippet Vault — CLI one-liners &amp; 30-second fixes</span>
-        <CommandShortcut className='font-mono text-[10px]'>Vault</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>Vault</CommandShortcut>
       </CommandItem>
     )}
 
@@ -527,7 +527,7 @@ const NavItems = ({
       >
         <CompassIcon className='text-muted-foreground size-4 shrink-0' />
         <span>Learning Roadmaps & Series</span>
-        <CommandShortcut className='font-mono text-[10px]'>Roadmaps</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>Roadmaps</CommandShortcut>
       </CommandItem>
     )}
 
@@ -539,7 +539,7 @@ const NavItems = ({
       >
         <BookmarkIcon className='text-muted-foreground size-4 shrink-0' />
         <span>Bookmarks & Read Later</span>
-        <CommandShortcut className='font-mono text-[10px]'>Saved</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>Saved</CommandShortcut>
       </CommandItem>
     )}
 
@@ -551,7 +551,7 @@ const NavItems = ({
       >
         <MailIcon className='text-muted-foreground size-4 shrink-0' />
         <span>DevOps & AI Dispatch</span>
-        <CommandShortcut className='font-mono text-[10px]'>Newsletter</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>Newsletter</CommandShortcut>
       </CommandItem>
     )}
 
@@ -585,7 +585,7 @@ const NavItems = ({
       >
         <ShieldIcon className='text-muted-foreground size-4 shrink-0' />
         <span>Admin Dashboard</span>
-        <CommandShortcut className='font-mono text-[10px]'>Admin</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>Admin</CommandShortcut>
       </CommandItem>
     )}
 
@@ -597,7 +597,7 @@ const NavItems = ({
       >
         <SquareTerminalIcon className='text-muted-foreground size-4 shrink-0' />
         <span>Manage Snippet Vault</span>
-        <CommandShortcut className='font-mono text-[10px]'>Admin</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>Admin</CommandShortcut>
       </CommandItem>
     )}
 
@@ -609,7 +609,7 @@ const NavItems = ({
       >
         <RssIcon className='text-foreground size-4 shrink-0' />
         <span>RSS Feed (/feed.xml)</span>
-        <CommandShortcut className='font-mono text-[10px]'>XML</CommandShortcut>
+        <CommandShortcut className='font-mono text-3xs'>XML</CommandShortcut>
       </CommandItem>
     )}
 

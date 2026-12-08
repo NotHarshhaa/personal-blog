@@ -578,7 +578,7 @@ export const MarkdownDialog = ({ editor, onMetadataExtracted }: MarkdownDialogPr
             <div className='border-border/80 bg-muted/20 flex flex-wrap items-center justify-between gap-3 rounded-md border px-3 py-2.5'>
               <div className='space-y-0.5'>
                 <span className='text-xs font-medium'>Insertion Strategy</span>
-                <p className='text-muted-foreground text-[11px]'>
+                <p className='text-muted-foreground text-2xs'>
                   Choose how the converted markdown is placed into the document
                 </p>
               </div>
@@ -630,7 +630,7 @@ export const MarkdownDialog = ({ editor, onMetadataExtracted }: MarkdownDialogPr
                 <Label htmlFor='md-export' className='text-xs font-medium'>
                   Current Document in Markdown Format
                 </Label>
-                <span className='text-muted-foreground text-[11px]'>
+                <span className='text-muted-foreground text-2xs'>
                   {exportedMarkdown.length} characters
                 </span>
               </div>

@@ -29,11 +29,11 @@ const SnippetCard = ({ snippet }: { snippet: SnippetCardData }) => {
     <Frame className='group/snippet hover:border-foreground/60 transition-colors'>
       <div className='border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 sm:px-5'>
         <div className='flex items-center gap-2'>
-          <span className='border-border bg-background text-foreground flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider uppercase'>
+          <span className='border-border bg-background text-foreground flex items-center gap-1.5 border px-2 py-0.5 font-mono text-3xs font-semibold tracking-wider uppercase'>
             <Icon className='size-3' />
             {snippet.language}
           </span>
-          <span className='text-muted-foreground hidden items-center gap-1.5 font-mono text-[10px] sm:inline-flex'>
+          <span className='text-muted-foreground hidden items-center gap-1.5 font-mono text-3xs sm:inline-flex'>
             <Calendar className='size-3' />
             <time dateTime={dateTime}>{formatPostDate(snippet.createdAt, { relative: true })}</time>
           </span>
@@ -42,7 +42,7 @@ const SnippetCard = ({ snippet }: { snippet: SnippetCardData }) => {
           <CopyRawButton text={snippet.code} successMessage={`"${snippet.title}" copied raw`} />
           <Link
             href={`/snippets/${snippet.id}`}
-            className='text-muted-foreground hover:text-foreground flex items-center gap-1 border border-transparent px-1.5 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors'
+            className='text-muted-foreground hover:text-foreground flex items-center gap-1 border border-transparent px-1.5 py-1 font-mono text-2xs tracking-wider uppercase transition-colors'
           >
             Open
             <ArrowUpRight className='size-3.5 transition-transform group-hover/snippet:translate-x-0.5 group-hover/snippet:-translate-y-0.5' />
@@ -64,7 +64,7 @@ const SnippetCard = ({ snippet }: { snippet: SnippetCardData }) => {
 
         <div className='border-border bg-muted/60 relative mt-4 border'>
           <CornerBrackets className='size-1.5' />
-          <div className='border-border bg-card text-muted-foreground flex items-center gap-1.5 border-b px-3 py-1.5 font-mono text-[10px] tracking-wider uppercase'>
+          <div className='border-border bg-card text-muted-foreground flex items-center gap-1.5 border-b px-3 py-1.5 font-mono text-3xs tracking-wider uppercase'>
             <TerminalIcon className='size-3' />
             <span>{snippet.language}</span>
             <span className='ml-auto'>
@@ -85,7 +85,7 @@ const SnippetCard = ({ snippet }: { snippet: SnippetCardData }) => {
               <li key={tag}>
                 <Link
                   href={`/snippets?tag=${encodeURIComponent(tag)}`}
-                  className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2 py-0.5 font-mono text-[10px] tracking-wide uppercase transition-colors'
+                  className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2 py-0.5 font-mono text-3xs tracking-wide uppercase transition-colors'
                 >
                   #{tag}
                 </Link>

@@ -24,9 +24,9 @@ const Toaster = (props: ToasterProps) => {
             'group toast group-[.toaster]:bg-card group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg group-[.toaster]:rounded-none',
           description: 'group-[.toast]:text-muted-foreground',
           actionButton:
-            'group-[.toast]:bg-foreground group-[.toast]:text-background group-[.toast]:font-mono group-[.toast]:text-[11px] group-[.toast]:rounded-none group-[.toast]:uppercase group-[.toast]:tracking-wider group-[.toast]:font-semibold',
+            'group-[.toast]:bg-foreground group-[.toast]:text-background group-[.toast]:font-mono group-[.toast]:text-2xs group-[.toast]:rounded-none group-[.toast]:uppercase group-[.toast]:tracking-wider group-[.toast]:font-semibold',
           cancelButton:
-            'group-[.toast]:bg-muted group-[.toast]:text-muted-foreground group-[.toast]:font-mono group-[.toast]:text-[11px] group-[.toast]:rounded-none',
+            'group-[.toast]:bg-muted group-[.toast]:text-muted-foreground group-[.toast]:font-mono group-[.toast]:text-2xs group-[.toast]:rounded-none',
           closeButton:
             'group-[.toast]:bg-background group-[.toast]:border-border group-[.toast]:rounded-none'
         }

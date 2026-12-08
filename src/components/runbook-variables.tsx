@@ -285,7 +285,7 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
         <button
           type="button"
           onClick={() => setIsAddingNew(true)}
-          className="inline-flex items-center gap-1.5 border border-dashed border-border bg-card/60 px-2.5 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 border border-dashed border-border bg-card/60 px-2.5 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
         >
           <SlidersHorizontal className="size-3" />
           <span>+ Parameterize Runbook (Inject Custom Variables)</span>
@@ -321,14 +321,14 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/40 px-3.5 py-2 sm:px-4">
         <div className="flex items-center gap-2">
           <Terminal className="size-3.5 text-foreground" />
-          <span className="font-mono text-[11px] font-semibold tracking-wider uppercase text-foreground">
+          <span className="font-mono text-2xs font-semibold tracking-wider uppercase text-foreground">
             Runbook Parameters // Live Code Injection
           </span>
-          <span className="border border-border bg-background px-1.5 py-0.2 font-mono text-[9px] text-muted-foreground">
+          <span className="border border-border bg-background px-1.5 py-0.2 font-mono text-4xs text-muted-foreground">
             {activeCount} {activeCount === 1 ? 'variable' : 'variables'}
           </span>
           {hasCustomizations && (
-            <span className="inline-flex items-center gap-1 border border-foreground/30 bg-foreground/10 px-1.5 py-0.2 font-mono text-[9px] font-medium text-foreground">
+            <span className="inline-flex items-center gap-1 border border-foreground/30 bg-foreground/10 px-1.5 py-0.2 font-mono text-4xs font-medium text-foreground">
               <span className="size-1.5 animate-pulse bg-foreground" />
               Customized
             </span>
@@ -341,7 +341,7 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
               type="button"
               onClick={resetVariables}
               title="Reset parameters to article defaults"
-              className="inline-flex items-center gap-1 border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+              className="inline-flex items-center gap-1 border border-border bg-background px-2 py-0.5 font-mono text-3xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
             >
               <RefreshCw className="size-2.5" />
               <span>Reset</span>
@@ -362,7 +362,7 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
       {/* Expanded Content Area */}
       {isExpanded && (
         <div className="space-y-3 p-3.5 sm:p-4">
-          <p className="font-mono text-[11px] leading-relaxed text-muted-foreground">
+          <p className="font-mono text-2xs leading-relaxed text-muted-foreground">
             Type your custom values below. All terminal commands, Kubernetes manifests, and
             configurations on this page will automatically update before you copy them.
           </p>
@@ -381,7 +381,7 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
                   )}
                 >
                   {/* Label / Key */}
-                  <span className="flex shrink-0 items-center gap-1 border-r border-border bg-muted/30 px-2 py-1.5 text-[11px] font-medium text-foreground">
+                  <span className="flex shrink-0 items-center gap-1 border-r border-border bg-muted/30 px-2 py-1.5 text-2xs font-medium text-foreground">
                     ${key}
                   </span>
 
@@ -391,7 +391,7 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
                     value={val}
                     onChange={(e) => setVariable(key, e.target.value)}
                     placeholder={defaults[key] ?? 'value...'}
-                    className="w-full min-w-0 bg-transparent px-2 py-1.5 font-mono text-[11px] text-foreground placeholder:text-muted-foreground/40 focus:outline-none"
+                    className="w-full min-w-0 bg-transparent px-2 py-1.5 font-mono text-2xs text-foreground placeholder:text-muted-foreground/40 focus:outline-none"
                   />
 
                   {/* Remove custom param if user-added */}
@@ -424,7 +424,7 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
                   value={newKey}
                   onChange={(e) => setNewKey(e.target.value)}
                   placeholder="PARAM_NAME"
-                  className="w-32 border border-border bg-background px-2 py-1 font-mono text-[11px] uppercase text-foreground placeholder:normal-case placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none"
+                  className="w-32 border border-border bg-background px-2 py-1 font-mono text-2xs uppercase text-foreground placeholder:normal-case placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none"
                 />
               </div>
               <span className="text-muted-foreground">=</span>
@@ -433,11 +433,11 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
                 value={newVal}
                 onChange={(e) => setNewVal(e.target.value)}
                 placeholder="custom-value"
-                className="w-40 border border-border bg-background px-2 py-1 font-mono text-[11px] text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none"
+                className="w-40 border border-border bg-background px-2 py-1 font-mono text-2xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 border border-foreground bg-foreground px-2 py-1 font-mono text-[10px] text-background transition-colors hover:bg-foreground/90"
+                className="inline-flex items-center gap-1 border border-foreground bg-foreground px-2 py-1 font-mono text-3xs text-background transition-colors hover:bg-foreground/90"
               >
                 <CornerDownLeft className="size-3" />
                 <span>Inject</span>
@@ -445,13 +445,13 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
               <button
                 type="button"
                 onClick={() => setIsAddingNew(false)}
-                className="border border-border bg-background px-2 py-1 font-mono text-[10px] text-muted-foreground hover:text-foreground"
+                className="border border-border bg-background px-2 py-1 font-mono text-3xs text-muted-foreground hover:text-foreground"
               >
                 Cancel
               </button>
             </form>
           ) : (
-            <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-muted-foreground">
+            <div className="flex items-center justify-between pt-1 font-mono text-3xs text-muted-foreground">
               <button
                 type="button"
                 onClick={() => setIsAddingNew(true)}
