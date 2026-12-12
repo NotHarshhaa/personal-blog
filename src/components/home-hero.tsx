@@ -8,7 +8,6 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 
-import { IconTile } from '@/components/section'
 import { Button } from '@/components/ui'
 import ViewsBadge from '@/components/views-badge'
 import { SITE_NAME } from '@/lib/constants'
@@ -36,15 +35,17 @@ const SECTIONS = [
 
 const HomeHero = () => {
   return (
-    <header className='grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-14'>
-      <div>
-        <h1 className='text-4xl leading-[1.1] font-semibold sm:text-5xl'>{SITE_NAME}</h1>
-        <p className='text-muted-foreground mt-4 max-w-2xl text-lg'>
+    <header className='panel overflow-hidden rounded-3xl'>
+      <div className='px-5 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-20'>
+        <h1 className='max-w-[14ch] text-5xl leading-[0.98] font-semibold sm:text-7xl xl:text-8xl'>
+          {SITE_NAME}
+        </h1>
+        <p className='text-muted-foreground mt-6 max-w-3xl text-lg sm:text-xl'>
           Deep dives into Kubernetes clustering, Terraform GitOps, distributed LLMOps, cloud
           architecture, low-latency MLOps and Linux kernel internals, plus platform engineering and
           high-reliability systems design.
         </p>
-        <div className='mt-6 flex flex-wrap items-center gap-3'>
+        <div className='mt-8 flex flex-wrap items-center gap-3'>
           <Button asChild>
             <a href='#archive'>
               Browse articles
@@ -61,20 +62,23 @@ const HomeHero = () => {
         </div>
       </div>
 
-      <nav aria-label='More on this blog'>
-        <ul className='border-border bg-card divide-border divide-y overflow-hidden rounded-2xl border'>
-          {SECTIONS.map((item) => (
-            <li key={item.href}>
+      <nav aria-label='More on this blog' className='border-border border-t'>
+        <ul className='divide-border grid max-md:divide-y md:grid-cols-3 md:divide-x'>
+          {SECTIONS.map(({ href, title, note, icon: Icon }) => (
+            <li key={href}>
               <Link
-                href={item.href}
-                className='hover:bg-muted flex items-center gap-4 p-4 transition-colors focus-visible:-outline-offset-2'
+                href={href}
+                className='group hover:bg-card flex h-full items-start gap-4 px-5 py-5 transition-colors focus-visible:-outline-offset-2 sm:px-8 lg:px-12 lg:py-6'
               >
-                <IconTile icon={item.icon} />
+                <Icon aria-hidden className='text-primary mt-0.5 size-5 shrink-0' />
                 <span className='min-w-0 flex-1'>
-                  <span className='block font-medium'>{item.title}</span>
-                  <span className='text-muted-foreground block text-sm'>{item.note}</span>
+                  <span className='block text-lg leading-snug font-medium'>{title}</span>
+                  <span className='text-muted-foreground mt-0.5 block'>{note}</span>
                 </span>
-                <ChevronRightIcon aria-hidden className='text-muted-foreground size-4 shrink-0' />
+                <ChevronRightIcon
+                  aria-hidden
+                  className='text-muted-foreground mt-1 size-4 shrink-0 transition-transform group-hover:translate-x-0.5'
+                />
               </Link>
             </li>
           ))}

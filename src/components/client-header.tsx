@@ -329,7 +329,7 @@ const ClientHeader = ({ user }: Props) => {
         onChange={(e) => setSearch(e.target.value)}
         placeholder='Search posts'
         aria-label='Search posts'
-        className='border-border bg-card placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-12 w-full rounded-full border pr-4 pl-11 text-base outline-none focus:ring-3'
+        className='border-input bg-background placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-12 w-full rounded-full border pr-4 pl-11 text-base outline-none focus:ring-3'
         onFocus={() => search && setShowDropdown(true)}
       />
       {showDropdown && (

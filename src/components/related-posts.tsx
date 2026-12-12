@@ -46,7 +46,7 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
           <li key={post.id}>
             <Link
               href={`/posts/${post.id}`}
-              className='border-border bg-card hover:border-primary flex h-full flex-col rounded-2xl border p-5 transition-colors'
+              className='bg-card hover:bg-muted flex h-full flex-col rounded-2xl p-5 transition-colors'
             >
               <h3 className='line-clamp-3 text-lg leading-snug font-semibold'>{post.title}</h3>
               {post.description && (

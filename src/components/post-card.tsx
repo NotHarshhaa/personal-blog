@@ -54,7 +54,9 @@ const PostTags = ({ tags, activeTag, onSelect }: PostTagsProps) => (
           className={cn(
             tagClass,
             'relative z-10 cursor-pointer transition-colors',
-            isSelected ? 'bg-foreground text-background' : 'hover:bg-primary/10 hover:text-primary'
+            isSelected
+              ? 'bg-primary text-primary-foreground'
+              : 'hover:bg-primary/10 hover:text-primary'
           )}
           aria-pressed={isSelected}
           aria-label={`Filter by topic: ${tag}`}
@@ -112,9 +114,9 @@ type PostBannerProps = {
 const PostBanner = ({ src, featured, wide }: PostBannerProps) => (
   <div
     className={cn(
-      'border-border aspect-video overflow-hidden border-b',
+      'aspect-video overflow-hidden',
       featured && 'sm:aspect-auto',
-      wide && 'lg:flex lg:items-center lg:border-r lg:border-b-0'
+      wide && 'lg:flex lg:items-center'
     )}
   >
     {/* eslint-disable-next-line @next/next/no-img-element -- supports arbitrary external URLs and local paths */}
@@ -170,11 +172,11 @@ const PostCard = memo((props: PostCardProps) => {
   return (
     <article
       className={cn(
-        'border-border bg-card hover:border-primary relative flex min-w-0 flex-col overflow-hidden rounded-2xl border transition-colors',
+        'bg-card hover:bg-muted relative flex min-w-0 flex-col overflow-hidden rounded-2xl transition-colors',
         featured && 'sm:col-span-2',
         wide && 'lg:col-span-3',
         wide && banner && 'lg:grid lg:grid-cols-2',
-        !published && 'border-dashed'
+        !published && 'border-input border border-dashed'
       )}
     >
       {banner && <PostBanner src={banner} featured={featured} wide={wide} />}
@@ -195,7 +197,7 @@ const PostCard = memo((props: PostCardProps) => {
         <h3
           className={cn(
             'leading-snug font-semibold',
-            featured ? 'line-clamp-3 text-xl sm:text-2xl' : 'line-clamp-3 text-lg'
+            featured ? 'line-clamp-3 text-2xl sm:text-3xl' : 'line-clamp-3 text-xl'
           )}
         >
           {/* The link covers the whole card; tags, author and menu sit above it */}

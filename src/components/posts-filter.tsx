@@ -254,8 +254,8 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
           <Title
             className={
               layout === 'full'
-                ? 'text-3xl font-semibold sm:text-4xl'
-                : 'text-xl font-semibold sm:text-2xl'
+                ? 'pt-2 text-4xl leading-[1.05] font-semibold sm:pt-6 sm:text-6xl'
+                : 'text-3xl leading-tight font-semibold sm:text-4xl'
             }
           >
             {getTitle()}
@@ -290,7 +290,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder='Search articles'
             aria-label='Search articles'
-            className='border-border bg-card placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-11 w-full rounded-full border pr-11 pl-11 text-base outline-none focus:ring-3'
+            className='border-input bg-background placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-11 w-full rounded-full border pr-11 pl-11 text-base outline-none focus:ring-3'
           />
           {searchQuery && (
             <button
@@ -306,7 +306,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
         <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
           <SelectTrigger
             aria-label='Sort articles'
-            className='border-border bg-card shrink-0 rounded-full px-4 sm:w-36'
+            className='border-input bg-background shrink-0 rounded-full px-4 sm:w-36'
           >
             <SelectValue />
           </SelectTrigger>
@@ -348,7 +348,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
                 tagClass,
                 'inline-flex min-h-8 cursor-pointer items-center gap-1.5 transition-colors',
                 isSelected
-                  ? 'bg-foreground text-background'
+                  ? 'bg-primary text-primary-foreground'
                   : 'hover:bg-primary/10 hover:text-primary'
               )}
               aria-pressed={isSelected}

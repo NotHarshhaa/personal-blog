@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import '@/styles/globals.css'
 
 import { GeistMono } from 'geist/font/mono'
-import { Instrument_Sans, Space_Grotesk } from 'next/font/google'
+import { Funnel_Display, Instrument_Sans, Space_Grotesk } from 'next/font/google'
 
 import Footer from '@/components/footer'
 import Header from '@/components/header'
@@ -21,10 +21,18 @@ const instrumentSans = Instrument_Sans({
   display: 'swap'
 })
 
+const funnelDisplay = Funnel_Display({
+  subsets: ['latin'],
+  variable: '--font-funnel-display',
+  display: 'swap'
+})
+
+/** Only for articles that use the editor's Space Grotesk font option. */
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk',
-  display: 'swap'
+  display: 'swap',
+  preload: false
 })
 
 type RootLayoutProps = {
@@ -128,8 +136,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f8f5' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a100d' }
+    { media: '(prefers-color-scheme: light)', color: '#fbfdfd' },
+    { media: '(prefers-color-scheme: dark)', color: '#071215' }
   ]
 }
 
@@ -162,6 +170,7 @@ const RootLayout = (props: RootLayoutProps) => {
       className={cn(
         'min-h-screen font-sans antialiased',
         instrumentSans.variable,
+        funnelDisplay.variable,
         spaceGrotesk.variable,
         GeistMono.variable
       )}

@@ -185,7 +185,7 @@ const RoadmapsPage = async () => {
                   <li key={post.id}>
                     <Link
                       href={`/posts/${post.id}`}
-                      className='group border-border bg-card hover:border-primary flex items-start gap-4 rounded-2xl border p-4 transition-colors sm:p-5'
+                      className='group bg-card hover:bg-muted flex items-start gap-4 rounded-2xl p-4 transition-colors sm:p-5'
                     >
                       <span
                         aria-hidden

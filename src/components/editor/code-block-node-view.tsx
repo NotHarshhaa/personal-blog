@@ -139,7 +139,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
               className={cn(
                 'inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-sm transition-colors',
                 showLineNumbers
-                  ? 'border-foreground bg-foreground text-background'
+                  ? 'bg-primary text-primary-foreground border-transparent'
                   : 'border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground'
               )}
               title='Toggle line numbers'

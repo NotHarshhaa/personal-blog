@@ -13,10 +13,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 const HomePage = () => {
   return (
-    <div className='space-y-12 sm:space-y-16'>
+    <div className='space-y-16 sm:space-y-24'>
       <HomeHero />
 
-      <div className='grid min-w-0 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start'>
+      <div className='grid min-w-0 gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start'>
         <section aria-label='Articles' id='archive' className='min-w-0 scroll-mt-24'>
           <Suspense fallback={<PostsPlaceholder />}>
             <Posts layout='rail' />

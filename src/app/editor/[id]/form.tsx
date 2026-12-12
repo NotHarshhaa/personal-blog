@@ -472,7 +472,7 @@ const Form = (props: FormProps) => {
                       className={cn(
                         'inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm transition-colors',
                         isSelected
-                          ? 'border-foreground bg-foreground text-background'
+                          ? 'bg-primary text-primary-foreground border-transparent'
                           : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
                       )}
                       aria-pressed={isSelected}

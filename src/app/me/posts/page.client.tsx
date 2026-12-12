@@ -240,7 +240,7 @@ export const PostsClient = ({ posts, user }: ContentProps) => {
         <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
           <SelectTrigger
             aria-label='Sort posts'
-            className='border-border bg-card shrink-0 rounded-full px-4 sm:w-40'
+            className='border-input bg-background shrink-0 rounded-full px-4 sm:w-40'
           >
             <SelectValue />
           </SelectTrigger>

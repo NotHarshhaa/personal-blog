@@ -147,7 +147,7 @@ export function NewsletterDispatcher({
           id='post-selector'
           value={selectedPostId}
           onChange={(e) => setSelectedPostId(e.target.value)}
-          className='border-border bg-card focus:border-primary h-11 w-full rounded-xl border px-3 outline-none'
+          className='border-input bg-background focus:border-primary h-11 w-full rounded-xl border px-3 outline-none'
         >
           {publishedPosts.map((post) => (
             <option key={post.id} value={post.id}>

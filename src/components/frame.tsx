@@ -10,10 +10,7 @@ type FrameProps = HTMLAttributes<HTMLDivElement> & {
 /** The card every panel on the site sits in. */
 export function Frame({ children, className, as: Comp = 'div', ...props }: Readonly<FrameProps>) {
   return (
-    <Comp
-      className={cn('border-border bg-card relative min-w-0 rounded-2xl border', className)}
-      {...props}
-    >
+    <Comp className={cn('bg-card relative min-w-0 rounded-2xl', className)} {...props}>
       {children}
     </Comp>
   )

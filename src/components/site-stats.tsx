@@ -1,4 +1,3 @@
-import { Frame } from '@/components/frame'
 import { getPosts } from '@/queries/get-posts'
 import { formatPostDate } from '@/utils/format-post-date'
 
@@ -19,19 +18,19 @@ const SiteStats = async () => {
 
   return (
     <section aria-labelledby='stats-title'>
-      <h2 id='stats-title' className='mb-4 text-xl font-semibold'>
+      <h2 id='stats-title' className='mb-4 text-2xl font-semibold'>
         The blog so far
       </h2>
-      <Frame>
-        <dl className='divide-border divide-y'>
-          {stats.map((stat) => (
-            <div key={stat.label} className='flex items-baseline justify-between gap-4 px-4 py-3'>
-              <dt className='text-muted-foreground'>{stat.label}</dt>
-              <dd className='font-heading text-lg font-semibold tabular-nums'>{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Frame>
+      <dl className='border-border grid grid-cols-2 gap-x-6 gap-y-6 border-t pt-5'>
+        {stats.map((stat) => (
+          <div key={stat.label} className='flex flex-col'>
+            <dt className='text-muted-foreground order-2 mt-1'>{stat.label}</dt>
+            <dd className='font-heading order-1 text-2xl leading-tight font-semibold tabular-nums'>
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }

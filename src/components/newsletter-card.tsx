@@ -1,23 +1,21 @@
-import { Frame } from '@/components/frame'
 import NewsletterForm from '@/components/newsletter-form'
 
 export const NewsletterCard = () => (
-  <Frame
-    as='section'
+  <section
     aria-labelledby='newsletter-title'
-    className='grid gap-6 p-6 sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-14'
+    className='panel grid gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-2 lg:items-end lg:gap-14 lg:p-12'
   >
     <div>
-      <h2 id='newsletter-title' className='text-2xl leading-tight font-semibold sm:text-3xl'>
+      <h2 id='newsletter-title' className='text-3xl leading-[1.08] font-semibold sm:text-5xl'>
         Get the next write-up by email
       </h2>
-      <p className='text-muted-foreground mt-3'>
+      <p className='text-muted-foreground mt-5 text-lg'>
         Hands-on notes every two weeks on Kubernetes clustering, Terraform GitOps, distributed ML
         infrastructure, zero-downtime deployments and low-latency LLMOps. No marketing fluff.
       </p>
     </div>
     <NewsletterForm />
-  </Frame>
+  </section>
 )
 
 export default NewsletterCard

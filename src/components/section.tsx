@@ -18,13 +18,13 @@ export const Section = ({ id, title, description, action, className, children }:
     aria-labelledby={`${id}-title`}
     className={cn('min-w-0 scroll-mt-24', className)}
   >
-    <div className='mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2'>
+    <div className='mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2'>
       <div>
-        <h2 id={`${id}-title`} className='text-xl font-semibold sm:text-2xl'>
+        <h2 id={`${id}-title`} className='text-3xl leading-tight font-semibold sm:text-4xl'>
           {title}
         </h2>
         {description != null && (
-          <p className='text-muted-foreground mt-1 max-w-2xl'>{description}</p>
+          <p className='text-muted-foreground mt-2 max-w-2xl text-lg'>{description}</p>
         )}
       </div>
       {action}
@@ -55,8 +55,8 @@ export const pillClass = (active: boolean) =>
   cn(
     'inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors',
     active
-      ? 'border-foreground bg-foreground text-background'
-      : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+      ? 'bg-primary text-primary-foreground border-transparent'
+      : 'bg-muted text-foreground hover:bg-border border-transparent'
   )
 
 /** Scrolls sideways on phones and wraps from the `sm` breakpoint up. */
