@@ -1,11 +1,19 @@
 'use client'
 
-import { Copy, Link as LinkIcon, SendIcon, Share2, X } from 'lucide-react'
+import { SiFacebook, SiX } from '@icons-pack/react-simple-icons'
+import { Link as LinkIcon, Share2 } from 'lucide-react'
 
-import { Button, buttonVariants } from '@/components/ui'
+import { iconButtonClass } from '@/components/section'
 import { SITE_URL } from '@/lib/constants'
 import { cn } from '@/utils'
 import { copyUrl } from '@/utils/copy-url'
+
+/** Simple Icons no longer ships the LinkedIn mark */
+const LinkedInIcon = ({ className }: { className?: string }) => (
+  <svg viewBox='0 0 24 24' fill='currentColor' aria-hidden className={className}>
+    <path d='M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .78 23.2 0 22.22 0Z' />
+  </svg>
+)
 
 type ShareButtonsProps = {
   title: string
@@ -50,73 +58,45 @@ const ShareButtons = ({ title, description, postId, className }: ShareButtonsPro
     await copyUrl(postUrl)
   }
 
+  const networks = [
+    { href: shareLinks.twitter, label: 'Share on X', icon: SiX },
+    { href: shareLinks.linkedin, label: 'Share on LinkedIn', icon: LinkedInIcon },
+    { href: shareLinks.facebook, label: 'Share on Facebook', icon: SiFacebook }
+  ]
+
   return (
-    <div className={cn('flex flex-wrap items-center gap-2', className)}>
-      <Button
-        variant='outline'
-        size='sm'
+    <div className={cn('flex items-center', className)}>
+      <button
+        type='button'
         onClick={handleShare}
-        className='flex items-center gap-2'
+        className={iconButtonClass}
         aria-label='Share post'
+        title='Share'
       >
-        <Share2 className='size-4' />
-        <span className='hidden sm:inline'>Share</span>
-      </Button>
-
-      <Button
-        variant='outline'
-        size='sm'
+        <Share2 className='size-5' />
+      </button>
+      <button
+        type='button'
         onClick={handleCopy}
-        className='flex items-center gap-2'
+        className={iconButtonClass}
         aria-label='Copy link'
+        title='Copy link'
       >
-        <Copy className='size-4' />
-        <span className='hidden sm:inline'>Copy</span>
-      </Button>
-
-      <div className='flex items-center gap-1'>
+        <LinkIcon className='size-5' />
+      </button>
+      {networks.map(({ href, label, icon: Icon }) => (
         <a
-          href={shareLinks.twitter}
+          key={label}
+          href={href}
           target='_blank'
           rel='noopener noreferrer'
-          className={cn(
-            buttonVariants({ variant: 'ghost', size: 'sm' }),
-            'flex h-9 w-9 items-center justify-center p-0'
-          )}
-          aria-label='Share on Twitter'
+          className={iconButtonClass}
+          aria-label={label}
+          title={label}
         >
-          <X className='size-4' />
-          <span className='sr-only'>Share on Twitter</span>
+          <Icon className='size-4.5' />
         </a>
-
-        <a
-          href={shareLinks.linkedin}
-          target='_blank'
-          rel='noopener noreferrer'
-          className={cn(
-            buttonVariants({ variant: 'ghost', size: 'sm' }),
-            'flex h-9 w-9 items-center justify-center p-0'
-          )}
-          aria-label='Share on LinkedIn'
-        >
-          <LinkIcon className='size-4' />
-          <span className='sr-only'>Share on LinkedIn</span>
-        </a>
-
-        <a
-          href={shareLinks.facebook}
-          target='_blank'
-          rel='noopener noreferrer'
-          className={cn(
-            buttonVariants({ variant: 'ghost', size: 'sm' }),
-            'flex h-9 w-9 items-center justify-center p-0'
-          )}
-          aria-label='Share on Facebook'
-        >
-          <SendIcon className='size-4' />
-          <span className='sr-only'>Share on Facebook</span>
-        </a>
-      </div>
+      ))}
     </div>
   )
 }

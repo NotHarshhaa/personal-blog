@@ -68,63 +68,30 @@ const LikeButton = (props: LikeButtonProps) => {
   }
 
   return (
-    <div className='group relative'>
-      <Button
-        corners
-        variant='outline'
-        className={cn(
-          'flex items-center gap-2 px-3.5 py-1.5 font-mono text-xs tracking-wider uppercase transition-all',
-          !user && 'cursor-not-allowed opacity-60',
-          isUserLiked
-            ? 'border-destructive/50 bg-destructive/12 text-destructive hover:bg-destructive/20 hover:border-destructive/75'
-            : 'border-border bg-background text-foreground hover:border-foreground/60 hover:bg-muted/40',
-          isAnimating && 'scale-[1.02]'
-        )}
-        disabled={!user || action.isExecuting}
-        onClick={handleLike}
-        aria-pressed={isUserLiked}
-        aria-label={ariaLabel}
-        tabIndex={0}
-        type='button'
-      >
-        <span className='relative flex items-center'>
-          {action.isExecuting ? (
-            <Loader2Icon className='text-muted-foreground size-4 animate-spin' />
-          ) : (
-            <Heart
-              className={cn(
-                'size-5 transition-all duration-200',
-                isUserLiked ? 'fill-current' : 'text-muted-foreground',
-                isAnimating && 'animate-heart-pop'
-              )}
-            />
+    <Button
+      variant='outline'
+      className={cn(isUserLiked && 'border-destructive/40 bg-destructive/10 text-destructive')}
+      disabled={!user || action.isExecuting}
+      onClick={handleLike}
+      aria-pressed={isUserLiked}
+      aria-label={`${ariaLabel}, ${displayedLikeCount.toLocaleString()} likes`}
+      title={tooltipLabel}
+    >
+      {action.isExecuting ? (
+        <Loader2Icon className='animate-spin' />
+      ) : (
+        <Heart
+          className={cn(
+            'transition-transform duration-200',
+            isUserLiked && 'fill-current',
+            isAnimating && 'scale-125'
           )}
-        </span>
-        <span
-          className={cn('transition-all duration-200', isAnimating && 'scale-110 font-bold')}
-          aria-live='polite'
-        >
-          {displayedLikeCount.toLocaleString()}
-        </span>
-      </Button>
-      {/* Tooltip */}
-      <span className='border-border bg-card text-foreground pointer-events-none absolute top-full left-1/2 z-20 mt-1 w-max -translate-x-1/2 scale-95 border px-2 py-1 text-xs opacity-0 shadow transition-all group-focus-within:opacity-100 group-hover:opacity-100'>
-        {tooltipLabel}
+        />
+      )}
+      <span className='tabular-nums' aria-live='polite'>
+        {displayedLikeCount.toLocaleString()}
       </span>
-      <style>{`
-        @media (prefers-reduced-motion: no-preference) {
-          .animate-heart-pop {
-            animation: heart-pop 0.4s cubic-bezier(.36,1.56,.64,1) both;
-          }
-        }
-        @keyframes heart-pop {
-          0% { transform: scale(1); }
-          30% { transform: scale(1.3); }
-          60% { transform: scale(0.95); }
-          100% { transform: scale(1); }
-        }
-      `}</style>
-    </div>
+    </Button>
   )
 }
 

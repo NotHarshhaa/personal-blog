@@ -29,7 +29,7 @@ const SHORTCUTS = [
     ]
   },
   {
-    group: 'Headings & Blocks',
+    group: 'Headings and blocks',
     items: [
       { label: 'Paragraph', shortcut: 'Ctrl + Alt + 0' },
       { label: 'Heading 1', shortcut: 'Ctrl + Alt + 1' },
@@ -43,7 +43,7 @@ const SHORTCUTS = [
     ]
   },
   {
-    group: 'History & Actions',
+    group: 'History and alignment',
     items: [
       { label: 'Undo', shortcut: 'Ctrl + Z' },
       { label: 'Redo', shortcut: 'Ctrl + Y / Ctrl + Shift + Z' },
@@ -64,7 +64,7 @@ export const EditorStats = ({ text }: EditorStatsProps) => {
   const readingMinutes = Math.max(1, Math.ceil(words / 200))
 
   return (
-    <div className='border-border/60 bg-muted/20 text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t px-3 py-1.5 text-xs'>
+    <div className='border-border text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 text-sm'>
       <div className='flex items-center gap-3'>
         <Dialog open={isHelpOpen} onOpenChange={setIsHelpOpen}>
           <DialogTrigger asChild>
@@ -73,26 +73,23 @@ export const EditorStats = ({ text }: EditorStatsProps) => {
               className='hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 transition-colors'
               aria-label='Keyboard shortcuts'
             >
-              <KeyboardIcon className='size-3.5' />
+              <KeyboardIcon className='size-4' />
               <span>Shortcuts</span>
             </button>
           </DialogTrigger>
           <DialogContent className='sm:max-w-md'>
             <DialogHeader>
-              <DialogTitle className='flex items-center gap-2 text-base'>
-                <KeyboardIcon className='size-5' />
-                <span>Editor Keyboard Shortcuts</span>
-              </DialogTitle>
+              <DialogTitle>Keyboard shortcuts</DialogTitle>
             </DialogHeader>
             <div className='max-h-[60vh] space-y-4 overflow-y-auto pr-1'>
               {SHORTCUTS.map((group) => (
                 <div key={group.group}>
-                  <div className='text-foreground mb-2 text-xs font-semibold'>{group.group}</div>
+                  <div className='mb-2 font-semibold'>{group.group}</div>
                   <div className='space-y-1.5'>
                     {group.items.map((item) => (
-                      <div key={item.label} className='flex items-center justify-between text-xs'>
+                      <div key={item.label} className='flex items-center justify-between text-sm'>
                         <span className='text-muted-foreground'>{item.label}</span>
-                        <kbd className='border-border bg-muted text-foreground border px-1.5 py-0.5 font-mono text-2xs'>
+                        <kbd className='bg-muted rounded-md px-2 py-0.5 font-sans text-sm'>
                           {item.shortcut}
                         </kbd>
                       </div>
@@ -105,7 +102,7 @@ export const EditorStats = ({ text }: EditorStatsProps) => {
         </Dialog>
       </div>
 
-      <div className='flex items-center gap-3 font-mono text-2xs'>
+      <div className='flex items-center gap-3'>
         <span>
           {words} {words === 1 ? 'word' : 'words'}
         </span>

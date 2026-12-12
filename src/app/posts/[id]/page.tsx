@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { ArrowLeft, Clock, Sparkles } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import readingTime from 'reading-time'
@@ -13,7 +13,7 @@ import {
 import BookmarkButton from '@/components/bookmark-button'
 import Controls from '@/components/controls'
 import Editor from '@/components/editor'
-import { CornerBrackets, Frame, FrameBody, StripHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
 import GiscusComments from '@/components/giscus-comments'
 import HeadingAnchors from '@/components/heading-anchors'
 import NewsletterCard from '@/components/newsletter-card'
@@ -22,14 +22,17 @@ import ReadingProgress from '@/components/reading-progress'
 import ReadingResume from '@/components/reading-resume'
 import RelatedPosts from '@/components/related-posts'
 import { RunbookProvider, RunbookVariablesBar } from '@/components/runbook-variables'
+import { tagClass, tagLinkClass } from '@/components/section'
 import SeriesNavigator from '@/components/series-navigator'
 import ShareButtons from '@/components/share-buttons'
 import TableOfContents from '@/components/table-of-contents'
+import { buttonVariants } from '@/components/ui'
 import UserAvatar from '@/components/user-avatar'
 import { getCurrentUser } from '@/lib/auth'
 import { SITE_TITLE, SITE_URL } from '@/lib/constants'
 import { getPostById } from '@/queries/get-post-by-id'
 import { getPostMetadataById } from '@/queries/get-post-metadata-by-id'
+import { cn } from '@/utils'
 import { formatPostDate } from '@/utils/format-post-date'
 
 import LikeButton from './like-button'
@@ -40,9 +43,9 @@ const resolveBannerUrl = (banner: string | null | undefined, fallback: string): 
 }
 
 const getTechnicalDepth = (minutes: number): string => {
-  if (minutes <= 3) return 'QUICK GUIDE'
-  if (minutes <= 7) return 'TUTORIAL'
-  return 'DEEP DIVE'
+  if (minutes <= 3) return 'Quick guide'
+  if (minutes <= 7) return 'Tutorial'
+  return 'Deep dive'
 }
 
 type PostPageProps = {
@@ -196,193 +199,99 @@ const PostPage = async (props: PostPageProps) => {
       <ReadingResume postId={id} />
       <HeadingAnchors />
 
-      <article className='relative z-10 w-full space-y-6 sm:space-y-8'>
-        {/* Top Breadcrumb Bar */}
-        <div className='text-muted-foreground flex items-center justify-between font-mono text-xs'>
+      {/* Header, body and contents share one left edge on wide screens */}
+      <article className='mx-auto max-w-3xl lg:max-w-none'>
+        <header className='lg:max-w-[min(48rem,calc(100%-18rem))]'>
           <Link
-            href='/'
-            className='group hover:text-foreground inline-flex items-center gap-1.5 transition-colors'
+            href='/posts'
+            className='text-muted-foreground hover:text-foreground inline-flex min-h-9 items-center gap-1.5 text-sm font-medium'
           >
-            <ArrowLeft className='size-3.5 transition-transform group-hover:-translate-x-1' />
-            <span>Back to all articles</span>
+            <ArrowLeft aria-hidden className='size-4' />
+            All articles
           </Link>
 
-          {tags.length > 0 && (
-            <Link
-              href={`/?tag=${encodeURIComponent(tags[0]!)}`}
-              className='border-border bg-background hover:border-foreground hover:text-foreground hidden items-center gap-1 border px-2 py-0.5 text-2xs tracking-wider uppercase transition-colors sm:inline-flex'
-            >
-              <span>Topic: #{tags[0]}</span>
-            </Link>
-          )}
-        </div>
+          <h1 className='mt-3 text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl lg:leading-[1.12]'>
+            {title}
+          </h1>
+          {description && <p className='text-muted-foreground mt-4 text-lg'>{description}</p>}
 
-        {/* 1. Article Header Frame */}
-        <Frame as='header'>
-          {/* Blueprint status strip — mirrors the homepage post card */}
-          <StripHeader
-            left={<span className='truncate'>DOC // {id.slice(0, 8)}</span>}
-            right={
-              <>
-                <span className='border-border bg-background/80 text-foreground inline-flex items-center gap-1 border px-1.5 py-px text-4xs font-semibold'>
-                  <Sparkles className='size-2.5' aria-hidden />
-                  {technicalDepth}
-                </span>
-                <span className='inline-flex items-center gap-1'>
-                  <Clock className='size-2.5' aria-hidden />
-                  {readStats.text}
-                </span>
-              </>
-            }
-          />
-
-          <FrameBody className='space-y-5'>
-            {/* Title */}
-            <h1 className='font-heading text-foreground text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl'>
-              {title}
-            </h1>
-
-            {/* Description Subtitle */}
-            {description && (
-              <div className='border-foreground/30 border-l-2 py-0.5 pl-3.5'>
-                <p className='text-muted-foreground max-w-3xl text-base leading-relaxed sm:text-lg'>
-                  {description}
-                </p>
-              </div>
-            )}
-
-            {/* Meta Row: author · date · views */}
-            <div className='text-muted-foreground flex flex-wrap items-center gap-x-2.5 gap-y-2 font-mono text-xs'>
+          <div className='mt-6 flex items-center justify-between gap-3'>
+            <div className='flex min-w-0 items-center gap-3'>
               <Link
                 href={`/users/${author.id}`}
-                className='text-foreground inline-flex items-center gap-2 font-medium transition-opacity hover:opacity-80'
+                className='shrink-0 rounded-full'
                 aria-label={`View posts by ${author.name}`}
               >
                 <UserAvatar
-                  width={18}
-                  height={18}
+                  width={44}
+                  height={44}
                   src={author.image}
-                  alt={author.name}
+                  alt=''
                   userId={author.id}
-                  className='border-border size-4.5 border'
+                  className='size-11'
                 />
-                <span>{author.name}</span>
               </Link>
-              <span aria-hidden>·</span>
-              <time dateTime={dateTime}>{formatPostDate(createdAt, { relative: true })}</time>
-              <span aria-hidden>·</span>
-              <PostViews postId={id} initialViews={views} className='text-xs' />
-              <span aria-hidden>·</span>
-              <Controls id={id} user={user} authorId={author.id} postTitle={title} />
-            </div>
-
-            {/* Tags Pills */}
-            {tags.length > 0 && (
-              <ul className='flex flex-wrap gap-1.5 pt-1' aria-label='Article topics'>
-                {tags.map((tag) => (
-                  <li key={tag}>
-                    <Link
-                      href={`/?tag=${encodeURIComponent(tag)}`}
-                      className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2.5 py-1 font-mono text-2xs tracking-wide uppercase transition-colors'
-                    >
-                      #{tag}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {/* Compact Banner */}
-            {banner && (
-              <div className='border-border bg-muted/10 mx-auto w-full max-w-2xl overflow-hidden border'>
-                {/* eslint-disable-next-line @next/next/no-img-element -- supports arbitrary external URLs and local paths */}
-                <img
-                  src={banner}
-                  alt={title}
-                  className='block h-auto max-h-[340px] w-full object-contain'
-                />
+              <div className='min-w-0'>
+                <Link href={`/users/${author.id}`} className='font-medium hover:underline'>
+                  {author.name}
+                </Link>
+                <div className='text-muted-foreground flex flex-wrap items-center gap-x-3 text-sm'>
+                  <time dateTime={dateTime}>{formatPostDate(createdAt, { relative: true })}</time>
+                  <span>{readStats.text}</span>
+                  <PostViews postId={id} initialViews={views} />
+                </div>
               </div>
-            )}
-          </FrameBody>
-        </Frame>
+            </div>
+            <Controls id={id} user={user} authorId={author.id} postTitle={title} />
+          </div>
 
-        {/* Audio Briefing Hero (For Deep Dives >7 min) */}
-        <AudioDispatchHero />
+          <ul className='mt-5 flex flex-wrap gap-1.5' aria-label='Article topics'>
+            <li>
+              <span className={cn(tagClass, 'bg-primary/10 text-primary')}>{technicalDepth}</span>
+            </li>
+            {tags.map((tag) => (
+              <li key={tag}>
+                <Link href={`/?tag=${encodeURIComponent(tag)}`} className={tagLinkClass}>
+                  {tag}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </header>
 
-        {/* Series Navigation (if part of a series) */}
-        {post.series && (
-          <SeriesNavigator
-            series={post.series}
-            currentPostId={id}
-            currentOrder={post.seriesOrder}
-          />
+        {banner && (
+          <div className='border-border bg-card mt-8 overflow-hidden rounded-2xl border lg:max-w-[min(48rem,calc(100%-18rem))]'>
+            {/* eslint-disable-next-line @next/next/no-img-element -- supports arbitrary external URLs and local paths */}
+            <img
+              src={banner}
+              alt={title}
+              className='block h-auto max-h-[420px] w-full object-contain'
+            />
+          </div>
         )}
 
-        {/* 2. Main Content & TOC Frame */}
-        <Frame>
-          <StripHeader
-            left={<span className='text-foreground font-semibold'>Article content</span>}
-            right={<span>{wordCount.toLocaleString()} words</span>}
-          />
+        <div className='mt-8 space-y-4 empty:hidden lg:max-w-[min(48rem,calc(100%-18rem))]'>
+          {/* Read-aloud player, only for long articles */}
+          <AudioDispatchHero />
+          {post.series && (
+            <SeriesNavigator
+              series={post.series}
+              currentPostId={id}
+              currentOrder={post.seriesOrder}
+            />
+          )}
+        </div>
 
-          <FrameBody>
-            <RunbookProvider content={content ?? ''}>
+        <RunbookProvider content={content ?? ''}>
+          <div className='mt-8 lg:grid lg:grid-cols-[minmax(0,48rem)_15rem] lg:items-start lg:justify-between lg:gap-12'>
+            <div className='min-w-0'>
               <RunbookVariablesBar />
-              <div className='flex flex-col gap-8 lg:flex-row lg:items-start xl:gap-12'>
-                <div className='prose w-full max-w-none min-w-0 flex-1'>
-                  <Editor options={{ content, editable: false }} />
-                </div>
-                <TableOfContents content={content ?? ''} />
-              </div>
-            </RunbookProvider>
-
-            {/* 3. Author Attribution & Community Engagement Section */}
-            <div className='border-border mt-14 space-y-5 border-t pt-8'>
-              {/* Author Attribution Card */}
-              <div className='border-border bg-muted/20 relative border p-4 sm:p-5'>
-                <CornerBrackets className='size-2' />
-                <div className='flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center'>
-                  <div className='flex items-center gap-3.5'>
-                    <Link href={`/users/${author.id}`} className='shrink-0'>
-                      <UserAvatar
-                        width={48}
-                        height={48}
-                        src={author.image}
-                        alt={author.name}
-                        userId={author.id}
-                        className='border-border size-12 border'
-                      />
-                    </Link>
-                    <div className='min-w-0 space-y-0.5'>
-                      <p className='text-muted-foreground font-mono text-3xs tracking-widest uppercase'>
-                        Written by
-                      </p>
-                      <Link
-                        href={`/users/${author.id}`}
-                        className='text-foreground text-base font-semibold tracking-tight hover:underline'
-                      >
-                        {author.name}
-                      </Link>
-                      {author.bio && (
-                        <p className='text-muted-foreground line-clamp-2 max-w-md text-xs'>
-                          {author.bio}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <Link
-                    href={`/users/${author.id}`}
-                    className='border-border bg-background text-foreground hover:border-foreground inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-2xs tracking-wider uppercase transition-colors'
-                  >
-                    <span>View Profile</span>
-                  </Link>
-                </div>
+              <div className='prose w-full max-w-none min-w-0'>
+                <Editor options={{ content, editable: false }} />
               </div>
 
-              {/* Engagement Actions Bar */}
-              <div className='border-border bg-card/60 flex flex-col items-start justify-between gap-4 border p-3 sm:flex-row sm:items-center sm:p-4'>
-                <div className='flex items-center gap-2.5'>
+              <div className='border-border mt-12 flex flex-wrap items-center justify-between gap-4 border-t pt-6'>
+                <div className='flex items-center gap-2'>
                   <LikeButton
                     likes={likes}
                     likeCount={likeCount}
@@ -411,24 +320,43 @@ const PostPage = async (props: PostPageProps) => {
                     )}
                   />
                 </div>
-
-                <div className='flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end'>
-                  <span className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
-                    Share article:
-                  </span>
-                  <ShareButtons title={title} description={description ?? undefined} postId={id} />
-                </div>
+                <ShareButtons title={title} description={description ?? undefined} postId={id} />
               </div>
+
+              <Frame className='mt-6 flex flex-wrap items-center gap-4 p-5'>
+                <UserAvatar
+                  width={56}
+                  height={56}
+                  src={author.image}
+                  alt=''
+                  userId={author.id}
+                  className='size-14 shrink-0'
+                />
+                <div className='min-w-0 flex-1 basis-48'>
+                  <p className='text-muted-foreground text-sm'>Written by</p>
+                  <p className='text-lg font-semibold'>{author.name}</p>
+                  {author.bio && (
+                    <p className='text-muted-foreground mt-0.5 line-clamp-3'>{author.bio}</p>
+                  )}
+                </div>
+                <Link
+                  href={`/users/${author.id}`}
+                  className={buttonVariants({ variant: 'outline' })}
+                >
+                  View profile
+                </Link>
+              </Frame>
             </div>
-          </FrameBody>
-        </Frame>
-
-        <NewsletterCard />
-
-        <GiscusComments postId={id} postTitle={title} />
-
-        <RelatedPosts currentPostId={id} currentPostTags={tags} />
+            <TableOfContents content={content ?? ''} />
+          </div>
+        </RunbookProvider>
       </article>
+
+      <div className='mt-14 space-y-12 sm:space-y-14'>
+        <RelatedPosts currentPostId={id} currentPostTags={tags} />
+        <NewsletterCard />
+        <GiscusComments postId={id} postTitle={title} />
+      </div>
     </AudioDispatchProvider>
   )
 }

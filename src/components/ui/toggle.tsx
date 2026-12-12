@@ -5,7 +5,7 @@ import { cn } from '@/utils'
 
 const toggleVariants = cva({
   base: [
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium outline-none transition-[color,box-shadow]',
+    'inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none',
     'dark:aria-invalid:ring-destructive/40',
     'hover:bg-muted hover:text-muted-foreground',
     'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
@@ -19,7 +19,7 @@ const toggleVariants = cva({
     variant: {
       default: 'bg-transparent',
       outline:
-        'border-input hover:bg-accent hover:text-accent-foreground shadow-xs border bg-transparent'
+        'border-input hover:bg-accent hover:text-accent-foreground rounded-xl border bg-transparent'
     },
     size: {
       default: 'h-9 min-w-9 px-2',

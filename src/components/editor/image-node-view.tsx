@@ -63,7 +63,7 @@ export const ImageNodeView = (props: ReactNodeViewProps) => {
   const renderCaption = () => {
     if (caption) {
       return (
-        <figcaption className='text-muted-foreground mt-2.5 max-w-3xl px-2 text-center font-sans text-xs leading-relaxed italic sm:text-sm'>
+        <figcaption className='text-muted-foreground mt-2.5 max-w-3xl px-2 text-center text-sm'>
           {caption}
         </figcaption>
       )
@@ -86,7 +86,7 @@ export const ImageNodeView = (props: ReactNodeViewProps) => {
                 e.currentTarget.blur()
               }
             }}
-            className='border-border/60 text-muted-foreground placeholder:text-muted-foreground/40 border-dashed bg-transparent px-2 py-0.5 text-center font-sans text-xs italic focus:border-solid focus:outline-none'
+            className='border-border/60 text-muted-foreground placeholder:text-muted-foreground/40 border-dashed bg-transparent px-2 py-0.5 text-center text-sm focus:border-solid focus:outline-none'
           />
         </div>
       )
@@ -97,13 +97,13 @@ export const ImageNodeView = (props: ReactNodeViewProps) => {
   return (
     <NodeViewWrapper className='image-node-view-wrapper not-prose my-6 w-full'>
       <figure className='group relative mx-auto flex flex-col items-center justify-center text-center'>
-        {/* Main Image with blueprint frame and click-to-expand */}
+        {/* Click to expand */}
         <button
           type='button'
           aria-label='View image full size'
           onClick={() => setIsLightboxOpen(true)}
           className={cn(
-            'group/img border-border bg-muted/40 relative inline-block max-w-full cursor-zoom-in overflow-hidden rounded-none border p-0 shadow-sm transition-[border-color,box-shadow] duration-200',
+            'group/img border-border bg-muted/40 relative inline-block max-w-full cursor-zoom-in overflow-hidden rounded-2xl border p-0 transition-[border-color,box-shadow] duration-200',
             'hover:border-border-strong hover:shadow-md focus-visible:outline-none'
           )}
         >
@@ -111,24 +111,24 @@ export const ImageNodeView = (props: ReactNodeViewProps) => {
           <img
             src={src}
             alt={alt || caption || 'Blog image'}
-            className='block max-h-[550px] w-auto max-w-full rounded-none object-contain outline-1 -outline-offset-1 outline-black/10 transition-transform duration-300 group-hover/img:scale-[1.01] dark:outline-white/10'
+            className='block max-h-[550px] w-auto max-w-full object-contain outline-1 -outline-offset-1 outline-black/10 transition-transform duration-300 group-hover/img:scale-[1.01] dark:outline-white/10'
             loading='lazy'
           />
 
           {/* Hover overlay hint */}
           <div className='pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-200 group-hover/img:opacity-100'>
-            <span className='inline-flex items-center gap-1.5 rounded-none border border-white/25 bg-black/80 px-3 py-1 font-mono text-2xs font-medium text-white shadow-lg backdrop-blur-sm'>
+            <span className='inline-flex items-center gap-1.5 rounded-full bg-black/80 px-4 py-2 text-sm font-medium text-white shadow-lg'>
               <Maximize2 className='size-3.5' />
               <span>Click to expand</span>
             </span>
           </div>
         </button>
 
-        {/* Caption below image with rounded-style typography */}
+        {/* Caption */}
         {renderCaption()}
       </figure>
 
-      {/* Lightbox Fullscreen View (Image 2 style) */}
+      {/* Lightbox */}
       {isLightboxOpen &&
         mounted &&
         createPortal(
@@ -136,7 +136,7 @@ export const ImageNodeView = (props: ReactNodeViewProps) => {
             role='dialog'
             aria-modal='true'
             aria-label={caption || 'Fullscreen image preview'}
-            className='animate-in fade-in-0 fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/95 backdrop-blur-md duration-200 select-none'
+            className='animate-in fade-in-0 fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/95 duration-200 select-none'
           >
             {/* Backdrop click to close */}
             <button
@@ -189,16 +189,14 @@ export const ImageNodeView = (props: ReactNodeViewProps) => {
               <img
                 src={src}
                 alt={alt || caption || 'Expanded preview'}
-                className='pointer-events-auto max-h-[82vh] max-w-[94vw] rounded-none object-contain shadow-2xl'
+                className='pointer-events-auto max-h-[82vh] max-w-[94vw] object-contain shadow-2xl'
               />
             </div>
 
             {/* Bottom Caption Bar */}
             {caption && (
               <footer className='pointer-events-none absolute right-6 bottom-5 left-6 z-20 text-left'>
-                <p className='max-w-4xl font-mono text-xs text-neutral-300 italic drop-shadow-md sm:text-sm'>
-                  {caption}
-                </p>
+                <p className='max-w-4xl text-sm text-neutral-300 drop-shadow-md'>{caption}</p>
               </footer>
             )}
           </div>,

@@ -1,21 +1,15 @@
 import type { Metadata } from 'next'
 
-import {
-  ArrowRightIcon,
-  CheckCircle2Icon,
-  ClockIcon,
-  CompassIcon,
-  CpuIcon,
-  FileCodeIcon,
-  LayersIcon
-} from 'lucide-react'
+import { ArrowRightIcon, CheckIcon, CpuIcon, FileCodeIcon, LayersIcon } from 'lucide-react'
 import Link from 'next/link'
-import readingTime from 'reading-time'
 
-import { Frame, FrameBody, FrameHeader } from '@/components/frame'
-import { HoverMark } from '@/components/hover-mark'
+import EmptyState from '@/components/empty-state'
+import { Frame } from '@/components/frame'
+import PageHeader from '@/components/page-header'
+import { IconTile, Section, tagClass } from '@/components/section'
 import { getPosts } from '@/queries/get-posts'
 import { getAllSeries } from '@/queries/get-series'
+import { cn } from '@/utils'
 
 export const metadata: Metadata = {
   title: 'DevOps & AI Architecture Roadmaps',
@@ -38,6 +32,37 @@ type RoadmapTrack = {
   }>
 }
 
+const PHASE_NAMES = [
+  'Architectural foundation',
+  'Networking and orchestration',
+  'Automation and GitOps deployment',
+  'SRE, resilience and observability'
+]
+
+const LOCAL_TOOLS = [
+  {
+    name: 'kind / k3d',
+    icon: LayersIcon,
+    description:
+      'Run multi-node Kubernetes clusters inside Docker containers in seconds. Supports Cilium eBPF installation.',
+    command: 'kind create cluster --config k8s.yaml'
+  },
+  {
+    name: 'LocalStack',
+    icon: FileCodeIcon,
+    description:
+      'Emulate AWS services (S3, SQS, IAM, DynamoDB, VPC) on your laptop without AWS credentials or charges.',
+    command: 'docker run -p 4566:4566 localstack/localstack'
+  },
+  {
+    name: 'Ollama / vLLM',
+    icon: CpuIcon,
+    description:
+      'Benchmark OpenAI-compatible model serving APIs locally with quantized weights (Q4/AWQ) on consumer GPUs or Apple Silicon.',
+    command: 'vllm serve meta-llama/Llama-3-8B'
+  }
+]
+
 const RoadmapsPage = async () => {
   const { series: dbSeries } = await getAllSeries()
   const { posts: allPosts } = await getPosts()
@@ -48,7 +73,7 @@ const RoadmapsPage = async () => {
       id: 'k8s-track',
       title: 'Kubernetes & Platform Engineering Roadmap',
       slug: 'kubernetes-platform-engineering',
-      difficulty: 'INTERMEDIATE // ADVANCED',
+      difficulty: 'Intermediate to advanced',
       competencies: [
         'Multi-node bare-metal & cloud cluster architecture',
         'Cilium eBPF networking, Ingress controllers & Service Mesh',
@@ -69,7 +94,7 @@ const RoadmapsPage = async () => {
       id: 'ai-infra-track',
       title: 'LLMOps & Production AI Infrastructure Roadmap',
       slug: 'llmops-ai-infrastructure',
-      difficulty: 'ADVANCED // PRODUCTION',
+      difficulty: 'Advanced',
       competencies: [
         'High-throughput model serving with vLLM & Triton',
         'PagedAttention, continuous batching & speculative decoding',
@@ -94,7 +119,7 @@ const RoadmapsPage = async () => {
           id: s.id,
           title: s.title,
           slug: s.slug,
-          difficulty: idx % 2 === 0 ? 'INTERMEDIATE // ADVANCED' : 'ADVANCED // PRODUCTION',
+          difficulty: idx % 2 === 0 ? 'Intermediate to advanced' : 'Advanced',
           competencies: [
             'Architectural foundations & core principles',
             'Practical implementation & automated workflows',
@@ -124,272 +149,108 @@ const RoadmapsPage = async () => {
             }))
           }))
 
-  const PHASE_NAMES = [
-    'PHASE 01 // ARCHITECTURAL FOUNDATION',
-    'PHASE 02 // NETWORKING & ORCHESTRATION',
-    'PHASE 03 // AUTOMATION & GITOPS DEPLOYMENT',
-    'PHASE 04 // SRE, RESILIENCE & OBSERVABILITY'
-  ]
-
   return (
-    <div className='relative z-10 w-full space-y-8 sm:space-y-10'>
-      {/* HEADER HERO */}
-      <Frame as='header'>
-        <FrameHeader label='CURRICULUM // ENGINEERING SYLLABUS'>
-          <div className='text-muted-foreground flex items-center gap-2 font-mono text-3xs'>
-            <span className='border-border bg-muted/40 inline-flex items-center gap-1.5 border px-2 py-0.5'>
-              <span className='bg-success size-1.5 rounded-full' />
-              <span>{tracks.length} PRODUCTION TRACKS ACTIVE</span>
-            </span>
-          </div>
-        </FrameHeader>
-        <FrameBody className='space-y-4'>
-          <div className='space-y-2'>
-            <div className='text-muted-foreground flex items-center gap-2 font-mono text-xs'>
-              <CompassIcon className='text-foreground size-3.5' />
-              <span>SYSTEMATIC STEP-BY-STEP MASTERY</span>
-            </div>
-            <h1 className='text-foreground text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl'>
-              DevOps & AI Architecture Roadmaps
-            </h1>
-            <p className='text-muted-foreground max-w-3xl text-sm leading-relaxed sm:text-base'>
-              Step-by-step sequential learning pipelines designed to take you from foundational
-              concepts to multi-region production platforms without skipping the edge cases or
-              engineering trade-offs.
-            </p>
-          </div>
+    <div className='space-y-12 sm:space-y-16'>
+      <PageHeader
+        title='Roadmaps'
+        description='Step-by-step learning paths that take you from foundational concepts to multi-region production platforms, without skipping the edge cases or engineering trade-offs.'
+      />
 
-          <div className='text-muted-foreground flex flex-wrap items-center gap-3 pt-2 font-mono text-xs'>
-            <span className='border-border bg-background border px-2.5 py-1'>
-              ✓ SEQUENTIAL LEARNING TRACKS
-            </span>
-            <span className='border-border bg-background border px-2.5 py-1'>
-              ✓ REAL REPOSITORIES & CODE
-            </span>
-            <span className='border-border bg-background border px-2.5 py-1'>
-              ✓ PRODUCTION DEPLOYMENT VALIDATED
-            </span>
-          </div>
-        </FrameBody>
-      </Frame>
-
-      {/* TRACKS LIST */}
       {tracks.length === 0 ? (
-        <Frame>
-          <FrameHeader label='ROADMAP STATUS' />
-          <FrameBody className='text-muted-foreground space-y-3 py-16 text-center font-mono text-xs'>
-            <p>No structured tracks published in database yet.</p>
-            <div>
-              <Link
-                href='/'
-                className='border-border bg-foreground text-background hover:bg-foreground/90 inline-flex items-center gap-1.5 border px-4 py-2 font-semibold uppercase transition-colors'
-              >
-                <span>Browse All Articles [→]</span>
-              </Link>
-            </div>
-          </FrameBody>
-        </Frame>
+        <EmptyState
+          title='No roadmaps yet'
+          description='No structured tracks have been published so far. Every article is still there to read.'
+          actionText='Browse all articles'
+          actionHref='/posts'
+        />
       ) : (
-        <div className='space-y-8'>
-          {tracks.map((track, trackIdx) => {
-            let totalMinutes = 0
-            for (const p of track.posts) {
-              const minutes = readingTime(p.description ?? p.title).minutes
-              totalMinutes += Math.ceil(minutes)
+        tracks.map((track) => (
+          <Section
+            key={track.id}
+            id={track.slug}
+            title={track.title}
+            description={track.description}
+            action={
+              <span className='text-muted-foreground flex flex-wrap items-center gap-2'>
+                <span className={cn(tagClass, 'bg-primary/10 text-primary')}>
+                  {track.difficulty}
+                </span>
+                {track.posts.length} {track.posts.length === 1 ? 'article' : 'articles'}
+              </span>
             }
-
-            return (
-              <Frame key={track.id} className='relative'>
-                <FrameHeader label={`TRACK // ${String(trackIdx + 1).padStart(2, '0')}`}>
-                  <div className='text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-xs sm:gap-3'>
-                    <span className='border-border/80 bg-muted/40 text-foreground border px-2 py-0.5 text-3xs font-semibold'>
-                      {track.difficulty}
-                    </span>
-                    <span>{track.posts.length} MODULES</span>
-                    <span>•</span>
-                    <span>~{totalMinutes} MIN CURRICULUM</span>
-                  </div>
-                </FrameHeader>
-
-                <FrameBody className='space-y-6'>
-                  {/* Track Overview */}
-                  <div className='border-border space-y-2 border-b pb-5'>
-                    <h2 className='text-foreground text-xl font-bold tracking-tight sm:text-2xl'>
-                      {track.title}
-                    </h2>
-                    {track.description && (
-                      <p className='text-muted-foreground max-w-3xl text-sm leading-relaxed'>
-                        {track.description}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Competencies Checklist */}
-                  <div className='space-y-2.5'>
-                    <p className='text-muted-foreground font-mono text-3xs font-bold tracking-widest uppercase'>
-                      {'// CORE COMPETENCIES COVERED IN THIS TRACK:'}
-                    </p>
-                    <div className='grid gap-2 sm:grid-cols-2'>
-                      {track.competencies.map((comp) => (
-                        <div
-                          key={comp}
-                          className='border-border/70 bg-muted/20 text-muted-foreground flex items-start gap-2 border p-2.5 font-mono text-xs'
-                        >
-                          <CheckCircle2Icon className='text-foreground mt-0.5 size-3.5 shrink-0' />
-                          <span>{comp}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Sequential Architecture Pipeline Nodes */}
-                  <div className='space-y-3 pt-2'>
-                    <div className='flex items-center justify-between'>
-                      <p className='text-muted-foreground font-mono text-3xs font-bold tracking-widest uppercase'>
-                        {'// SEQUENTIAL MODULE PIPELINE'}
-                      </p>
-                      <span className='text-muted-foreground font-mono text-2xs'>
-                        READ IN ORDER
+          >
+            <div className='grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start'>
+              <ol className='space-y-3'>
+                {track.posts.map((post, stepIdx) => (
+                  <li key={post.id}>
+                    <Link
+                      href={`/posts/${post.id}`}
+                      className='group border-border bg-card hover:border-primary flex items-start gap-4 rounded-2xl border p-4 transition-colors sm:p-5'
+                    >
+                      <span
+                        aria-hidden
+                        className='bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl font-semibold tabular-nums'
+                      >
+                        {stepIdx + 1}
                       </span>
-                    </div>
+                      <span className='min-w-0 flex-1'>
+                        <span className='text-muted-foreground block text-sm'>
+                          {PHASE_NAMES[stepIdx] ?? 'Advanced topic'}
+                        </span>
+                        <span className='font-heading block text-lg leading-snug font-semibold'>
+                          {post.title}
+                        </span>
+                        {post.description && (
+                          <span className='text-muted-foreground mt-1 line-clamp-2'>
+                            {post.description}
+                          </span>
+                        )}
+                      </span>
+                      <ArrowRightIcon
+                        aria-hidden
+                        className='text-muted-foreground group-hover:text-primary mt-3 size-4 shrink-0 transition-colors max-sm:hidden'
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ol>
 
-                    <div className='relative space-y-3'>
-                      {/* Vertical timeline connector line */}
-                      <div className='bg-border pointer-events-none absolute top-4 bottom-4 left-[1.125rem] hidden w-px sm:block' />
-
-                      {track.posts.map((post, stepIdx) => {
-                        const readStats = readingTime(post.description ?? post.title).text
-                        const stepNum = String(stepIdx + 1).padStart(2, '0')
-                        const phaseName =
-                          PHASE_NAMES[stepIdx] ?? `PHASE ${stepNum} // ADVANCED TOPIC`
-
-                        return (
-                          <HoverMark
-                            key={post.id}
-                            label='Open Module'
-                            className='border-border bg-card hover:bg-muted/30 relative border p-4 transition-colors sm:p-5'
-                          >
-                            <div className='flex flex-col justify-between gap-4 sm:flex-row sm:items-center'>
-                              <div className='flex min-w-0 flex-1 items-start gap-3.5'>
-                                {/* Step number badge with connector node */}
-                                <div className='border-border bg-background text-foreground relative z-10 flex size-9 shrink-0 items-center justify-center border font-mono text-xs font-bold'>
-                                  {stepNum}
-                                </div>
-
-                                <div className='min-w-0 flex-1 space-y-1'>
-                                  <div className='text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-3xs'>
-                                    <span className='text-foreground font-semibold'>
-                                      {phaseName}
-                                    </span>
-                                    <span>•</span>
-                                    <div className='flex items-center gap-1'>
-                                      <ClockIcon className='size-3' />
-                                      <span>{readStats}</span>
-                                    </div>
-                                  </div>
-
-                                  <Link
-                                    href={`/posts/${post.id}`}
-                                    className='text-foreground block text-base font-bold tracking-tight decoration-1 underline-offset-4 hover:underline'
-                                  >
-                                    {post.title}
-                                  </Link>
-
-                                  {post.description && (
-                                    <p className='text-muted-foreground line-clamp-2 text-xs leading-relaxed'>
-                                      {post.description}
-                                    </p>
-                                  )}
-                                </div>
-                              </div>
-
-                              <div className='flex shrink-0 items-center justify-end self-end pt-1 sm:self-center sm:pt-0'>
-                                <Link
-                                  href={`/posts/${post.id}`}
-                                  className='border-border bg-foreground text-background hover:bg-foreground/90 inline-flex items-center gap-1.5 border px-3.5 py-1.5 font-mono text-xs font-semibold uppercase transition-colors'
-                                >
-                                  <span>Start Module</span>
-                                  <ArrowRightIcon className='size-3' />
-                                </Link>
-                              </div>
-                            </div>
-                          </HoverMark>
-                        )
-                      })}
-                    </div>
-                  </div>
-                </FrameBody>
+              <Frame as='aside' className='p-5'>
+                <h3 className='font-semibold'>What you will learn</h3>
+                <ul className='mt-3 space-y-2.5'>
+                  {track.competencies.map((comp) => (
+                    <li key={comp} className='flex items-start gap-2.5'>
+                      <CheckIcon aria-hidden className='text-primary mt-1 size-4 shrink-0' />
+                      {comp}
+                    </li>
+                  ))}
+                </ul>
               </Frame>
-            )
-          })}
-        </div>
+            </div>
+          </Section>
+        ))
       )}
 
-      {/* LOCAL PRACTICE LAB BLUEPRINT */}
-      <section aria-labelledby='lab-heading'>
-        <Frame>
-          <FrameHeader label='EXECUTION LAB // RECOMMENDED LOCAL TOOLING'>
-            <div className='text-muted-foreground flex items-center gap-2 font-mono text-3xs'>
-              <span>ZERO-COST TESTING LABS</span>
-            </div>
-          </FrameHeader>
-          <FrameBody className='space-y-4'>
-            <div className='space-y-1'>
-              <h3 id='lab-heading' className='text-foreground text-lg font-bold'>
-                How to Practice These Architectures Locally
-              </h3>
-              <p className='text-muted-foreground max-w-2xl text-xs leading-relaxed sm:text-sm'>
-                You don't need a multi-thousand-dollar cloud bill to master these roadmaps. Every
-                configuration in these tracks can be spun up in lightweight local sandboxes:
-              </p>
-            </div>
-
-            <div className='grid gap-3 font-mono text-xs sm:grid-cols-3'>
-              <div className='border-border/80 bg-muted/20 space-y-2 border p-3.5'>
-                <div className='text-foreground flex items-center gap-2 font-bold'>
-                  <LayersIcon className='text-foreground size-4' />
-                  <span>KIND / K3D</span>
-                </div>
-                <p className='text-muted-foreground text-2xs leading-relaxed'>
-                  Run multi-node Kubernetes clusters inside Docker containers in seconds. Supports
-                  Cilium eBPF installation.
-                </p>
-                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-3xs'>
-                  <code>kind create cluster --config k8s.yaml</code>
-                </div>
-              </div>
-
-              <div className='border-border/80 bg-muted/20 space-y-2 border p-3.5'>
-                <div className='text-foreground flex items-center gap-2 font-bold'>
-                  <FileCodeIcon className='text-foreground size-4' />
-                  <span>LOCALSTACK</span>
-                </div>
-                <p className='text-muted-foreground text-2xs leading-relaxed'>
-                  Emulate AWS services (S3, SQS, IAM, DynamoDB, VPC) locally on your laptop without
-                  AWS credentials or charges.
-                </p>
-                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-3xs'>
-                  <code>docker run -p 4566:4566 localstack</code>
-                </div>
-              </div>
-
-              <div className='border-border/80 bg-muted/20 space-y-2 border p-3.5'>
-                <div className='text-foreground flex items-center gap-2 font-bold'>
-                  <CpuIcon className='text-foreground size-4' />
-                  <span>OLLAMA / vLLM</span>
-                </div>
-                <p className='text-muted-foreground text-2xs leading-relaxed'>
-                  Benchmark OpenAI-compatible model serving APIs locally with quantized weights
-                  (Q4/AWQ) on consumer GPUs or Apple Silicon.
-                </p>
-                <div className='bg-background border-border/60 text-muted-foreground border p-2 text-3xs'>
-                  <code>vllm serve meta-llama/Llama-3-8B</code>
-                </div>
-              </div>
-            </div>
-          </FrameBody>
-        </Frame>
-      </section>
+      <Section
+        id='practice'
+        title='Practice on your own machine'
+        description="You don't need a large cloud bill to work through these roadmaps. Every configuration can run in a lightweight local sandbox."
+      >
+        <ul className='grid gap-4 md:grid-cols-3'>
+          {LOCAL_TOOLS.map((tool) => (
+            <li key={tool.name} className='min-w-0'>
+              <Frame className='flex h-full flex-col p-5'>
+                <IconTile icon={tool.icon} />
+                <h3 className='mt-4 text-lg font-semibold'>{tool.name}</h3>
+                <p className='text-muted-foreground mt-1 mb-4'>{tool.description}</p>
+                <code className='bg-muted mt-auto block overflow-x-auto rounded-xl px-3 py-2.5 font-mono text-sm whitespace-nowrap'>
+                  {tool.command}
+                </code>
+              </Frame>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </div>
   )
 }

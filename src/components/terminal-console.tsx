@@ -1,12 +1,11 @@
 'use client'
 
-import { SquareTerminalIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { Frame, StripHeader } from '@/components/frame'
-import { SITE_TOPICS } from '@/lib/constants'
+import { Frame } from '@/components/frame'
+import { SITE_NAME, SITE_TOPICS } from '@/lib/constants'
 import { cn } from '@/utils'
 import { formatPostDate } from '@/utils/format-post-date'
 
@@ -60,17 +59,17 @@ const HELP_TEXT = [
   'available commands:',
   '  help              list commands',
   '  whoami            session identity',
-  '  ls [posts]        list sections or recent dispatches',
+  '  ls [posts]        list sections or recent posts',
   '  cd <section>      jump — posts | snippets | roadmaps | bookmarks | newsletter',
-  '  open <n>          read dispatch n from ls posts',
-  '  random            open a random dispatch',
+  '  open <n>          read post n from ls posts',
+  '  random            open a random post',
   '  topics            list topics',
-  '  topic <name>      filter dispatches by topic',
+  '  topic <name>      filter posts by topic',
   '  goto <path>       navigate to any route',
   '  theme <mode>      light | dark | system',
-  '  subscribe         join the bi-weekly email dispatch',
+  '  subscribe         join the bi-weekly newsletter',
   '  rss               copy the RSS feed url',
-  '  sysinfo           session + viewport telemetry',
+  '  sysinfo           browser and theme details',
   '  history           replay past commands',
   '  clear             wipe the terminal (also ctrl+l)',
   '  exit              end the session'
@@ -86,11 +85,11 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
   const { setTheme, theme } = useTheme()
 
   const [lines, setLines] = useState<Line[]>(() => [
-    { id: 0, kind: 'system', text: 'HARSHHAA//OS v2.4 — guest terminal (tty1)' },
+    { id: 0, kind: 'system', text: `Welcome to ${SITE_NAME}` },
     {
       id: 1,
       kind: 'system',
-      text: `${posts.length} dispatches indexed. Type 'help' for available commands.`
+      text: `${posts.length} latest posts loaded. Type 'help' for available commands.`
     }
   ])
   const [value, setValue] = useState('')
@@ -132,7 +131,7 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
             return
           }
           if (posts.length === 0) {
-            push('error', 'ls: no dispatches indexed yet')
+            push('error', 'ls: no posts yet')
             return
           }
           push(
@@ -170,7 +169,7 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
             push('error', 'random: the archive is empty')
             return
           }
-          push('output', `→ random dispatch: ${post.title}`)
+          push('output', `→ random post: ${post.title}`)
           router.push(`/posts/${post.id}`)
         },
         topics: () => {
@@ -203,7 +202,7 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
           push('output', `→ theme set to ${mode}`)
         },
         subscribe: () => {
-          push('output', '→ /newsletter — the bi-weekly dispatch')
+          push('output', '→ /newsletter — the bi-weekly newsletter')
           router.push('/newsletter')
         },
         rss: () => {
@@ -221,7 +220,7 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
             'output',
             [
               `host      : ${globalThis.location.host} — guest shell (tty1)`,
-              `session   : read-only · ${posts.length} dispatches indexed`,
+              `session   : read-only · ${posts.length} posts loaded`,
               `viewport  : ${globalThis.innerWidth}×${globalThis.innerHeight} @ ${globalThis.devicePixelRatio}x`,
               `theme     : ${theme}`,
               `clock     : ${new Date().toUTCString()}`
@@ -343,34 +342,22 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
   }
 
   return (
-    <Frame aria-label='Interactive guest terminal' className={className}>
-      <StripHeader
-        left={
-          <>
-            <SquareTerminalIcon className='text-foreground size-3' aria-hidden />
-            <span className='text-foreground font-semibold'>
-              Guest shell // tty1 — reader terminal
-            </span>
-          </>
-        }
-        right={<span>bash · read-only</span>}
-      />
-
+    <Frame aria-label='Interactive guest terminal' className={cn('overflow-hidden', className)}>
       {/* Label semantics: clicking anywhere in the transcript focuses the input */}
       <label
         htmlFor='guest-terminal-input'
-        className='bg-background/60 block cursor-text focus-within:outline-none'
+        className='focus-within:ring-primary/30 block cursor-text rounded-t-2xl ring-inset focus-within:ring-2'
       >
         <div
           ref={scrollRef}
-          className='h-80 space-y-1 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed sm:px-5'
+          className='h-80 space-y-1 overflow-y-auto px-4 py-3 font-mono text-sm leading-relaxed sm:px-5'
         >
           {lines.map((line) => (
             <p
               key={line.id}
               className={cn(
                 'break-words whitespace-pre-wrap',
-                line.kind === 'system' && 'text-info',
+                line.kind === 'system' && 'text-primary',
                 line.kind === 'input' && 'text-muted-foreground',
                 line.kind === 'error' && 'text-destructive',
                 line.kind === 'output' && 'text-foreground'
@@ -408,10 +395,9 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
         </div>
       </label>
 
-      <div className='border-border text-muted-foreground flex items-center justify-between gap-2 border-t px-4 py-2 font-mono text-4xs tracking-widest uppercase sm:px-5'>
-        <span>type 'help' — ↑↓ history — tab completes</span>
-        <span className='hidden sm:inline'>session: guest // clearance: read-only</span>
-      </div>
+      <p className='border-border text-muted-foreground border-t px-4 py-3 text-sm sm:px-5'>
+        Arrow up and down for history, Tab to complete, Ctrl L to clear.
+      </p>
     </Frame>
   )
 }

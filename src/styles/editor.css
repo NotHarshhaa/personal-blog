@@ -41,7 +41,7 @@
 .ProseMirror pre {
   position: relative;
   overflow-x: auto;
-  border-radius: 0 !important;
+  border-radius: 16px !important;
   border: 1px solid var(--border);
   background: var(--muted) !important;
   padding: 1rem 1.125rem !important;
@@ -74,18 +74,10 @@
   overflow-wrap: normal !important;
 }
 
-/* TipTap lowlight wrapper classes from extensions */
-.ProseMirror pre.hljs,
-.prose pre.hljs,
-.ProseMirror pre[class*='language-'],
-.prose pre[class*='language-'] {
-  border-radius: 0 !important;
-}
-
-/* Blueprint Interactive Code Block Reset */
-[data-node-view-wrapper].code-block-blueprint pre,
-[data-node-view-wrapper] .code-block-blueprint pre,
-.code-block-blueprint pre {
+/* Code block being edited: the card around it draws the border */
+[data-node-view-wrapper].code-block-editing pre,
+[data-node-view-wrapper] .code-block-editing pre,
+.code-block-editing pre {
   border: none !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -94,22 +86,20 @@
   box-shadow: none !important;
 }
 
-/* Reading-mode code card (reference-style): spacing lives on the flex
-   container, so neutralize the prose/pre overrides completely. */
+/* Reading-mode code card: the figure draws the border and background */
 [data-node-view-wrapper].code-block-figure pre,
 .code-block-figure pre {
   border: none !important;
   border-radius: 0 !important;
   background: transparent !important;
-  padding: 0 !important;
+  padding-block: 0 !important;
   margin: 0 !important;
-  box-shadow: none !important;
 }
 
 /* Inline code */
 .prose :not(pre) > code,
 .ProseMirror :not(pre) > code {
-  border-radius: 0 !important;
+  border-radius: 6px !important;
   padding: 0.125rem 0.375rem !important;
   font-size: 0.875em;
   word-break: break-word;
@@ -139,17 +129,19 @@
   }
 }
 
-/* Tables UI - Technical Blueprint Style */
+/* Tables */
 .ProseMirror table,
 .prose table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
   width: 100%;
   max-width: 100%;
-  border-radius: 0 !important;
+  border-radius: 16px;
   border: 1px solid var(--border);
   margin: 1.75rem 0;
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   background-color: var(--card);
   box-shadow: none !important;
@@ -158,31 +150,38 @@
 .ProseMirror thead,
 .prose thead {
   background: var(--muted);
-  border-bottom: 1px solid var(--border);
 }
 
 .ProseMirror th,
 .prose th {
-  border: 1px solid var(--border);
+  border: 0 solid var(--border);
+  border-width: 0 1px 1px 0;
   padding: 0.625rem 0.875rem;
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   text-align: left;
-  color: var(--muted-foreground);
+  color: var(--foreground);
 }
 
 .ProseMirror td,
 .prose td {
-  border: 1px solid var(--border);
+  border: 0 solid var(--border);
+  border-width: 0 1px 1px 0;
   padding: 0.625rem 0.875rem;
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: var(--foreground);
   vertical-align: top;
+}
+
+/* The table's own rounded border closes the last row and column */
+:is(.ProseMirror, .prose) tr > :is(th, td):last-child {
+  border-right-width: 0;
+}
+
+:is(.ProseMirror, .prose) tbody:last-child > tr:last-child > td {
+  border-bottom-width: 0;
 }
 
 .ProseMirror td code,
@@ -192,7 +191,7 @@
   background: var(--muted);
   border: 1px solid var(--border);
   padding: 0.1rem 0.35rem;
-  border-radius: 0;
+  border-radius: 6px;
 }
 
 .ProseMirror tbody tr,
@@ -202,12 +201,12 @@
 
 .ProseMirror tbody tr:nth-child(even),
 .prose tbody tr:nth-child(even) {
-  background-color: color-mix(in oklch, var(--muted) 35%, transparent);
+  background-color: color-mix(in oklab, var(--muted) 35%, transparent);
 }
 
 .ProseMirror tbody tr:hover,
 .prose tbody tr:hover {
-  background-color: color-mix(in oklch, var(--muted) 70%, transparent);
+  background-color: color-mix(in oklab, var(--muted) 70%, transparent);
 }
 
 .ProseMirror .selectedCell:after {
@@ -218,7 +217,7 @@
   right: 0;
   top: 0;
   bottom: 0;
-  background: color-mix(in oklch, var(--primary) 15%, transparent);
+  background: color-mix(in oklab, var(--primary) 15%, transparent);
   pointer-events: none;
 }
 
@@ -238,7 +237,7 @@
   max-width: 100%;
   -webkit-overflow-scrolling: touch;
   margin: 1.75rem 0;
-  border-radius: 0;
+  border-radius: 16px;
   border: 1px solid var(--border);
 }
 
@@ -282,15 +281,7 @@ ul[data-type='taskList'] li > div {
 /* Images / embeds */
 .ProseMirror img,
 .ProseMirror iframe {
-  border-radius: 0;
-  outline: 1px solid oklch(0 0 0 / 0.1);
-  outline-offset: -1px;
-  box-shadow: none !important;
-}
-
-.dark .ProseMirror img,
-.dark .ProseMirror iframe {
-  outline-color: oklch(1 0 0 / 0.1);
+  border-radius: 16px;
 }
 
 /* Mathematics (KaTeX) */
@@ -336,75 +327,6 @@ ul[data-type='taskList'] li > div {
 .ProseMirror p:empty,
 .prose p:empty {
   display: none;
-}
-
-/* Mobile & Touch Horizontal Scrollbars for Code Blocks, Math Formulas, and Tables */
-.overflow-x-auto,
-.prose pre,
-.ProseMirror pre,
-.tiptap-math-block,
-.katex-display,
-.tiptap-katex-render,
-.tableWrapper,
-.prose table,
-.ProseMirror table {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklch, var(--foreground) 30%, transparent) transparent;
-  -webkit-overflow-scrolling: touch;
-}
-
-.overflow-x-auto::-webkit-scrollbar,
-.prose pre::-webkit-scrollbar,
-.ProseMirror pre::-webkit-scrollbar,
-.tiptap-math-block::-webkit-scrollbar,
-.katex-display::-webkit-scrollbar,
-.tiptap-katex-render::-webkit-scrollbar,
-.tableWrapper::-webkit-scrollbar,
-.prose table::-webkit-scrollbar,
-.ProseMirror table::-webkit-scrollbar {
-  height: 5px;
-  width: 5px;
-}
-
-.overflow-x-auto::-webkit-scrollbar-track,
-.prose pre::-webkit-scrollbar-track,
-.ProseMirror pre::-webkit-scrollbar-track,
-.tiptap-math-block::-webkit-scrollbar-track,
-.katex-display::-webkit-scrollbar-track,
-.tiptap-katex-render::-webkit-scrollbar-track,
-.tableWrapper::-webkit-scrollbar-track,
-.prose table::-webkit-scrollbar-track,
-.ProseMirror table::-webkit-scrollbar-track {
-  background: var(--background);
-  border-top: 1px solid var(--border);
-  border-radius: 0px;
-}
-
-.overflow-x-auto::-webkit-scrollbar-thumb,
-.prose pre::-webkit-scrollbar-thumb,
-.ProseMirror pre::-webkit-scrollbar-thumb,
-.tiptap-math-block::-webkit-scrollbar-thumb,
-.katex-display::-webkit-scrollbar-thumb,
-.tiptap-katex-render::-webkit-scrollbar-thumb,
-.tableWrapper::-webkit-scrollbar-thumb,
-.prose table::-webkit-scrollbar-thumb,
-.ProseMirror table::-webkit-scrollbar-thumb {
-  background-color: color-mix(in oklch, var(--foreground) 24%, transparent);
-  border: 1px solid var(--border);
-  border-radius: 0px;
-}
-
-.overflow-x-auto::-webkit-scrollbar-thumb:hover,
-.prose pre::-webkit-scrollbar-thumb:hover,
-.ProseMirror pre::-webkit-scrollbar-thumb:hover,
-.tiptap-math-block::-webkit-scrollbar-thumb:hover,
-.katex-display::-webkit-scrollbar-thumb:hover,
-.tiptap-katex-render::-webkit-scrollbar-thumb:hover,
-.tableWrapper::-webkit-scrollbar-thumb:hover,
-.prose table::-webkit-scrollbar-thumb:hover,
-.ProseMirror table::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in oklch, var(--foreground) 50%, transparent);
-  border-color: var(--foreground);
 }
 
 @media (max-width: 768px) {

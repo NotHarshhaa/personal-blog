@@ -56,7 +56,7 @@ export const ToolbarButton = (props: ToolbarButtonProps) => {
       >
         <span>{tooltip}</span>
         {shortcut && (
-          <kbd className='border-border/40 bg-muted/60 text-muted-foreground border px-1 py-0.5 font-mono text-3xs'>
+          <kbd className='border-border/40 bg-muted/60 text-muted-foreground rounded-md border px-1 py-0.5 text-xs'>
             {shortcut}
           </kbd>
         )}

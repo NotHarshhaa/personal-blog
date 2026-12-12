@@ -14,7 +14,6 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 
 import { DiagramNodeView } from '@/components/editor/diagram-node-view'
-import { CornerBrackets } from '@/components/frame'
 import { useRunbookVariables } from '@/components/runbook-variables'
 import { cn } from '@/utils'
 
@@ -79,7 +78,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
     </>
   )
 
-  // In reading mode, render mermaid diagrams directly as interactive blueprints
+  // In reading mode, render mermaid diagrams directly
   if (isMermaid && !editor.isEditable) {
     return (
       <DiagramNodeView
@@ -88,7 +87,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
           {
             attrs: {
               code: node.textContent,
-              caption: filename || 'Architecture Blueprint'
+              caption: filename || 'Architecture diagram'
             }
           } as unknown as ReactNodeViewProps['node']
         }
@@ -96,7 +95,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
     )
   }
 
-  // ── Authoring mode: keep the blueprint controls (language select, filename,
+  // ── Authoring mode: keep the controls (language select, filename,
   // line-number toggle) so editors keep their tooling. ──
   if (editor.isEditable) {
     const filenameElement = (
@@ -105,22 +104,19 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
         value={filename}
         placeholder='filename (e.g. main.tf, deployment.yaml)'
         onChange={(e) => updateAttributes({ filename: e.target.value })}
-        className='border-border bg-background text-foreground placeholder:text-muted-foreground/50 focus:border-foreground h-6 w-44 border px-2 font-mono text-2xs outline-none'
+        className='border-border bg-background text-foreground placeholder:text-muted-foreground/50 focus:border-primary h-9 w-56 rounded-lg border px-2.5 text-sm outline-none'
       />
     )
 
     return (
-      <NodeViewWrapper className='not-prose code-block-blueprint border-border bg-card relative my-6 w-full border'>
-        <CornerBrackets />
-
-        {/* Blueprint Header */}
-        <div className='border-border bg-muted/40 flex flex-wrap items-center justify-between gap-2.5 border-b px-3.5 py-2 select-none sm:px-4'>
+      <NodeViewWrapper className='not-prose code-block-editing border-border bg-card relative my-6 w-full overflow-hidden rounded-2xl border'>
+        <div className='border-border flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 select-none sm:px-4'>
           <div className='flex flex-wrap items-center gap-2'>
             <select
               contentEditable={false}
               value={currentLanguage}
               onChange={(e) => updateAttributes({ language: e.target.value })}
-              className='border-border bg-background text-foreground hover:border-foreground focus:border-foreground h-6 cursor-pointer border px-2 font-mono text-2xs font-medium transition-colors outline-none'
+              className='border-border bg-background text-foreground hover:border-primary focus:border-primary h-9 cursor-pointer rounded-lg border px-2 text-sm transition-colors outline-none'
             >
               {LANGUAGES.map((lang) => (
                 <option key={lang.value} value={lang.value}>
@@ -141,34 +137,34 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
                 updateAttributes({ showLineNumbers: next })
               }}
               className={cn(
-                'inline-flex cursor-pointer items-center gap-1.5 border px-2 py-1 font-mono text-2xs tracking-wider uppercase transition-colors active:translate-y-px',
+                'inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-sm transition-colors',
                 showLineNumbers
                   ? 'border-foreground bg-foreground text-background'
-                  : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
+                  : 'border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground'
               )}
               title='Toggle line numbers'
             >
               <HashIcon className='size-3' />
               <span>
-                {lineCount} {lineCount === 1 ? 'LINE' : 'LINES'}
+                {lineCount} {lineCount === 1 ? 'line' : 'lines'}
               </span>
             </button>
 
             <button
               type='button'
               onClick={handleCopy}
-              className='border-border bg-background text-muted-foreground hover:border-foreground hover:bg-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 font-mono text-2xs font-medium tracking-wider uppercase transition-colors active:translate-y-px'
+              className='border-border bg-background text-muted-foreground hover:border-primary hover:bg-muted hover:text-foreground inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-sm transition-colors'
               title='Copy code to clipboard'
             >
               {copied ? (
                 <>
                   <CheckIcon className='text-foreground size-3' />
-                  <span className='text-foreground font-semibold'>COPIED</span>
+                  <span className='text-foreground font-semibold'>Copied</span>
                 </>
               ) : (
                 <>
                   <CopyIcon className='size-3' />
-                  <span>COPY</span>
+                  <span>Copy</span>
                 </>
               )}
             </button>
@@ -190,7 +186,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
 
           <pre
             className={cn(
-              'selection:bg-foreground selection:text-background w-full max-w-full overflow-x-auto p-3.5 font-mono text-13 leading-relaxed break-normal whitespace-pre',
+              'selection:bg-foreground selection:text-background w-full max-w-full overflow-x-auto p-3.5 font-mono text-sm leading-relaxed break-normal whitespace-pre',
               isDiff && 'bg-background/40',
               showLineNumbers && 'pl-3'
             )}
@@ -205,39 +201,38 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
     )
   }
 
-  // ── Reading mode: unified sharp blueprint code card — crisp hairline border,
-  // distinct recessed code surface, always-accessible copy button. ──
+  // ── Reading mode ──
   return (
     <NodeViewWrapper
       as='figure'
-      className='not-prose code-block-figure group/code border-border bg-card relative my-6 w-full rounded-none border'
+      className='not-prose code-block-figure border-border bg-card relative my-6 w-full overflow-hidden rounded-2xl border'
     >
-      <CornerBrackets className='size-2 opacity-60' />
-      {/* Title row */}
-      <figcaption className='border-border bg-muted/35 text-muted-foreground flex items-center gap-2 border-b py-2 pr-12 pl-3 font-mono text-2xs tracking-wider uppercase select-none'>
+      <figcaption className='border-border flex min-h-11 items-center gap-2 border-b py-1 pr-1.5 pl-4 text-sm select-none'>
         {languageIcon}
-        <span className='text-foreground font-semibold'>{selectedLanguageLabel}</span>
-        {filename && (
-          <>
-            <span className='text-border'>/</span>
-            <span className='text-foreground truncate font-medium tracking-normal normal-case'>
-              {filename}
-            </span>
-          </>
-        )}
+        <span className='text-muted-foreground min-w-0 flex-1 truncate'>
+          {filename || selectedLanguageLabel}
+        </span>
         {hasCustomizations && (
-          <span className='border-foreground/30 bg-foreground/10 py-0.2 text-foreground mr-1 ml-auto border px-1.5 font-mono text-4xs font-medium normal-case'>
-            Parameters Injected
+          <span className='bg-primary/10 text-primary rounded-lg px-2 py-0.5 text-xs font-medium'>
+            Your values
           </span>
         )}
+        <button
+          type='button'
+          onClick={handleCopy}
+          className='text-muted-foreground hover:bg-muted hover:text-foreground inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 transition-colors'
+          aria-label='Copy code to clipboard'
+        >
+          {copied ? <CheckIcon className='text-primary size-4' /> : <CopyIcon className='size-4' />}
+          {copied ? 'Copied' : 'Copy'}
+        </button>
       </figcaption>
 
-      {/* Code surface */}
-      <div className='bg-muted/45 relative flex w-full max-w-full overflow-x-auto overscroll-x-contain py-4'>
+      <div className='bg-muted/50 flex w-full max-w-full overflow-x-auto overscroll-x-contain py-4'>
         {showLineNumbers && (
           <div
             aria-hidden
-            className='border-border bg-muted/60 text-muted-foreground/80 sticky left-0 z-[1] flex shrink-0 flex-col border-r px-3 text-right font-mono text-13 leading-relaxed select-none'
+            className='text-muted-foreground flex shrink-0 flex-col pl-4 text-right font-mono text-sm leading-relaxed select-none'
           >
             {Array.from({ length: lineCount }, (_, i) => (
               <span key={i}>{i + 1}</span>
@@ -245,38 +240,12 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
           </div>
         )}
 
-        <pre
-          className={cn(
-            'selection:bg-foreground selection:text-background w-full max-w-full overflow-x-auto pr-4 font-mono text-13 leading-relaxed break-normal whitespace-pre',
-            showLineNumbers ? 'pl-3' : 'pl-4'
-          )}
-        >
+        <pre className='w-full max-w-full overflow-x-auto !px-4 font-mono !text-sm leading-relaxed break-normal whitespace-pre'>
           <NodeViewContent
             as='code'
             className={cn(`language-${currentLanguage}`, 'break-normal whitespace-pre')}
           />
         </pre>
-
-        {/* Fade overlay behind the copy button so it stays readable over code */}
-        <div
-          aria-hidden
-          className='pointer-events-none absolute top-0 right-0 z-[1] h-9 w-14 opacity-75 transition-opacity group-hover/code:opacity-100'
-          style={{
-            backgroundImage: 'linear-gradient(to right, transparent, var(--muted))'
-          }}
-        />
-        <button
-          type='button'
-          onClick={handleCopy}
-          className={cn(
-            'border-border bg-card text-muted-foreground hover:border-foreground hover:text-foreground absolute top-2 right-2 z-[2] inline-flex size-7 cursor-pointer items-center justify-center rounded-none border transition-opacity focus-visible:opacity-100 sm:opacity-70 sm:group-hover/code:opacity-100',
-            copied && 'border-foreground text-foreground opacity-100'
-          )}
-          title='Copy code to clipboard'
-          aria-label='Copy code to clipboard'
-        >
-          {copied ? <CheckIcon className='size-3.5' /> : <CopyIcon className='size-3.5' />}
-        </button>
       </div>
     </NodeViewWrapper>
   )

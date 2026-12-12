@@ -77,14 +77,14 @@ export const MathNodeView = (props: ReactNodeViewProps) => {
           onKeyDown={handleKeyDown}
           onBlur={handleSave}
           placeholder='e.g. 27 \times 2 \approx 54'
-          className='border-border bg-background text-foreground flex-1 rounded border px-2 py-1 font-mono text-xs focus:outline-hidden'
+          className='border-border bg-card flex-1 rounded-lg border px-3 py-1.5 font-mono text-sm focus:outline-hidden'
         />
         <button
           type='submit'
-          className='bg-primary text-primary-foreground inline-flex size-6 cursor-pointer items-center justify-center rounded hover:opacity-90'
+          className='bg-primary text-primary-foreground inline-flex size-8 cursor-pointer items-center justify-center rounded-lg hover:opacity-90'
           title='Apply formula (Enter)'
         >
-          <CheckIcon className='size-3' />
+          <CheckIcon className='size-4' />
         </button>
       </form>
     )
@@ -93,12 +93,12 @@ export const MathNodeView = (props: ReactNodeViewProps) => {
       <div className='relative w-full max-w-full'>
         {/* Header bar with Edit button in edit mode */}
         {editor.isEditable && (
-          <div className='border-border/60 bg-muted/50 text-muted-foreground flex items-center justify-between border-b px-3 py-1 text-2xs'>
-            <span className='font-mono text-3xs tracking-wider uppercase'>LaTeX Math Block</span>
+          <div className='border-border text-muted-foreground flex items-center justify-between border-b px-3 py-1 text-sm'>
+            <span>Formula</span>
             <button
               type='button'
               onClick={() => setIsEditing(true)}
-              className='border-border/50 bg-background/60 text-muted-foreground hover:bg-background hover:text-foreground inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-0.5 text-2xs font-medium transition-colors'
+              className='hover:bg-muted hover:text-foreground inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 transition-colors'
               title='Edit formula'
             >
               <Edit2Icon className='size-3' />
@@ -151,8 +151,8 @@ export const MathNodeView = (props: ReactNodeViewProps) => {
       className={cn(
         'group/math not-prose relative max-w-full min-w-0 transition-all select-none',
         isBlock
-          ? 'border-border bg-card my-2 block w-full overflow-hidden border shadow-none sm:my-3'
-          : 'border-border/60 bg-muted/30 inline-flex max-w-full items-center border px-1.5 py-0.5 align-middle',
+          ? 'border-border bg-card my-2 block w-full overflow-hidden rounded-2xl border sm:my-3'
+          : 'border-border/60 bg-muted/30 inline-flex max-w-full items-center rounded-md border px-1.5 py-0.5 align-middle',
         selected && editor.isEditable && 'ring-primary ring-2 ring-offset-1',
         isEditing && 'ring-primary ring-2'
       )}

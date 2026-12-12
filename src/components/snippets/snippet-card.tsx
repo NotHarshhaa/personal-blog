@@ -1,7 +1,7 @@
-import { ArrowUpRight, Calendar, TerminalIcon } from 'lucide-react'
 import Link from 'next/link'
 
-import { CornerBrackets, Frame } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { tagLinkClass } from '@/components/section'
 import CopyRawButton from '@/components/snippets/copy-raw-button'
 import { formatPostDate } from '@/utils/format-post-date'
 import { getIconByLanguage } from '@/utils/get-icon-by-language'
@@ -26,74 +26,50 @@ const SnippetCard = ({ snippet }: { snippet: SnippetCardData }) => {
   const dateTime = formatPostDate(snippet.createdAt, { format: 'YYYY-MM-DD' })
 
   return (
-    <Frame className='group/snippet hover:border-foreground/60 transition-colors'>
-      <div className='border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 sm:px-5'>
-        <div className='flex items-center gap-2'>
-          <span className='border-border bg-background text-foreground flex items-center gap-1.5 border px-2 py-0.5 font-mono text-3xs font-semibold tracking-wider uppercase'>
-            <Icon className='size-3' />
-            {snippet.language}
-          </span>
-          <span className='text-muted-foreground hidden items-center gap-1.5 font-mono text-3xs sm:inline-flex'>
-            <Calendar className='size-3' />
-            <time dateTime={dateTime}>{formatPostDate(snippet.createdAt, { relative: true })}</time>
-          </span>
-        </div>
-        <div className='flex items-center gap-2'>
-          <CopyRawButton text={snippet.code} successMessage={`"${snippet.title}" copied raw`} />
-          <Link
-            href={`/snippets/${snippet.id}`}
-            className='text-muted-foreground hover:text-foreground flex items-center gap-1 border border-transparent px-1.5 py-1 font-mono text-2xs tracking-wider uppercase transition-colors'
-          >
-            Open
-            <ArrowUpRight className='size-3.5 transition-transform group-hover/snippet:translate-x-0.5 group-hover/snippet:-translate-y-0.5' />
-          </Link>
-        </div>
-      </div>
-
-      <div className='px-4 py-4 sm:px-5'>
-        <Link href={`/snippets/${snippet.id}`} className='block'>
-          <h3 className='text-foreground text-lg font-bold tracking-tight transition-colors hover:underline sm:text-xl'>
-            {snippet.title}
-          </h3>
-        </Link>
-        {snippet.description && (
-          <p className='text-muted-foreground mt-1.5 line-clamp-2 max-w-3xl text-sm leading-relaxed'>
-            {snippet.description}
-          </p>
-        )}
-
-        <div className='border-border bg-muted/60 relative mt-4 border'>
-          <CornerBrackets className='size-1.5' />
-          <div className='border-border bg-card text-muted-foreground flex items-center gap-1.5 border-b px-3 py-1.5 font-mono text-3xs tracking-wider uppercase'>
-            <TerminalIcon className='size-3' />
-            <span>{snippet.language}</span>
-            <span className='ml-auto'>
+    <Frame as='article' className='hover:border-primary flex flex-col p-5 transition-colors'>
+      <div className='flex items-start gap-3'>
+        <div className='min-w-0 flex-1'>
+          <h2 className='text-lg leading-snug font-semibold'>
+            <Link href={`/snippets/${snippet.id}`} className='hover:text-primary'>
+              {snippet.title}
+            </Link>
+          </h2>
+          <p className='text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 text-sm'>
+            <span className='text-foreground inline-flex items-center gap-1.5'>
+              <Icon className='size-4' />
+              {snippet.language}
+            </span>
+            <span>
               {lines.length} {lines.length === 1 ? 'line' : 'lines'}
             </span>
-          </div>
-          <pre className='text-foreground overflow-x-auto px-3.5 py-3 font-mono text-xs leading-relaxed'>
-            <code>
-              {preview}
-              {hasMore && '\n…'}
-            </code>
-          </pre>
+            <time dateTime={dateTime}>{formatPostDate(snippet.createdAt, { relative: true })}</time>
+          </p>
         </div>
-
-        {snippet.tags.length > 0 && (
-          <ul className='mt-3.5 flex flex-wrap gap-1.5' aria-label='Snippet topics'>
-            {snippet.tags.map((tag) => (
-              <li key={tag}>
-                <Link
-                  href={`/snippets?tag=${encodeURIComponent(tag)}`}
-                  className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2 py-0.5 font-mono text-3xs tracking-wide uppercase transition-colors'
-                >
-                  #{tag}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+        <CopyRawButton text={snippet.code} successMessage={`"${snippet.title}" copied`} />
       </div>
+
+      {snippet.description && (
+        <p className='text-muted-foreground mt-3 line-clamp-3'>{snippet.description}</p>
+      )}
+
+      <pre className='bg-muted/60 mt-4 overflow-x-auto rounded-xl p-4 font-mono text-sm leading-relaxed'>
+        <code>
+          {preview}
+          {hasMore && '\n…'}
+        </code>
+      </pre>
+
+      {snippet.tags.length > 0 && (
+        <ul className='mt-auto flex flex-wrap gap-1.5 pt-4' aria-label='Snippet topics'>
+          {snippet.tags.map((tag) => (
+            <li key={tag}>
+              <Link href={`/snippets?tag=${encodeURIComponent(tag)}`} className={tagLinkClass}>
+                {tag}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </Frame>
   )
 }

@@ -5,7 +5,6 @@ import {
   ChevronUpIcon,
   FastForwardIcon,
   HeadphonesIcon,
-  LanguagesIcon,
   PauseIcon,
   PlayIcon,
   RewindIcon,
@@ -14,7 +13,8 @@ import {
 } from 'lucide-react'
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { CornerBrackets } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { IconTile } from '@/components/section'
 import { Button } from '@/components/ui'
 import { cn } from '@/utils'
 
@@ -209,8 +209,8 @@ const MALE_VOICE_HINTS = [
 
 const GENDER_LABELS: Record<'auto' | VoiceGender, string> = {
   auto: 'Auto',
-  female: '♀ F',
-  male: '♂ M',
+  female: 'Female',
+  male: 'Male',
   neutral: 'Neutral'
 }
 
@@ -898,9 +898,48 @@ function formatTime(seconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }
 
-/**
- * 1. Minimalist Monochrome Waveform Bar (Docked next to ReadingProgress at top of screen)
- */
+/** Waveform that doubles as the seek bar. */
+const Waveform = ({ className, maxHeight }: { className?: string; maxHeight: number }) => {
+  const { currentTime, duration, seek, waveformHeights } = useAudioDispatch()
+  const progressRatio = duration > 0 ? currentTime / duration : 0
+
+  return (
+    <div
+      role='slider'
+      tabIndex={0}
+      aria-label='Seek audio'
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progressRatio * 100)}
+      aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
+      onClick={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        seek(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)))
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') seek(progressRatio + 0.05)
+        if (e.key === 'ArrowLeft') seek(progressRatio - 0.05)
+        if (e.key === 'Home') seek(0)
+        if (e.key === 'End') seek(1)
+      }}
+      className={cn('flex cursor-pointer items-center gap-0.5 rounded-lg sm:gap-1', className)}
+    >
+      {waveformHeights.map((amp, idx) => {
+        const isPassed = progressRatio > 0 && idx / waveformHeights.length <= progressRatio
+
+        return (
+          <span
+            key={idx}
+            style={{ height: `${Math.max(4, Math.round(amp * maxHeight))}px` }}
+            className={cn('min-w-0 flex-1 rounded-full', isPassed ? 'bg-primary' : 'bg-input')}
+          />
+        )
+      })}
+    </div>
+  )
+}
+
+/** Compact player under the site header, shown once listening has started. */
 export function AudioDispatchTopBar() {
   const {
     isPlaying,
@@ -908,9 +947,7 @@ export function AudioDispatchTopBar() {
     duration,
     playbackRate,
     togglePlay,
-    seek,
     setRate,
-    waveformHeights,
     isDeepDive,
     audioAvailable
   } = useAudioDispatch()
@@ -921,7 +958,7 @@ export function AudioDispatchTopBar() {
   useEffect(() => {
     let ticking = false
     const updateScroll = () => {
-      setHasScrolledPastHero(globalThis.scrollY > 440)
+      setHasScrolledPastHero(globalThis.scrollY > 700)
       ticking = false
     }
     const onScroll = () => {
@@ -935,148 +972,90 @@ export function AudioDispatchTopBar() {
     return () => globalThis.removeEventListener('scroll', onScroll)
   }, [])
 
-  const progressRatio = duration > 0 ? currentTime / duration : 0
-  let playbackStatus = 'READY'
-  if (isPlaying) playbackStatus = 'ON AIR'
-  else if (currentTime > 0) playbackStatus = 'PAUSED'
+  const hasStarted = isPlaying || currentTime > 0
 
-  // Only dock at top once scrolled past the in-article AudioDispatchHero (avoid duplicating at top)
-  if (!isDeepDive || !audioAvailable || !hasScrolledPastHero) return null
+  if (!isDeepDive || !audioAvailable || !hasScrolledPastHero || !hasStarted) return null
 
   if (isCollapsed) {
     return (
-      <aside
-        aria-label='Audio dispatch briefing player (collapsed)'
-        className='fixed top-[57px] right-4 z-30 sm:right-6 lg:right-8'
-      >
-        <button
-          type='button'
+      <aside aria-label='Audio player (collapsed)' className='fixed top-18 right-4 z-30 sm:right-6'>
+        <Button
+          variant='outline'
+          size='sm'
           onClick={() => setIsCollapsed(false)}
-          className='border-border bg-card/95 text-foreground hover:border-foreground flex cursor-pointer items-center gap-1.5 border border-t-0 px-2.5 py-1 font-mono text-3xs tracking-wider uppercase shadow-sm backdrop-blur-md transition-colors'
+          className='rounded-full shadow-md'
           title='Expand audio player'
           aria-label='Expand audio player'
         >
-          <HeadphonesIcon className='size-3' />
-          <span>{playbackStatus}</span>
-          <ChevronDownIcon className='size-3' />
-        </button>
+          <HeadphonesIcon />
+          {isPlaying ? 'Playing' : 'Paused'}
+          <ChevronDownIcon />
+        </Button>
       </aside>
     )
   }
 
   return (
     <aside
-      aria-label='Audio dispatch briefing player'
-      className='border-border bg-card/95 fixed inset-x-0 top-[57px] z-30 border-b font-mono shadow-sm backdrop-blur-md transition-transform duration-200 select-none'
+      aria-label='Audio player'
+      className='border-border bg-card fixed inset-x-0 top-16 z-30 border-b select-none'
     >
-      <div className='mx-auto flex h-10 max-w-[90rem] items-center justify-between gap-3 px-4 text-xs sm:px-6 lg:px-8'>
-        {/* Left: Play/Pause & Telemetry Tag */}
-        <div className='flex items-center gap-2'>
-          <button
-            type='button'
-            onClick={togglePlay}
-            className='border-border bg-card text-foreground hover:border-foreground flex size-6 cursor-pointer items-center justify-center border transition-colors active:translate-y-px'
-            aria-label={isPlaying ? 'Pause audio briefing' : 'Play audio briefing'}
-          >
-            {isPlaying ? (
-              <PauseIcon className='fill-foreground size-3' />
-            ) : (
-              <PlayIcon className='fill-foreground ml-0.5 size-3' />
-            )}
-          </button>
-
-          <div className='text-muted-foreground flex items-center gap-1.5 text-3xs uppercase'>
-            <HeadphonesIcon className='text-foreground size-3' />
-            <span className='text-foreground hidden font-semibold sm:inline'>AUDIO DISPATCH</span>
-            <span className='text-muted-foreground/60'>{'//'}</span>
-            <span className='text-muted-foreground'>COMMUTER BRIEF</span>
-            <span className='border-border/80 bg-card text-foreground ml-1 border px-1 py-0.5 text-4xs tracking-wider'>
-              {playbackStatus}
-            </span>
-          </div>
-        </div>
-
-        {/* Center: Monochrome Interactive Waveform Visualizer */}
-        <div
-          role='slider'
-          tabIndex={0}
-          aria-label='Audio waveform progress scrubber'
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progressRatio * 100)}
-          aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
-          onClick={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect()
-            const clickPos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-            seek(clickPos)
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') seek(progressRatio + 0.05)
-            if (e.key === 'ArrowLeft') seek(progressRatio - 0.05)
-            if (e.key === 'Home') seek(0)
-            if (e.key === 'End') seek(1)
-          }}
-          className='focus-visible:outline-foreground flex h-7 max-w-sm flex-1 cursor-pointer items-center justify-center gap-0.5 px-2 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 sm:max-w-md sm:gap-1'
+      <div className='site-shell flex h-14 items-center gap-3 text-sm'>
+        <Button
+          size='icon-sm'
+          className='size-9 rounded-full'
+          onClick={togglePlay}
+          aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
         >
-          {waveformHeights.map((amp, idx) => {
-            const barProgress = idx / waveformHeights.length
-            const isPassed = progressRatio > 0 && barProgress <= progressRatio
-            const heightPx = Math.max(4, Math.round(amp * 18))
-
-            return (
-              <span
-                key={idx}
-                style={{ height: `${heightPx}px` }}
-                className={cn(
-                  'w-0.5 transition-all duration-75 sm:w-1',
-                  isPassed ? 'bg-foreground' : 'bg-muted-foreground/30 hover:bg-muted-foreground/60'
-                )}
-              />
-            )
-          })}
-        </div>
-
-        {/* Right: Timestamp, Speed Toggle & Collapse */}
-        <div className='flex items-center gap-2 text-3xs'>
-          <span className='text-muted-foreground xs:inline hidden tabular-nums'>
-            <span className='text-foreground font-semibold'>{formatTime(currentTime)}</span>
-            <span className='text-muted-foreground/50'> / </span>
-            <span>{formatTime(duration)}</span>
-          </span>
-
-          {/* Speed Toggle */}
-          <button
-            type='button'
-            onClick={() => {
-              const currentIdx = PLAYBACK_RATES.indexOf(playbackRate)
-              const nextRate = PLAYBACK_RATES[(currentIdx + 1) % PLAYBACK_RATES.length]
-              if (nextRate) setRate(nextRate)
-            }}
-            className='border-border/80 bg-muted/40 text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer border px-1.5 py-0.5 transition-colors'
-            title='Adjust audio playback rate'
-          >
-            {playbackRate}x
-          </button>
-
-          {/* Collapse Toggle */}
-          <button
-            type='button'
-            onClick={() => setIsCollapsed(true)}
-            className='text-muted-foreground hover:text-foreground cursor-pointer p-1 transition-colors'
-            title='Collapse audio player'
-            aria-label='Collapse audio player'
-          >
-            <ChevronUpIcon className='size-3' />
-          </button>
-        </div>
+          {isPlaying ? (
+            <PauseIcon className='fill-current' />
+          ) : (
+            <PlayIcon className='fill-current' />
+          )}
+        </Button>
+        <span className='text-muted-foreground shrink-0 tabular-nums'>
+          <span className='text-foreground font-medium'>{formatTime(currentTime)}</span> /{' '}
+          {formatTime(duration)}
+        </span>
+        <Waveform className='h-9 min-w-0 flex-1' maxHeight={24} />
+        <Button
+          variant='ghost'
+          size='sm'
+          onClick={() => {
+            const currentIdx = PLAYBACK_RATES.indexOf(playbackRate)
+            const nextRate = PLAYBACK_RATES[(currentIdx + 1) % PLAYBACK_RATES.length]
+            if (nextRate) setRate(nextRate)
+          }}
+          className='tabular-nums'
+          title='Change playback speed'
+          aria-label={`Playback speed ${playbackRate}x, change`}
+        >
+          {playbackRate}x
+        </Button>
+        <Button
+          variant='ghost'
+          size='icon'
+          onClick={() => setIsCollapsed(true)}
+          title='Collapse audio player'
+          aria-label='Collapse audio player'
+          className='rounded-full'
+        >
+          <ChevronUpIcon />
+        </Button>
       </div>
     </aside>
   )
 }
 
-/**
- * 2. In-Article Hero Dispatch Card (Rendered in post header for >7 min deep dives)
- */
+const segmentClass = (active: boolean) =>
+  cn(
+    'h-8 cursor-pointer rounded-lg px-2.5 text-sm transition-colors',
+    active
+      ? 'bg-card text-foreground font-medium shadow-sm'
+      : 'text-muted-foreground hover:text-foreground'
+  )
+
+/** Read-aloud card at the top of long articles. */
 export function AudioDispatchHero() {
   const {
     isPlaying,
@@ -1085,11 +1064,9 @@ export function AudioDispatchHero() {
     playbackRate,
     isMuted,
     togglePlay,
-    seek,
     skip,
     setRate,
     toggleMute,
-    waveformHeights,
     minutes,
     isDeepDive,
     audioAvailable,
@@ -1102,235 +1079,134 @@ export function AudioDispatchHero() {
 
   if (!isDeepDive) return null
 
-  const progressRatio = duration > 0 ? currentTime / duration : 0
-
-  // No synthesis engine (or it failed to start) — say so instead of faking playback
+  // No synthesis engine (or it failed to start): say so instead of faking playback
   if (!audioAvailable) {
     return (
-      <div className='border-border bg-card relative border p-4 font-mono text-xs select-none sm:p-5'>
-        <CornerBrackets />
-        <div className='border-border/80 flex flex-wrap items-center justify-between gap-2 border-b pb-3'>
-          <div className='text-muted-foreground flex items-center gap-2'>
-            <VolumeXIcon className='size-4' aria-hidden />
-            <span className='text-xs font-bold tracking-wider uppercase'>
-              Audio dispatch // engine offline
-            </span>
-          </div>
-          <span className='border-border/80 bg-muted/40 text-muted-foreground border px-1.5 py-0.5 text-4xs uppercase'>
-            DEEP DIVE ({minutes} MIN READ)
-          </span>
+      <Frame className='flex items-center gap-4 p-4 sm:p-5'>
+        <IconTile icon={VolumeXIcon} className='bg-muted text-muted-foreground' />
+        <div>
+          <p className='font-medium'>Listening is not available</p>
+          <p className='text-muted-foreground text-sm'>
+            This browser has no speech voices. The article below has everything.
+          </p>
         </div>
-        <p className='text-muted-foreground/70 mt-3'>
-          No speech synthesis engine is available in this browser — the text dispatch below carries
-          the full briefing.
-        </p>
-      </div>
+      </Frame>
     )
   }
 
   return (
-    <div className='border-border bg-card relative border p-4 font-mono text-xs select-none sm:p-5'>
-      <CornerBrackets />
-
-      {/* Top Protocol Header */}
-      <div className='border-border/80 flex flex-wrap items-center justify-between gap-2 border-b pb-3'>
-        <div className='flex items-center gap-2'>
-          <HeadphonesIcon className='text-foreground size-4' />
-          <span className='text-foreground text-xs font-bold tracking-wider uppercase'>
-            Audio Dispatch // Commuter Briefing
-          </span>
-          <span className='border-border/80 bg-muted/40 text-muted-foreground border px-1.5 py-0.5 text-4xs uppercase'>
-            DEEP DIVE ({minutes} MIN READ)
-          </span>
+    <Frame as='section' aria-label='Listen to this article' className='p-4 select-none sm:p-5'>
+      <div className='flex items-center gap-3'>
+        <IconTile icon={HeadphonesIcon} />
+        <div className='min-w-0 flex-1'>
+          <h2 className='text-lg leading-snug font-semibold'>Listen to this article</h2>
+          <p className='text-muted-foreground text-sm'>
+            {minutes} min read, spoken by your browser
+          </p>
         </div>
-
-        <div className='text-muted-foreground flex items-center gap-2 text-3xs'>
-          <span className='bg-foreground size-1.5' />
-          <span>SOURCE: BROWSER VOICE</span>
-        </div>
-      </div>
-
-      {/* Large Scrubbable Waveform Visualizer */}
-      <div className='py-4'>
-        <div
-          role='slider'
-          tabIndex={0}
-          aria-label='Scrub audio briefing position'
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progressRatio * 100)}
-          aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
-          onClick={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect()
-            const clickPos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-            seek(clickPos)
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') seek(progressRatio + 0.05)
-            if (e.key === 'ArrowLeft') seek(progressRatio - 0.05)
-            if (e.key === 'Home') seek(0)
-            if (e.key === 'End') seek(1)
-          }}
-          className='border-border/60 bg-muted/20 hover:border-foreground/40 focus-visible:outline-foreground flex h-12 w-full cursor-pointer items-center justify-between gap-1 border px-3 transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2'
-        >
-          {waveformHeights.map((amp, idx) => {
-            const barProgress = idx / waveformHeights.length
-            const isPassed = progressRatio > 0 && barProgress <= progressRatio
-            const heightPx = Math.max(6, Math.round(amp * 38))
-
-            return (
-              <span
-                key={idx}
-                style={{ height: `${heightPx}px` }}
-                className={cn(
-                  'flex-1 transition-all duration-75',
-                  isPassed ? 'bg-foreground' : 'bg-muted-foreground/25 hover:bg-muted-foreground/60'
-                )}
-              />
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Narration Voice: language group + narrator gender */}
-      <div className='border-border/80 bg-background flex flex-wrap items-center gap-2 border px-2.5 py-1.5'>
-        <span className='text-muted-foreground/70 flex items-center gap-1 font-mono text-4xs tracking-widest uppercase'>
-          <LanguagesIcon className='size-3' aria-hidden />
-          Voice
+        <span className='text-muted-foreground shrink-0 text-sm tabular-nums'>
+          <span className='text-foreground font-medium'>{formatTime(currentTime)}</span> /{' '}
+          {formatTime(duration)}
         </span>
+      </div>
 
-        <select
-          value={voiceLang}
-          onChange={(e) => setVoicePreference(e.target.value, voiceGender)}
-          aria-label='Narration language'
-          className='border-border bg-background text-foreground focus:border-foreground h-6 cursor-pointer border px-1.5 font-mono text-3xs uppercase outline-none'
+      <Waveform className='mt-4 h-12 w-full' maxHeight={40} />
+
+      <div className='mt-4 flex flex-wrap items-center gap-2'>
+        <Button onClick={togglePlay} aria-label={isPlaying ? 'Pause' : 'Listen'}>
+          {isPlaying ? (
+            <>
+              <PauseIcon className='fill-current' />
+              Pause
+            </>
+          ) : (
+            <>
+              <PlayIcon className='fill-current' />
+              Listen
+            </>
+          )}
+        </Button>
+        <Button
+          variant='outline'
+          onClick={() => skip(-15)}
+          title='Rewind 15 seconds'
+          aria-label='Rewind 15 seconds'
+          className='px-3.5'
         >
-          <option value='auto'>Auto</option>
-          {voiceGroups.map((group) => (
-            <option key={group.lang} value={group.lang}>
-              {group.label} ({group.voices.length})
-            </option>
+          <RewindIcon />
+          15s
+        </Button>
+        <Button
+          variant='outline'
+          onClick={() => skip(15)}
+          title='Skip forward 15 seconds'
+          aria-label='Skip forward 15 seconds'
+          className='px-3.5'
+        >
+          15s
+          <FastForwardIcon />
+        </Button>
+        <Button
+          variant='ghost'
+          size='icon-lg'
+          onClick={toggleMute}
+          aria-label={isMuted ? 'Unmute' : 'Mute'}
+          title={isMuted ? 'Unmute' : 'Mute'}
+        >
+          {isMuted ? <VolumeXIcon /> : <Volume2Icon />}
+        </Button>
+        <div className='bg-muted flex rounded-xl p-1 sm:ml-auto' role='group' aria-label='Speed'>
+          {PLAYBACK_RATES.map((rate) => (
+            <button
+              key={rate}
+              type='button'
+              onClick={() => setRate(rate)}
+              aria-label={`Play at ${rate} times speed`}
+              aria-pressed={playbackRate === rate}
+              className={segmentClass(playbackRate === rate)}
+            >
+              {rate}x
+            </button>
           ))}
-        </select>
+        </div>
+      </div>
 
-        <div className='border-border flex items-center border'>
+      <div className='border-border mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-4'>
+        <label className='flex items-center gap-2 text-sm'>
+          <span className='text-muted-foreground'>Voice</span>
+          <select
+            value={voiceLang}
+            onChange={(e) => setVoicePreference(e.target.value, voiceGender)}
+            aria-label='Narration language'
+            className='border-border bg-card h-10 max-w-48 cursor-pointer rounded-xl border px-3 text-sm'
+          >
+            <option value='auto'>Auto</option>
+            {voiceGroups.map((group) => (
+              <option key={group.lang} value={group.lang}>
+                {group.label} ({group.voices.length})
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className='bg-muted flex rounded-xl p-1' role='group' aria-label='Narrator'>
           {(['auto', 'female', 'male', 'neutral'] as const).map((gender) => (
             <button
               key={gender}
               type='button'
               onClick={() => setVoicePreference(voiceLang, gender)}
               aria-pressed={voiceGender === gender}
-              title={`Narrator gender: ${gender}`}
-              className={cn(
-                'cursor-pointer px-2 py-0.5 font-mono text-3xs uppercase transition-colors',
-                voiceGender === gender
-                  ? 'bg-foreground text-background font-semibold'
-                  : 'text-muted-foreground hover:text-foreground'
-              )}
+              className={segmentClass(voiceGender === gender)}
             >
               {GENDER_LABELS[gender]}
             </button>
           ))}
         </div>
-
         {activeVoiceName && (
-          <span className='text-muted-foreground/60 ml-auto truncate font-mono text-4xs uppercase'>
+          <span className='text-muted-foreground min-w-0 truncate text-sm sm:ml-auto'>
             {activeVoiceName}
           </span>
         )}
       </div>
-
-      {/* Control Actions & Time Row */}
-      <div className='flex flex-wrap items-center justify-between gap-3 pt-1'>
-        {/* Playback Transport Buttons */}
-        <div className='flex items-center gap-1.5'>
-          <Button
-            variant='default'
-            size='sm'
-            corners
-            onClick={togglePlay}
-            className='gap-1.5'
-            aria-label={isPlaying ? 'Pause briefing' : 'Play briefing'}
-          >
-            {isPlaying ? (
-              <>
-                <PauseIcon className='fill-background size-3.5' />
-                <span>Pause</span>
-              </>
-            ) : (
-              <>
-                <PlayIcon className='fill-background ml-0.5 size-3.5' />
-                <span>Listen Briefing</span>
-              </>
-            )}
-          </Button>
-
-          <Button
-            variant='outline'
-            size='sm'
-            onClick={() => skip(-15)}
-            title='Rewind 15 seconds'
-            aria-label='Rewind 15 seconds'
-            className='px-2'
-          >
-            <RewindIcon className='size-3' />
-            <span className='text-3xs'>15s</span>
-          </Button>
-
-          <Button
-            variant='outline'
-            size='sm'
-            onClick={() => skip(15)}
-            title='Skip forward 15 seconds'
-            aria-label='Skip forward 15 seconds'
-            className='px-2'
-          >
-            <FastForwardIcon className='size-3' />
-            <span className='text-3xs'>15s</span>
-          </Button>
-        </div>
-
-        {/* Time Elapsed & Duration Display */}
-        <div className='flex items-center gap-2'>
-          <div className='border-border/80 bg-background border px-2 py-1 font-mono text-2xs tabular-nums'>
-            <span className='text-foreground font-semibold'>{formatTime(currentTime)}</span>
-            <span className='text-muted-foreground/60'> / </span>
-            <span className='text-muted-foreground'>{formatTime(duration)}</span>
-          </div>
-
-          {/* Speed Pills */}
-          <div className='border-border/80 bg-background flex items-center border'>
-            {PLAYBACK_RATES.map((rate) => (
-              <button
-                key={rate}
-                type='button'
-                onClick={() => setRate(rate)}
-                aria-label={`Play at ${rate} times speed`}
-                aria-pressed={playbackRate === rate}
-                className={cn(
-                  'cursor-pointer px-2 py-1 text-3xs transition-colors',
-                  playbackRate === rate
-                    ? 'bg-foreground text-background font-semibold'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
-              >
-                {rate}x
-              </button>
-            ))}
-          </div>
-
-          {/* Mute Button */}
-          <button
-            type='button'
-            onClick={toggleMute}
-            className='border-border/80 bg-background text-muted-foreground hover:border-foreground hover:text-foreground cursor-pointer border p-1 transition-colors'
-            aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
-            title={isMuted ? 'Unmute audio' : 'Mute audio'}
-          >
-            {isMuted ? <VolumeXIcon className='size-3.5' /> : <Volume2Icon className='size-3.5' />}
-          </button>
-        </div>
-      </div>
-    </div>
+    </Frame>
   )
 }

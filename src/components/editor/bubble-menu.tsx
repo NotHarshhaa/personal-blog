@@ -81,7 +81,7 @@ export const EditorBubbleMenu = ({ editor }: BubbleMenuProps) => {
         animation: 'shift-away'
       }}
       className={cn(
-        'border-border bg-popover flex items-center border p-1 shadow-lg backdrop-blur-sm',
+        'border-border bg-popover flex items-center rounded-xl border p-1 shadow-lg',
         isLinkEditing && 'w-72 gap-1'
       )}
     >
@@ -104,12 +104,12 @@ export const EditorBubbleMenu = ({ editor }: BubbleMenuProps) => {
             }}
             placeholder='https://example.com'
             aria-label='Link URL'
-            className='border-border bg-background focus:border-foreground h-7 min-w-0 flex-1 border px-2 font-mono text-xs outline-none'
+            className='border-border bg-background focus:border-primary h-7 min-w-0 flex-1 rounded-xl border px-2 text-xs outline-none'
           />
           <button
             type='button'
             onClick={applyLink}
-            className='bg-foreground text-background inline-flex size-7 items-center justify-center transition-opacity hover:opacity-80'
+            className='bg-primary text-primary-foreground inline-flex size-7 items-center justify-center rounded-lg transition-opacity hover:opacity-80'
             title='Apply link (Enter)'
             aria-label='Apply link'
           >
@@ -119,7 +119,7 @@ export const EditorBubbleMenu = ({ editor }: BubbleMenuProps) => {
             <button
               type='button'
               onClick={removeLink}
-              className='text-muted-foreground hover:bg-muted hover:text-destructive inline-flex size-7 items-center justify-center transition-colors'
+              className='text-muted-foreground hover:bg-muted hover:text-destructive inline-flex size-7 items-center justify-center rounded-lg transition-colors'
               title='Remove link'
               aria-label='Remove link'
             >
@@ -129,7 +129,7 @@ export const EditorBubbleMenu = ({ editor }: BubbleMenuProps) => {
           <button
             type='button'
             onClick={() => setIsLinkEditing(false)}
-            className='text-muted-foreground hover:bg-muted hover:text-foreground inline-flex size-7 items-center justify-center transition-colors'
+            className='text-muted-foreground hover:bg-muted hover:text-foreground inline-flex size-7 items-center justify-center rounded-lg transition-colors'
             title='Cancel (Esc)'
             aria-label='Cancel link editing'
           >

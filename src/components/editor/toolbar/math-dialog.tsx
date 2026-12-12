@@ -121,7 +121,7 @@ export const MathDialog = ({ editor }: MathDialogProps) => {
               placeholder='e.g. \text{Establish Baseline} \longrightarrow \text{Profile Bottleneck}'
               value={latex}
               onChange={(e) => setLatex(e.target.value)}
-              className='min-h-[85px] w-full max-w-full min-w-0 resize-y font-mono text-xs break-all'
+              className='min-h-[85px] w-full max-w-full min-w-0 resize-y font-mono text-sm break-all'
             />
           </div>
 
@@ -131,7 +131,7 @@ export const MathDialog = ({ editor }: MathDialogProps) => {
               <Label htmlFor='display-mode' className='cursor-pointer text-xs font-medium'>
                 Centered Block Equation
               </Label>
-              <p className='text-muted-foreground text-2xs'>
+              <p className='text-muted-foreground text-sm'>
                 Render formula as a standalone centered block ($$) instead of inline ($)
               </p>
             </div>
@@ -139,10 +139,8 @@ export const MathDialog = ({ editor }: MathDialogProps) => {
           </div>
 
           {/* Live Preview */}
-          <div className='border-border bg-background w-full min-w-0 rounded-lg border p-4 shadow-xs'>
-            <span className='text-muted-foreground text-xs font-semibold tracking-wider uppercase'>
-              Live Preview:
-            </span>
+          <div className='border-border bg-background w-full min-w-0 rounded-lg border p-4'>
+            <span className='text-muted-foreground text-xs font-semibold'>Live Preview:</span>
             <div className='mt-2 flex min-h-[50px] w-full max-w-full items-center justify-center overflow-x-auto p-2 text-base'>
               <div
                 dangerouslySetInnerHTML={{ __html: livePreviewHtml }}

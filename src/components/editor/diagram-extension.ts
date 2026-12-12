@@ -61,7 +61,7 @@ export const DiagramExtension = Node.create({
       {
         ...HTMLAttributes,
         'data-type': 'diagram',
-        class: 'tiptap-diagram-blueprint my-6 w-full not-prose'
+        class: 'tiptap-diagram my-6 w-full not-prose'
       }
     ]
   },
@@ -103,7 +103,7 @@ export const DiagramExtension = Node.create({
             type: this.name,
             attrs: {
               code: DEFAULT_DIAGRAM_TEMPLATE,
-              caption: 'Architecture Blueprint'
+              caption: 'Architecture diagram'
             }
           })
         }

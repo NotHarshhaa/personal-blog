@@ -76,39 +76,24 @@ export const BookmarkButton = ({
   }
 
   return (
-    <div className='group relative'>
-      <Button
-        corners
-        variant='outline'
+    <Button
+      variant='outline'
+      className={cn(active && 'border-primary/40 bg-primary/10 text-primary')}
+      disabled={!isLoaded}
+      onClick={handleToggle}
+      aria-pressed={active}
+      aria-label={getAriaLabel()}
+      title={getTooltip()}
+    >
+      <BookmarkIcon
         className={cn(
-          'flex cursor-pointer items-center gap-2 px-3.5 py-1.5 font-mono text-xs tracking-wider uppercase transition-all',
-          active
-            ? 'border-foreground bg-foreground text-background hover:bg-foreground/90 hover:text-background'
-            : 'border-border bg-background text-foreground hover:border-foreground/60 hover:bg-muted/40',
-          isAnimating && 'scale-[1.02]'
+          'transition-transform duration-200',
+          active && 'fill-current',
+          isAnimating && 'scale-125'
         )}
-        disabled={!isLoaded}
-        onClick={handleToggle}
-        aria-pressed={active}
-        aria-label={getAriaLabel()}
-        type='button'
-      >
-        <BookmarkIcon
-          className={cn(
-            'size-4 transition-all duration-200',
-            active ? 'fill-current' : 'text-muted-foreground'
-          )}
-        />
-        <span className='font-mono text-xs tracking-wider uppercase'>
-          {active ? 'Saved' : 'Bookmark'}
-        </span>
-      </Button>
-
-      {/* Tooltip */}
-      <span className='border-border bg-card text-foreground pointer-events-none absolute top-full left-1/2 z-20 mt-1 w-max -translate-x-1/2 scale-95 border px-2 py-1 text-xs opacity-0 shadow transition-all group-focus-within:opacity-100 group-hover:opacity-100'>
-        {getTooltip()}
-      </span>
-    </div>
+      />
+      {active ? 'Saved' : 'Bookmark'}
+    </Button>
   )
 }
 

@@ -9,7 +9,6 @@ import {
   LayersIcon,
   Maximize2Icon,
   Minimize2Icon,
-  MoveIcon,
   RotateCcwIcon,
   ZoomInIcon,
   ZoomOutIcon
@@ -18,7 +17,6 @@ import { useTheme } from 'next-themes'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { CornerBrackets } from '@/components/frame'
 import { cn } from '@/lib/utils'
 
 export const DEFAULT_DIAGRAM_TEMPLATE = `flowchart LR
@@ -95,46 +93,47 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
   const textareaId = `mermaid_input_${reactId}`
   const captionInputId = `mermaid_caption_${reactId}`
 
-  // Render SVG using Mermaid with strict OKLCH monochromatic blueprint styles
+  // Render SVG using Mermaid in the site's colors
   const renderDiagram = useCallback(
     async (codeToRender: string) => {
       try {
         const mermaidModule = await import('mermaid')
         const mermaid = mermaidModule.default
 
-        // Theme-tuned base palette for OKLCH archival & carbon blueprint aesthetic
+        // Same soft green-tinted neutrals as the rest of the site. Mermaid's
+        // color maths only understands hex, not CSS variables.
         const lightColors = {
           background: 'transparent',
-          primaryColor: 'oklch(0.992 0.004 88)',
-          primaryTextColor: 'oklch(0.155 0.012 250)',
-          primaryBorderColor: 'oklch(0.25 0.015 250)',
-          lineColor: 'oklch(0.25 0.015 250)',
-          secondaryColor: 'oklch(0.935 0.009 88)',
-          tertiaryColor: 'oklch(0.972 0.008 88)',
-          mainBkg: 'oklch(0.992 0.004 88)',
-          nodeBorder: 'oklch(0.25 0.015 250)',
-          clusterBkg: 'oklch(0.938 0.008 88)',
-          clusterBorder: 'oklch(0.45 0.015 250)',
-          edgeLabelBackground: 'oklch(0.972 0.008 88)',
-          fontFamily: 'ui-monospace, monospace',
-          fontSize: '12px'
+          primaryColor: '#ffffff',
+          primaryTextColor: '#17211c',
+          primaryBorderColor: '#2f7d57',
+          lineColor: '#5d6b64',
+          secondaryColor: '#e8f3ed',
+          tertiaryColor: '#f3f6f4',
+          mainBkg: '#ffffff',
+          nodeBorder: '#2f7d57',
+          clusterBkg: '#eef4f0',
+          clusterBorder: '#c3d0c8',
+          edgeLabelBackground: '#f3f6f4',
+          fontFamily: 'sans-serif',
+          fontSize: '14px'
         }
 
         const darkColors = {
           background: 'transparent',
-          primaryColor: 'oklch(0.182 0.009 255)',
-          primaryTextColor: 'oklch(0.945 0.005 88)',
-          primaryBorderColor: 'oklch(0.43 0.014 255)',
-          lineColor: 'oklch(0.75 0.01 250)',
-          secondaryColor: 'oklch(0.225 0.01 255)',
-          tertiaryColor: 'oklch(0.145 0.008 255)',
-          mainBkg: 'oklch(0.182 0.009 255)',
-          nodeBorder: 'oklch(0.43 0.014 255)',
-          clusterBkg: 'oklch(0.155 0.008 255)',
-          clusterBorder: 'oklch(0.36 0.012 255)',
-          edgeLabelBackground: 'oklch(0.182 0.009 255)',
-          fontFamily: 'ui-monospace, monospace',
-          fontSize: '12px'
+          primaryColor: '#1b2420',
+          primaryTextColor: '#e8eeea',
+          primaryBorderColor: '#5fbf8f',
+          lineColor: '#9aa9a1',
+          secondaryColor: '#20332a',
+          tertiaryColor: '#151c19',
+          mainBkg: '#1b2420',
+          nodeBorder: '#5fbf8f',
+          clusterBkg: '#17201c',
+          clusterBorder: '#3a4942',
+          edgeLabelBackground: '#151c19',
+          fontFamily: 'sans-serif',
+          fontSize: '14px'
         }
 
         mermaid.initialize({
@@ -147,26 +146,11 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
         const renderContainerId = `${diagramId}_render`
         const { svg } = await mermaid.render(renderContainerId, codeToRender)
 
-        // Enforce brutalist 0px radius by stripping/replacing all rx and ry attributes on rect elements
-        const zeroRadiusSvg = svg
-          .replaceAll(/\brx="[^"]*"/g, 'rx="0"')
-          .replaceAll(/\bry="[^"]*"/g, 'ry="0"')
-          // Inject blueprint SVG CSS overrides for crisp lines and monospace text
-          .replace(
-            /<\/svg>/,
-            `<style>
-              rect, polygon, circle, path { rx: 0 !important; ry: 0 !important; }
-              .label, .nodeLabel { font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; font-size: 11px !important; letter-spacing: 0.02em !important; }
-              .cluster-label { font-family: ui-monospace, monospace !important; font-size: 10px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.08em !important; }
-              .edgeLabel { font-family: ui-monospace, monospace !important; font-size: 10px !important; }
-            </style></svg>`
-          )
-
-        setSvgHtml(zeroRadiusSvg)
+        setSvgHtml(svg)
         setRenderError(null)
       } catch (error) {
         setRenderError(
-          error instanceof Error ? error.message : 'Syntax error in architecture diagram definition'
+          error instanceof Error ? error.message : 'Syntax error in the diagram definition'
         )
       }
     },
@@ -237,92 +221,82 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
     setTimeout(() => setCopiedSvg(false), 2000)
   }
 
+  const toolClass =
+    'text-muted-foreground hover:bg-muted hover:text-foreground inline-flex size-9 cursor-pointer items-center justify-center rounded-lg transition-colors'
+  const tabClass = (active: boolean) =>
+    cn(
+      'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm transition-colors',
+      active
+        ? 'bg-card text-foreground font-medium shadow-sm'
+        : 'text-muted-foreground hover:text-foreground'
+    )
+
   return (
     <NodeViewWrapper
       className={cn(
-        'not-prose border-border bg-card my-6 w-full border font-mono transition-all',
-        isFullscreen &&
-          'fixed inset-4 z-50 my-0 max-h-[calc(100vh-2rem)] overflow-hidden shadow-2xl'
+        'not-prose border-border bg-card my-6 w-full overflow-hidden rounded-2xl border',
+        isFullscreen && 'fixed inset-4 z-50 my-0 w-auto shadow-2xl'
       )}
     >
-      <CornerBrackets />
+      <div className='border-border flex flex-wrap items-center justify-between gap-2 border-b py-1 pr-1.5 pl-4 select-none'>
+        <span className='text-muted-foreground flex min-h-9 min-w-0 items-center gap-2 text-sm'>
+          <LayersIcon aria-hidden className='size-4 shrink-0' />
+          <span className='truncate'>{caption || 'Diagram'}</span>
+        </span>
 
-      {/* Blueprint Header */}
-      <div className='border-border bg-muted/40 flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2 select-none sm:px-4'>
-        <div className='flex items-center gap-2'>
-          <LayersIcon className='text-foreground size-3.5' />
-          <span className='text-foreground text-2xs font-semibold tracking-wider uppercase'>
-            Architecture Blueprint // System Topology
-          </span>
-          {caption && (
-            <span className='border-border bg-background py-0.2 text-muted-foreground hidden border px-1.5 text-4xs sm:inline'>
-              {caption}
-            </span>
-          )}
-        </div>
-
-        {/* Action Controls */}
-        <div className='flex items-center gap-1 text-2xs'>
+        <div className='flex flex-wrap items-center'>
           {editor.isEditable && (
-            <div className='border-border bg-background mr-2 flex items-center border'>
+            <div className='bg-muted mr-2 flex rounded-xl p-1'>
               <button
                 type='button'
                 onClick={() => setActiveTab('code')}
-                className={cn(
-                  'inline-flex items-center gap-1 px-2 py-0.5 text-3xs transition-colors',
-                  activeTab === 'code'
-                    ? 'bg-foreground text-background font-semibold'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
+                className={tabClass(activeTab === 'code')}
               >
-                <CodeIcon className='size-2.5' />
-                <span>Code</span>
+                <CodeIcon className='size-4' />
+                Code
               </button>
               <button
                 type='button'
                 onClick={() => setActiveTab('preview')}
-                className={cn(
-                  'inline-flex items-center gap-1 px-2 py-0.5 text-3xs transition-colors',
-                  activeTab === 'preview'
-                    ? 'bg-foreground text-background font-semibold'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
+                className={tabClass(activeTab === 'preview')}
               >
-                <EyeIcon className='size-2.5' />
-                <span>Preview</span>
+                <EyeIcon className='size-4' />
+                Preview
               </button>
             </div>
           )}
 
-          {/* Pan & Zoom Controls */}
           {activeTab === 'preview' && (
             <>
               <button
                 type='button'
                 onClick={zoomOut}
-                title='Zoom Out (-25%)'
-                className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground border p-1 transition-colors'
+                title='Zoom out'
+                aria-label='Zoom out'
+                className={toolClass}
               >
-                <ZoomOutIcon className='size-3' />
+                <ZoomOutIcon className='size-4' />
               </button>
-              <span className='text-muted-foreground min-w-10 text-center text-3xs font-medium'>
+              <span className='text-muted-foreground min-w-11 text-center text-sm tabular-nums'>
                 {Math.round(scale * 100)}%
               </span>
               <button
                 type='button'
                 onClick={zoomIn}
-                title='Zoom In (+25%)'
-                className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground border p-1 transition-colors'
+                title='Zoom in'
+                aria-label='Zoom in'
+                className={toolClass}
               >
-                <ZoomInIcon className='size-3' />
+                <ZoomInIcon className='size-4' />
               </button>
               <button
                 type='button'
                 onClick={resetView}
-                title='Reset Pan & Zoom (1:1)'
-                className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground border p-1 transition-colors'
+                title='Reset view'
+                aria-label='Reset view'
+                className={toolClass}
               >
-                <RotateCcwIcon className='size-3' />
+                <RotateCcwIcon className='size-4' />
               </button>
             </>
           )}
@@ -330,36 +304,37 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
           <button
             type='button'
             onClick={handleCopyCode}
-            title='Copy Mermaid Code'
-            className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground border p-1 transition-colors'
+            title='Copy Mermaid code'
+            aria-label='Copy Mermaid code'
+            className={toolClass}
           >
             {copiedCode ? (
-              <CheckIcon className='text-foreground size-3' />
+              <CheckIcon className='text-primary size-4' />
             ) : (
-              <CopyIcon className='size-3' />
+              <CopyIcon className='size-4' />
             )}
           </button>
-
           <button
             type='button'
             onClick={handleCopySvg}
-            title='Copy Clean SVG'
-            className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground hidden items-center gap-1 border px-1.5 py-0.5 text-3xs transition-colors sm:inline-flex'
+            title='Copy SVG'
+            aria-label='Copy SVG'
+            className={cn(toolClass, 'hidden w-auto gap-1.5 px-2.5 text-sm sm:inline-flex')}
           >
-            {copiedSvg ? <CheckIcon className='text-foreground size-2.5' /> : null}
-            <span>SVG</span>
+            {copiedSvg && <CheckIcon className='text-primary size-4' />}
+            SVG
           </button>
-
           <button
             type='button'
             onClick={() => setIsFullscreen((prev) => !prev)}
-            title={isFullscreen ? 'Exit Fullscreen' : 'Expand Fullscreen'}
-            className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground border p-1 transition-colors'
+            title={isFullscreen ? 'Exit full screen' : 'Full screen'}
+            aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'}
+            className={toolClass}
           >
             {isFullscreen ? (
-              <Minimize2Icon className='size-3' />
+              <Minimize2Icon className='size-4' />
             ) : (
-              <Maximize2Icon className='size-3' />
+              <Maximize2Icon className='size-4' />
             )}
           </button>
         </div>
@@ -369,8 +344,8 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
       {editor.isEditable && activeTab === 'code' && (
         <div className='space-y-3 p-3.5 sm:p-4'>
           <div className='flex flex-wrap items-center justify-between gap-2'>
-            <label htmlFor={textareaId} className='text-muted-foreground text-2xs font-medium'>
-              Mermaid Diagram Code:
+            <label htmlFor={textareaId} className='text-sm font-medium'>
+              Mermaid code
             </label>
             <div className='flex flex-wrap gap-1'>
               {ARCHITECTURE_TEMPLATES.map((tmpl) => (
@@ -378,9 +353,9 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
                   key={tmpl.label}
                   type='button'
                   onClick={() => updateAttributes({ code: tmpl.code })}
-                  className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground border px-2 py-0.5 text-3xs transition-colors'
+                  className='border-border text-muted-foreground hover:border-primary hover:text-foreground h-8 cursor-pointer rounded-lg border px-2.5 text-sm transition-colors'
                 >
-                  +{tmpl.label}
+                  {tmpl.label}
                 </button>
               ))}
             </div>
@@ -391,13 +366,13 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
             value={rawCode}
             onChange={(e) => updateAttributes({ code: e.target.value })}
             rows={8}
-            className='border-border bg-background text-foreground focus:border-foreground w-full border p-2.5 font-mono text-xs focus:outline-none'
+            className='border-border bg-background text-foreground focus:border-primary w-full rounded-xl border p-3 font-mono text-sm focus:outline-none'
             placeholder='flowchart LR&#10;    A[Client] --> B[Server]'
           />
 
           <div className='flex items-center gap-2'>
-            <label htmlFor={captionInputId} className='text-muted-foreground shrink-0 text-2xs'>
-              Caption:
+            <label htmlFor={captionInputId} className='shrink-0 text-sm font-medium'>
+              Caption
             </label>
             <input
               id={captionInputId}
@@ -405,18 +380,18 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
               value={caption}
               onChange={(e) => updateAttributes({ caption: e.target.value })}
               placeholder='e.g. Production Ingress & Event-Driven Topology'
-              className='border-border bg-background text-foreground focus:border-foreground w-full border px-2.5 py-1 text-xs focus:outline-none'
+              className='border-border bg-background text-foreground focus:border-primary h-10 w-full rounded-xl border px-3 text-sm focus:outline-none'
             />
           </div>
         </div>
       )}
 
-      {/* Interactive Blueprint Canvas Tab */}
+      {/* Preview */}
       {activeTab === 'preview' && (
-        <div className='bg-background/50 relative overflow-hidden'>
+        <div className='bg-muted/40 relative overflow-hidden'>
           {renderError ? (
-            <div className='text-destructive p-4 font-mono text-xs'>
-              <p className='font-semibold'>Blueprint Render Error:</p>
+            <div className='text-destructive p-4 text-sm'>
+              <p className='font-semibold'>This diagram could not be drawn</p>
               <pre className='mt-1 whitespace-pre-wrap'>{renderError}</pre>
             </div>
           ) : (
@@ -438,21 +413,8 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
                 className='pointer-events-none flex w-full max-w-full items-center justify-center'
                 dangerouslySetInnerHTML={{ __html: svgHtml }}
               />
-
-              {/* Floating pan instructions */}
-              <div className='border-border/80 bg-background/90 text-muted-foreground pointer-events-none absolute right-2 bottom-2 flex items-center gap-1 border px-1.5 py-0.5 text-4xs opacity-70'>
-                <MoveIcon className='size-2.5' />
-                <span>Drag to pan · + / - to zoom</span>
-              </div>
             </div>
           )}
-        </div>
-      )}
-
-      {/* Footer Caption */}
-      {caption && (
-        <div className='border-border bg-muted/20 text-muted-foreground border-t px-3 py-1.5 text-center font-mono text-2xs'>
-          FIG // {caption}
         </div>
       )}
     </NodeViewWrapper>

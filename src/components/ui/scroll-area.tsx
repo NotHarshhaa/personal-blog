@@ -15,7 +15,7 @@ const ScrollArea = (props: ScrollAreaProps) => {
     >
       <ScrollAreaPrimitive.Viewport
         data-slot='scroll-area-viewport'
-        className='focus-visible:ring-ring/50 size-full rounded-[inherit] outline-none transition-[color,box-shadow] focus-visible:outline-1 focus-visible:ring-[3px]'
+        className='focus-visible:ring-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1'
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -35,16 +35,16 @@ const ScrollBar = (props: ScrollBarProps) => {
       data-slot='scroll-area-scrollbar'
       orientation={orientation}
       className={cn(
-        'flex touch-none select-none bg-background p-0 transition-colors',
-        orientation === 'vertical' && 'h-full w-2 border-l border-border',
-        orientation === 'horizontal' && 'h-2 flex-col border-t border-border',
+        'flex touch-none p-0.5 transition-colors select-none',
+        orientation === 'vertical' && 'h-full w-2',
+        orientation === 'horizontal' && 'h-2 flex-col',
         className
       )}
       {...rest}
     >
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot='scroll-area-thumb'
-        className='relative flex-1 rounded-none border border-border bg-foreground/20 hover:bg-foreground/45 active:bg-foreground transition-colors'
+        className='bg-foreground/20 hover:bg-foreground/45 active:bg-foreground relative flex-1 rounded-full transition-colors'
       />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   )

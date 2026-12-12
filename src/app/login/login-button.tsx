@@ -21,22 +21,16 @@ const LoginButton = () => {
         setLoading(true)
         void signIn('google', { callbackUrl })
       }}
-      variant="outline"
-      size="lg"
-      className="group relative flex h-12 w-full items-center justify-center gap-3 border-border/80 bg-background/60 text-sm font-medium shadow-xs backdrop-blur-xs transition-all duration-200 hover:border-foreground/30 hover:bg-accent/40 active:scale-[0.99]"
+      variant='outline'
+      size='lg'
+      className='w-full'
       disabled={loading}
-      aria-label="Continue with Google"
+      aria-label='Continue with Google'
     >
       {loading ? (
-        <Loader2Icon className="size-4 animate-spin text-muted-foreground" />
+        <Loader2Icon className='animate-spin' />
       ) : (
-        <Image
-          src="/images/google.svg"
-          alt="Google"
-          width={18}
-          height={18}
-          className="shrink-0 transition-transform duration-200 group-hover:scale-110"
-        />
+        <Image src='/images/google.svg' alt='' width={18} height={18} className='shrink-0' />
       )}
       <span>Continue with Google</span>
     </Button>

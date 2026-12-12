@@ -1,17 +1,11 @@
 'use client'
 
-import {
-  CheckIcon,
-  EyeIcon,
-  Loader2Icon,
-  SendIcon,
-  UsersIcon
-} from 'lucide-react'
+import { CheckIcon, EyeIcon, Loader2Icon, SendIcon, UsersIcon } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
 import { dispatchNewsletterAction } from '@/actions/dispatch-newsletter-action'
-import { CornerBrackets } from '@/components/frame'
+import { Frame } from '@/components/frame'
 import {
   Button,
   Dialog,
@@ -45,9 +39,7 @@ export function NewsletterDispatcher({
   subscriberCount,
   publishedPosts
 }: Readonly<NewsletterDispatcherProps>) {
-  const [selectedPostId, setSelectedPostId] = useState<string>(
-    publishedPosts[0]?.id ?? ''
-  )
+  const [selectedPostId, setSelectedPostId] = useState<string>(publishedPosts[0]?.id ?? '')
   const [isSending, setIsSending] = useState(false)
   const [lastDispatchedId, setLastDispatchedId] = useState<string | null>(null)
   const [previewOpen, setPreviewOpen] = useState(false)
@@ -56,17 +48,17 @@ export function NewsletterDispatcher({
 
   const handleDispatch = async () => {
     if (!selectedPostId) {
-      toast.error('Please select an article to dispatch')
+      toast.error('Please select an article to send')
       return
     }
 
     if (subscriberCount === 0) {
-      toast.error('Cannot dispatch: No active subscribers currently in database')
+      toast.error('There are no active subscribers to send to')
       return
     }
 
     const confirmed = globalThis.confirm(
-      `Confirm Dispatch:\n\nArticle: "${selectedPost?.title}"\nRecipients: ${subscriberCount} active subscriber(s)\n\nProceed with automated delivery?`
+      `Send this newsletter?\n\nArticle: "${selectedPost?.title}"\nRecipients: ${subscriberCount} active subscriber(s)`
     )
 
     if (!confirmed) return
@@ -79,12 +71,10 @@ export function NewsletterDispatcher({
         setLastDispatchedId(selectedPostId)
         toast.success(res.data.message)
       } else {
-        toast.error(res?.serverError ?? res?.data?.message ?? 'Failed to dispatch newsletter')
+        toast.error(res?.serverError ?? res?.data?.message ?? 'Failed to send the newsletter')
       }
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : 'An unexpected dispatch error occurred'
-      )
+      toast.error(error instanceof Error ? error.message : 'An unexpected error occurred')
     } finally {
       setIsSending(false)
     }
@@ -94,8 +84,8 @@ export function NewsletterDispatcher({
     if (isSending) {
       return (
         <>
-          <Loader2Icon className="size-3.5 animate-spin" />
-          <span>Dispatching to Subscribers...</span>
+          <Loader2Icon className='animate-spin' />
+          <span>Sending...</span>
         </>
       )
     }
@@ -103,18 +93,16 @@ export function NewsletterDispatcher({
     if (lastDispatchedId === selectedPostId) {
       return (
         <>
-          <CheckIcon className="size-3.5" />
-          <span>Dispatch Sent Successfully</span>
+          <CheckIcon />
+          <span>Sent</span>
         </>
       )
     }
 
     return (
       <>
-        <SendIcon className="size-3.5" />
-        <span>
-          Dispatch to {subscriberCount.toLocaleString()} Subscribers ↘
-        </span>
+        <SendIcon />
+        <span>Send to {subscriberCount.toLocaleString()} subscribers</span>
       </>
     )
   }
@@ -133,126 +121,82 @@ export function NewsletterDispatcher({
       )
     : null
 
-  return (
-    <div className="space-y-4">
-      {/* Telemetry Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-muted/20 p-3.5 font-mono text-xs">
-        <div className="flex items-center gap-2">
-          <UsersIcon className="size-4 text-foreground" />
-          <span className="font-semibold text-foreground">
-            {subscriberCount.toLocaleString()}
-          </span>
-          <span className="text-muted-foreground uppercase">
-            Active Newsletter Subscribers
-          </span>
-        </div>
+  if (publishedPosts.length === 0) {
+    return (
+      <Frame className='text-muted-foreground p-8 text-center'>
+        No published posts found. Publish an article first, then send it from here.
+      </Frame>
+    )
+  }
 
-        <div className="flex items-center gap-2">
-          <span className="size-1.5 bg-foreground" />
-          <span className="text-muted-foreground">ENGINE:</span>
-          <span className="font-bold text-foreground">RESEND / SES MONOSPACE COMPILER</span>
-        </div>
+  return (
+    <Frame className='space-y-5 p-5 sm:p-6'>
+      <p className='flex items-center gap-2'>
+        <UsersIcon aria-hidden className='text-primary size-5' />
+        <span>
+          <span className='font-semibold tabular-nums'>{subscriberCount.toLocaleString()}</span>{' '}
+          <span className='text-muted-foreground'>active subscribers</span>
+        </span>
+      </p>
+
+      <div className='space-y-2'>
+        <label htmlFor='post-selector' className='block font-medium'>
+          Article to send
+        </label>
+        <select
+          id='post-selector'
+          value={selectedPostId}
+          onChange={(e) => setSelectedPostId(e.target.value)}
+          className='border-border bg-card focus:border-primary h-11 w-full rounded-xl border px-3 outline-none'
+        >
+          {publishedPosts.map((post) => (
+            <option key={post.id} value={post.id}>
+              {post.title} ({post.createdAt.split('T')[0]})
+            </option>
+          ))}
+        </select>
       </div>
 
-      {publishedPosts.length === 0 ? (
-        <div className="border border-border/80 bg-background/50 p-6 text-center font-mono text-xs text-muted-foreground">
-          No published posts found. Publish an article first to dispatch via the pipeline.
-        </div>
-      ) : (
-        <div className="space-y-4 border border-border bg-card p-4 sm:p-5">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="post-selector"
-              className="block font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground"
-            >
-              Select Article to Dispatch:
-            </label>
-            <select
-              id="post-selector"
-              value={selectedPostId}
-              onChange={(e) => setSelectedPostId(e.target.value)}
-              className="w-full border border-border bg-background p-2.5 font-mono text-xs text-foreground outline-none focus:border-foreground"
-            >
-              {publishedPosts.map((post) => (
-                <option key={post.id} value={post.id}>
-                  {post.title} (Published: {post.createdAt.split('T')[0]})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {selectedPost && (
-            <div className="space-y-2 border border-border/70 bg-muted/20 p-3 font-mono text-xs">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span>POST ID // {selectedPost.id}</span>
-                <span>BY: {selectedPost.author.name}</span>
-              </div>
-              {selectedPost.description && (
-                <p className="line-clamp-2 text-foreground/80">
-                  {selectedPost.description}
-                </p>
-              )}
-              {selectedPost.tags && selectedPost.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1 pt-1">
-                  {selectedPost.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="border border-border/80 bg-background px-1.5 py-0.2 text-3xs text-muted-foreground"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
+      {selectedPost && (
+        <div className='bg-muted/50 rounded-xl p-4'>
+          <p className='text-muted-foreground text-sm'>By {selectedPost.author.name}</p>
+          {selectedPost.description && (
+            <p className='mt-1 line-clamp-2'>{selectedPost.description}</p>
           )}
-
-          {/* Action Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            {/* Email Preview Trigger */}
-            <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-              <DialogTrigger asChild>
-                <Button variant="outline" size="sm" corners>
-                  <EyeIcon className="size-3.5" />
-                  <span>Preview Monospace Email</span>
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto font-mono text-xs">
-                <DialogHeader>
-                  <DialogTitle className="font-mono text-sm uppercase">
-                    Compiled Monospace HTML Dispatch Preview
-                  </DialogTitle>
-                  <DialogDescription className="font-mono text-xs">
-                    Subject: {previewEmail?.subject}
-                  </DialogDescription>
-                </DialogHeader>
-
-                <div className="relative border border-border bg-background p-2">
-                  <CornerBrackets />
-                  {previewEmail && (
-                    <iframe
-                      srcDoc={previewEmail.html}
-                      title="Email Dispatch Preview"
-                      className="h-[520px] w-full border-0 bg-background"
-                      sandbox="allow-same-origin"
-                    />
-                  )}
-                </div>
-              </DialogContent>
-            </Dialog>
-
-            {/* Dispatch Action Button */}
-            <Button
-              variant="default"
-              corners
-              onClick={handleDispatch}
-              disabled={isSending || subscriberCount === 0}
-            >
-              {renderButtonContent()}
-            </Button>
-          </div>
+          {selectedPost.tags && selectedPost.tags.length > 0 && (
+            <p className='text-muted-foreground mt-2 text-sm'>{selectedPost.tags.join(', ')}</p>
+          )}
         </div>
       )}
-    </div>
+
+      <div className='flex flex-wrap items-center justify-between gap-3'>
+        <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
+          <DialogTrigger asChild>
+            <Button variant='outline'>
+              <EyeIcon />
+              Preview email
+            </Button>
+          </DialogTrigger>
+          <DialogContent className='max-h-[85dvh] max-w-3xl overflow-y-auto'>
+            <DialogHeader>
+              <DialogTitle>Email preview</DialogTitle>
+              <DialogDescription>Subject: {previewEmail?.subject}</DialogDescription>
+            </DialogHeader>
+            {previewEmail && (
+              <iframe
+                srcDoc={previewEmail.html}
+                title='Email preview'
+                className='border-border h-[520px] w-full rounded-xl border bg-white'
+                sandbox='allow-same-origin'
+              />
+            )}
+          </DialogContent>
+        </Dialog>
+
+        <Button onClick={handleDispatch} disabled={isSending || subscriberCount === 0}>
+          {renderButtonContent()}
+        </Button>
+      </div>
+    </Frame>
   )
 }

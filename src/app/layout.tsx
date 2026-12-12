@@ -5,12 +5,9 @@ import '@/styles/globals.css'
 import { GeistMono } from 'geist/font/mono'
 import { Instrument_Sans, Space_Grotesk } from 'next/font/google'
 
-import BottomBlur from '@/components/bottom-blur'
 import Footer from '@/components/footer'
 import Header from '@/components/header'
-import HudFooter from '@/components/hud-footer'
 import ScrollToTop from '@/components/scroll-to-top'
-import TopTicker from '@/components/top-ticker'
 import { Toaster } from '@/components/ui/toaster'
 import { env } from '@/env'
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/constants'
@@ -131,8 +128,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f5ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#0e1015' }
+    { media: '(prefers-color-scheme: light)', color: '#f5f8f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a100d' }
   ]
 }
 
@@ -180,20 +177,14 @@ const RootLayout = (props: RootLayoutProps) => {
         <a href='#main-content' className='skip-link'>
           Skip to main content
         </a>
-        <TopTicker />
         <Providers>
           <Header />
-          <main
-            id='main-content'
-            className='mx-auto min-h-[calc(100vh-14rem)] w-full max-w-[90rem] px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-28 lg:px-8'
-          >
+          <main id='main-content' className='site-shell min-h-[calc(100vh-14rem)] pt-8 sm:pt-12'>
             {children}
           </main>
           <Toaster />
           <ScrollToTop />
           <Footer />
-          <BottomBlur />
-          <HudFooter />
         </Providers>
       </body>
     </html>

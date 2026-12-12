@@ -1,14 +1,20 @@
+import { Frame } from '@/components/frame'
 import { Skeleton } from '@/components/ui/skeleton'
+import { range } from '@/utils'
 
-const PostsPlaceholder = () => (
-  <div className="space-y-3 px-4 py-5 sm:px-5 sm:py-6">
-    <div className="flex items-center gap-2.5">
-      <Skeleton className="size-7" />
-      <Skeleton className="h-4 w-32" />
+const PostsPlaceholder = ({ count = 6 }: { count?: number }) => (
+  <div>
+    <Skeleton className='h-11 w-full rounded-full' />
+    <p className='sr-only'>Loading posts...</p>
+    <div className='mt-6 grid gap-4 sm:grid-cols-2'>
+      {range(count).map((i) => (
+        <Frame key={i} className='space-y-3 p-5'>
+          <Skeleton className='h-6 w-3/4' />
+          <Skeleton className='h-12 w-full' />
+          <Skeleton className='h-5 w-32' />
+        </Frame>
+      ))}
     </div>
-    <Skeleton className="h-6 w-3/4 max-w-md" />
-    <Skeleton className="h-12 w-full max-w-lg" />
-    <Skeleton className="mt-2 h-4 w-16" />
   </div>
 )
 

@@ -1,15 +1,13 @@
 'use client'
 
 import {
-  ArrowUpRightIcon,
+  CheckIcon,
   EyeIcon,
   EyeOffIcon,
   GlobeIcon,
-  ImageIcon,
   Loader2Icon,
   LockIcon,
   PlusIcon,
-  TagIcon,
   XIcon
 } from 'lucide-react'
 import Link from 'next/link'
@@ -19,7 +17,7 @@ import { type ChangeEvent, type KeyboardEvent, useEffect, useMemo, useState } fr
 
 import { updatePostAction } from '@/actions/update-post-action'
 import Editor from '@/components/editor'
-import { Frame, FrameBody, StripHeader } from '@/components/frame'
+import { Frame, FrameBody } from '@/components/frame'
 import {
   Button,
   Dialog,
@@ -55,7 +53,7 @@ const hasMeaningfulContent = (html: string | null | undefined) => {
 }
 
 const LivePreview = ({ content }: { content: string }) => (
-  <div className='LivePreview border-border bg-background mx-auto max-w-none border p-4 sm:p-6 md:p-8'>
+  <div className='LivePreview mx-auto max-w-3xl p-5 sm:p-8'>
     <Editor
       options={{ content, editable: false }}
       showToolbar={false}
@@ -227,72 +225,38 @@ const Form = (props: FormProps) => {
   }, [action.isExecuting, isPublished, isAdmin, title, description, banner, content, tags])
 
   return (
-    <div className='relative z-10 w-full'>
+    <div className='w-full'>
       <Frame>
-        <StripHeader
-          left={
-            <>
-              <span className='truncate'>DOC // {post.id.slice(0, 8)}</span>
-              {isPublished ? (
-                <span className='bg-foreground text-background px-1.5 py-px text-4xs font-semibold'>
-                  Live
-                </span>
-              ) : (
-                <span className='border-muted-foreground/50 border border-dashed px-1.5 py-px text-4xs font-semibold'>
-                  Draft
-                </span>
-              )}
-              {isDirty && (
+        <FrameBody className='p-0 sm:p-0'>
+          <div className='space-y-4 p-5 sm:p-6'>
+            <div className='flex min-h-9 flex-wrap items-center justify-between gap-3'>
+              <p className='flex items-center gap-3 text-sm'>
                 <span
-                  className='text-warning inline-flex items-center gap-1 font-semibold'
-                  aria-label='You have unsaved changes'
+                  className={cn(
+                    'rounded-lg px-2.5 py-1 font-medium',
+                    isPublished ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
+                  )}
                 >
-                  <span className='relative flex size-1.5'>
-                    <span className='bg-warning absolute inline-flex h-full w-full animate-ping rounded-full opacity-75' />
-                    <span className='bg-warning relative inline-flex size-1.5 rounded-full' />
-                  </span>
-                  Unsaved changes
+                  {isPublished ? 'Published' : 'Draft'}
                 </span>
-              )}
-            </>
-          }
-          right={
-            isPublished ? (
-              <Link
-                href={`/posts/${post.id}`}
-                className='hover:text-foreground inline-flex items-center gap-1 transition-colors'
-              >
-                <span>View post</span>
-                <ArrowUpRightIcon className='size-2.5' aria-hidden />
-              </Link>
-            ) : (
-              <span>Editor</span>
-            )
-          }
-        />
-
-        <FrameBody className='space-y-0 p-0'>
-          {/* Meta: title, description, visibility */}
-          <div className='space-y-4 p-5'>
-            <div className='flex items-start justify-between gap-3'>
-              <p className='text-muted-foreground pt-1.5 font-mono text-3xs font-semibold tracking-widest uppercase'>
-                {'// 01: Meta'}
+                {isDirty && <span className='text-warning font-medium'>Unsaved changes</span>}
+                {isPublished && (
+                  <Link href={`/posts/${post.id}`} className='text-primary hover:underline'>
+                    View post
+                  </Link>
+                )}
               </p>
               {isAdmin && isPublished && (
                 <Dialog open={isOpen} onOpenChange={setIsOpen}>
                   <DialogTrigger asChild>
-                    <button
-                      type='button'
-                      className='border-border bg-background text-foreground hover:border-foreground inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-3xs font-semibold tracking-wider uppercase transition-colors'
-                      aria-label='Change post visibility'
-                    >
+                    <Button variant='outline' size='sm' aria-label='Change post visibility'>
                       {visibility === Visibility.Public ? (
-                        <GlobeIcon className='size-3' aria-hidden />
+                        <GlobeIcon aria-hidden />
                       ) : (
-                        <LockIcon className='size-3' aria-hidden />
+                        <LockIcon aria-hidden />
                       )}
                       {capitalize(visibility)}
-                    </button>
+                    </Button>
                   </DialogTrigger>
                   <DialogContent className='sm:max-w-md'>
                     <DialogHeader>
@@ -343,7 +307,7 @@ const Form = (props: FormProps) => {
                         className='w-full cursor-pointer sm:w-auto'
                       >
                         {action.isExecuting && submittingAction === 'visibility' ? (
-                          <Loader2Icon className='mr-2 size-4 animate-spin' />
+                          <Loader2Icon className='animate-spin' />
                         ) : null}
                         Save changes
                       </Button>
@@ -361,13 +325,13 @@ const Form = (props: FormProps) => {
               <Input
                 type='text'
                 id='title'
-                placeholder='Post title...'
+                placeholder='Post title'
                 value={title}
                 maxLength={200}
                 onChange={(e: ChangeEvent<HTMLInputElement>) => {
                   setTitle(e.target.value)
                 }}
-                className='font-heading text-foreground placeholder:text-muted-foreground/40 focus-visible:border-foreground/30 h-auto border-0 border-b border-transparent bg-transparent px-0 text-2xl font-semibold tracking-tight focus-visible:ring-0 sm:text-3xl'
+                className='font-heading text-foreground placeholder:text-muted-foreground/40 focus-visible:border-foreground/30 h-auto border-0 border-b border-transparent bg-transparent px-0 text-3xl font-semibold tracking-tight focus-visible:ring-0 sm:text-4xl'
                 aria-label='Post title'
               />
             </div>
@@ -376,27 +340,23 @@ const Form = (props: FormProps) => {
                 Description
               </Label>
               <Textarea
-                placeholder='Brief description shown on cards, previews, and search results...'
+                placeholder='Short description shown on cards and in search results'
                 id='description'
                 rows={2}
                 value={description ?? ''}
                 onChange={(e: ChangeEvent<HTMLTextAreaElement>) => {
                   setDescription(e.target.value)
                 }}
-                className='text-muted-foreground resize-none border-0 bg-transparent px-0 text-sm leading-relaxed shadow-none focus-visible:border-0 focus-visible:ring-0'
+                className='text-muted-foreground resize-none border-0 bg-transparent px-0 text-base shadow-none focus-visible:border-0 focus-visible:ring-0'
                 aria-label='Post description'
               />
             </div>
 
             {/* Banner Image */}
-            <div className='border-border/70 space-y-2.5 border-t border-dashed pt-4'>
+            <div className='border-border space-y-2.5 border-t pt-5'>
               <div className='flex items-center justify-between gap-2'>
-                <Label
-                  htmlFor='banner'
-                  className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs font-semibold tracking-widest uppercase'
-                >
-                  <ImageIcon className='size-3' aria-hidden />
-                  Banner Image (optional)
+                <Label htmlFor='banner' className='font-medium'>
+                  Banner image (optional)
                 </Label>
                 {banner.trim() && (
                   <button
@@ -405,9 +365,9 @@ const Form = (props: FormProps) => {
                       setBanner('')
                       setBannerError(false)
                     }}
-                    className='text-muted-foreground hover:text-destructive inline-flex cursor-pointer items-center gap-1 font-mono text-3xs tracking-wider uppercase transition-colors'
+                    className='text-muted-foreground hover:text-destructive inline-flex cursor-pointer items-center gap-1 text-sm transition-colors'
                   >
-                    <XIcon className='size-3' aria-hidden />
+                    <XIcon aria-hidden />
                     Remove
                   </button>
                 )}
@@ -422,11 +382,10 @@ const Form = (props: FormProps) => {
                   setBanner(e.target.value)
                   setBannerError(false)
                 }}
-                className='h-8 font-mono text-xs'
                 aria-label='Post banner image URL'
               />
               {banner.trim() && !bannerError && (
-                <div className='border-border bg-muted/10 relative h-44 w-full max-w-2xl overflow-hidden border sm:h-52'>
+                <div className='border-border bg-muted/10 relative h-44 w-full max-w-2xl overflow-hidden rounded-xl border sm:h-52'>
                   {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary user-supplied URL preview */}
                   <img
                     src={banner.trim()}
@@ -437,8 +396,8 @@ const Form = (props: FormProps) => {
                 </div>
               )}
               {banner.trim() && bannerError && (
-                <p className='text-destructive font-mono text-2xs'>
-                  Unable to load banner preview. Verify the URL or path is accessible.
+                <p className='text-destructive text-sm'>
+                  This image could not be loaded. Check the link or path.
                 </p>
               )}
             </div>
@@ -447,13 +406,10 @@ const Form = (props: FormProps) => {
           <div className='bg-border h-px w-full' role='separator' />
 
           {/* Tags & Topics */}
-          <div className='space-y-3 p-5'>
+          <div className='space-y-4 p-5 sm:p-6'>
             <div className='flex items-center justify-between gap-2'>
-              <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs font-semibold tracking-widest uppercase'>
-                <TagIcon className='size-3' aria-hidden />
-                {'// 02: Topics & tags'}
-              </p>
-              <span className='text-muted-foreground font-mono text-3xs'>
+              <p className='font-medium'>Tags</p>
+              <span className='text-muted-foreground text-sm'>
                 {tags.length} {tags.length === 1 ? 'tag' : 'tags'}
               </span>
             </div>
@@ -463,13 +419,13 @@ const Form = (props: FormProps) => {
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className='border-border bg-background text-foreground inline-flex items-center gap-1 border px-2.5 py-1 font-mono text-xs font-medium'
+                  className='bg-primary/10 text-primary inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium'
                 >
-                  #{tag}
+                  {tag}
                   <button
                     type='button'
                     onClick={() => handleRemoveTag(tag)}
-                    className='text-muted-foreground hover:text-destructive cursor-pointer transition-colors'
+                    className='hover:text-destructive cursor-pointer p-1 transition-colors'
                     title={`Remove ${tag}`}
                     aria-label={`Remove tag ${tag}`}
                   >
@@ -483,11 +439,11 @@ const Form = (props: FormProps) => {
                 <Input
                   id='post-tags'
                   type='text'
-                  placeholder='Add tag (press Enter)...'
+                  placeholder='Add a tag'
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagInputKeyDown}
-                  className='h-8 max-w-[220px] font-mono text-xs'
+                  className='h-9 max-w-44'
                 />
                 <Button
                   type='button'
@@ -495,9 +451,8 @@ const Form = (props: FormProps) => {
                   variant='outline'
                   onClick={() => handleAddTag(tagInput)}
                   disabled={!tagInput.trim()}
-                  className='h-8 cursor-pointer px-2 text-xs'
                 >
-                  <PlusIcon className='size-3.5' aria-hidden />
+                  <PlusIcon aria-hidden />
                   <span className='sr-only'>Add tag</span>
                 </Button>
               </div>
@@ -505,9 +460,7 @@ const Form = (props: FormProps) => {
 
             {/* Quick Suggestions from SITE_TOPICS */}
             <div className='pt-1'>
-              <p className='text-muted-foreground mb-1.5 font-mono text-3xs tracking-widest uppercase'>
-                Quick topic presets
-              </p>
+              <p className='text-muted-foreground mb-2 text-sm'>Suggested tags</p>
               <div className='flex flex-wrap gap-1.5'>
                 {SITE_TOPICS.map((topic) => {
                   const isSelected = tags.some((t) => t.toLowerCase() === topic.toLowerCase())
@@ -517,17 +470,19 @@ const Form = (props: FormProps) => {
                       type='button'
                       onClick={() => (isSelected ? handleRemoveTag(topic) : handleAddTag(topic))}
                       className={cn(
-                        'hover-fill inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-2xs transition-colors',
+                        'inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm transition-colors',
                         isSelected
-                          ? 'border-foreground bg-foreground text-background font-medium'
-                          : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
+                          ? 'border-foreground bg-foreground text-background'
+                          : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
                       )}
                       aria-pressed={isSelected}
                     >
-                      <span className={cn(!isSelected && 'text-muted-foreground/50')}>
-                        {isSelected ? '✓' : '+'}
-                      </span>
-                      <span>{topic}</span>
+                      {isSelected ? (
+                        <CheckIcon className='size-4' aria-hidden />
+                      ) : (
+                        <PlusIcon className='size-4' aria-hidden />
+                      )}
+                      {topic}
                     </button>
                   )
                 })}
@@ -539,10 +494,8 @@ const Form = (props: FormProps) => {
 
           {/* Content */}
           <div>
-            <div className='border-border bg-muted/20 flex flex-col justify-between gap-2 border-b px-5 py-3 sm:flex-row sm:items-center'>
-              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
-                {'// 03: Content'}
-              </p>
+            <div className='border-border flex items-center justify-between gap-2 border-b px-5 py-3 sm:px-6'>
+              <p className='font-medium'>Content</p>
               <div className='flex items-center gap-2.5'>
                 <Switch
                   id='preview-toggle'
@@ -552,19 +505,19 @@ const Form = (props: FormProps) => {
                 />
                 <Label
                   htmlFor='preview-toggle'
-                  className='inline-flex cursor-pointer items-center gap-1.5 font-mono text-3xs tracking-widest uppercase select-none'
+                  className='inline-flex cursor-pointer items-center gap-1.5 text-sm select-none'
                 >
                   {showPreview ? (
-                    <EyeIcon className='size-3' aria-hidden />
+                    <EyeIcon className='size-4' aria-hidden />
                   ) : (
-                    <EyeOffIcon className='size-3' aria-hidden />
+                    <EyeOffIcon className='size-4' aria-hidden />
                   )}
                   {showPreview ? 'Previewing' : 'Preview'}
                 </Label>
               </div>
             </div>
 
-            <div className='bg-background'>
+            <div className='bg-card'>
               {showPreview ? (
                 <LivePreview content={content ?? ''} />
               ) : (
@@ -590,13 +543,8 @@ const Form = (props: FormProps) => {
           </div>
 
           {/* Sticky Action Bar */}
-          <div className='border-border bg-card/95 sticky bottom-0 z-10 mt-0 flex flex-col-reverse items-stretch justify-between gap-2 border-t px-4 py-3 backdrop-blur-md sm:flex-row sm:items-center sm:gap-3'>
-            <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
-              <kbd className='border-border bg-muted text-foreground border px-1 py-0.5 font-mono text-4xs'>
-                Ctrl+S
-              </kbd>
-              <span>to save in place</span>
-            </p>
+          <div className='border-border bg-card sticky bottom-0 z-10 flex flex-col-reverse items-stretch justify-between gap-2 rounded-b-2xl border-t px-4 py-3 sm:flex-row sm:items-center sm:gap-3'>
+            <p className='text-muted-foreground text-sm max-sm:hidden'>Press Ctrl+S to save</p>
             <div
               className={cn(
                 'flex items-center gap-2',
@@ -608,22 +556,17 @@ const Form = (props: FormProps) => {
                   onClick={() => handleUpdatePost(false)}
                   disabled={action.isExecuting}
                   variant={isAdmin ? 'outline' : 'default'}
-                  className='cursor-pointer'
                 >
                   {action.isExecuting && submittingAction === 'draft' && (
-                    <Loader2Icon className='mr-2 size-4 animate-spin' />
+                    <Loader2Icon className='animate-spin' />
                   )}
                   Save as draft
                 </Button>
               )}
               {isAdmin && (
-                <Button
-                  onClick={() => handleUpdatePost(true)}
-                  disabled={action.isExecuting}
-                  className='cursor-pointer'
-                >
+                <Button onClick={() => handleUpdatePost(true)} disabled={action.isExecuting}>
                   {action.isExecuting && submittingAction === 'publish' && (
-                    <Loader2Icon className='mr-2 size-4 animate-spin' />
+                    <Loader2Icon className='animate-spin' />
                   )}
                   {isPublished ? 'Update post' : 'Publish post'}
                 </Button>

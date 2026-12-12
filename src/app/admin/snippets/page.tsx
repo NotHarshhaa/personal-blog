@@ -3,14 +3,14 @@ import type { Metadata } from 'next'
 import { desc } from 'drizzle-orm'
 import { redirect } from 'next/navigation'
 
-import { Frame, FrameBody, FrameHeader } from '@/components/frame'
+import PageHeader from '@/components/page-header'
 import SnippetManager, { type ManagedSnippet } from '@/components/snippets/snippet-manager'
 import { db } from '@/db'
 import { snippets } from '@/db/schema'
 import { getCurrentUser } from '@/lib/auth'
 
 export const metadata: Metadata = {
-  title: 'Snippet Manager',
+  title: 'Manage snippets',
   robots: { index: false, follow: false }
 }
 
@@ -49,23 +49,12 @@ export default async function AdminSnippetsPage() {
   }))
 
   return (
-    <main className='space-y-6 p-4 sm:p-8'>
-      <Frame as='header'>
-        <FrameHeader label='Snippet Vault // CLI Dispatch Manager' />
-        <FrameBody className='space-y-2'>
-          <h1 className='text-foreground text-2xl font-bold tracking-tight sm:text-3xl'>
-            Snippet Manager
-          </h1>
-          <p className='text-muted-foreground font-mono text-xs'>
-            File 30-second battle-tested configs into{' '}
-            <span className='text-foreground'>/snippets</span>. Each published snippet is
-            retrievable raw via <span className='text-foreground'>/raw/&lt;id&gt;</span> for{' '}
-            <span className='text-foreground'>curl | bash</span> piping.
-          </p>
-        </FrameBody>
-      </Frame>
-
+    <>
+      <PageHeader
+        title='Manage snippets'
+        description='Published snippets appear on /snippets and are available raw at /raw/<id>.'
+      />
       <SnippetManager initialSnippets={managedSnippets} />
-    </main>
+    </>
   )
 }

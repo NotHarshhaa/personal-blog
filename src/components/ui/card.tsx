@@ -8,8 +8,10 @@ const Card = (props: CardProps) => {
   return (
     <div
       data-slot='card'
-      data-panel
-      className={cn('bg-card text-card-foreground flex flex-col gap-5 border py-5', className)}
+      className={cn(
+        'bg-card text-card-foreground flex flex-col gap-5 rounded-2xl border py-5',
+        className
+      )}
       {...rest}
     />
   )
@@ -38,7 +40,11 @@ const CardTitle = (props: CardTitleProps) => {
   const { className, ...rest } = props
 
   return (
-    <div data-slot='card-title' className={cn('leading-none font-semibold', className)} {...rest} />
+    <div
+      data-slot='card-title'
+      className={cn('font-heading text-lg leading-tight font-semibold', className)}
+      {...rest}
+    />
   )
 }
 

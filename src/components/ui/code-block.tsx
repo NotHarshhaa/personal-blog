@@ -38,28 +38,26 @@ const CodeBlock = (props: CodeBlockProps) => {
   return (
     <figure
       className={cn(
-        'not-prose group relative my-6 overflow-hidden rounded-none border border-border bg-muted text-sm',
+        'not-prose group border-border bg-muted relative my-6 overflow-hidden rounded-2xl border text-sm',
         figureClassName
       )}
     >
       {title ? (
-        <div className='bg-card flex flex-row items-center gap-2 border-b border-border px-4 py-1.5'>
+        <div className='bg-card border-border flex flex-row items-center gap-2 border-b px-4 py-2'>
           <div className='text-muted-foreground'>
             <Icon className='size-3.5' />
           </div>
-          <figcaption className='text-muted-foreground flex-1 truncate font-mono text-xs tracking-wide uppercase'>
-            {title}
-          </figcaption>
+          <figcaption className='text-muted-foreground flex-1 truncate text-xs'>{title}</figcaption>
           <CopyButton className='-me-2' onCopy={onCopy} />
         </div>
       ) : (
-        <CopyButton className='absolute right-2 top-2 z-10' onCopy={onCopy} />
+        <CopyButton className='absolute top-2 right-2 z-10' onCopy={onCopy} />
       )}
 
       <ScrollArea className={scrollAreaClassName}>
         <pre
           ref={mergeRefs(textInput, ref)}
-          className={cn('p-4 font-mono text-13 leading-relaxed', className)}
+          className={cn('p-4 font-mono text-sm leading-relaxed', className)}
           {...rest}
         >
           {children}
@@ -92,7 +90,7 @@ const CopyButton = (props: CopyButtonProps) => {
         onCopy()
         setIsCopied(true)
       }}
-      className={cn('size-7.5 opacity-0 transition-opacity group-hover:opacity-100', className)}
+      className={cn('size-8', className)}
       aria-label='Copy code to clipboard'
       {...rest}
     >

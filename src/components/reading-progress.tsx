@@ -18,10 +18,7 @@ export const ReadingProgress = () => {
         return
       }
 
-      const currentProgress = Math.min(
-        100,
-        Math.max(0, (scrollY / totalScrollable) * 100)
-      )
+      const currentProgress = Math.min(100, Math.max(0, (scrollY / totalScrollable) * 100))
       setProgress(currentProgress)
     }
 
@@ -43,15 +40,15 @@ export const ReadingProgress = () => {
 
   return (
     <div
-      role="progressbar"
+      role='progressbar'
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(progress)}
-      aria-label="Article reading progress"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] w-full bg-transparent"
+      aria-label='Article reading progress'
+      className='pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] w-full'
     >
       <div
-        className="bg-signal h-full shadow-[0_0_8px_var(--signal)] transition-[width] duration-75 ease-out"
+        className='bg-primary h-full transition-[width] duration-75 ease-out'
         style={{ width: `${progress}%` }}
       />
     </div>

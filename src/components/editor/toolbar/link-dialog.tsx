@@ -129,7 +129,7 @@ export const LinkDialog = ({ editor }: LinkDialogProps) => {
                 onChange={(e) => setUrl(e.target.value)}
                 aria-invalid={Boolean(url) && !isValid}
                 className={cn(
-                  'h-9 flex-1 font-mono text-xs',
+                  'h-9 flex-1 text-xs',
                   Boolean(url) && !isValid && 'border-destructive focus-visible:ring-destructive/40'
                 )}
               />
@@ -140,27 +140,25 @@ export const LinkDialog = ({ editor }: LinkDialogProps) => {
                 disabled={!isValid || isInputEmpty}
                 onClick={handleTestLink}
                 title='Open link in a new tab to test it'
-                className='h-9 shrink-0 cursor-pointer gap-1.5 px-2.5 font-mono text-3xs tracking-wider uppercase'
+                className='h-9 shrink-0 cursor-pointer gap-1.5 px-2.5 text-xs'
               >
                 <ExternalLinkIcon className='size-3.5' />
                 Test
               </Button>
             </div>
             {Boolean(url) && !isValid && (
-              <p className='text-destructive font-mono text-2xs'>
+              <p className='text-destructive text-sm'>
                 Must start with https://, http://, mailto:, /, or #
               </p>
             )}
           </div>
 
-          <div className='border-border bg-muted/20 flex items-center justify-between border px-3 py-2.5'>
+          <div className='border-border bg-muted/20 flex items-center justify-between rounded-xl border px-3 py-2.5'>
             <div className='space-y-0.5'>
               <Label htmlFor='link-new-tab' className='cursor-pointer text-sm font-medium'>
                 Open in new tab
               </Label>
-              <p className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
-                target=&quot;_blank&quot;
-              </p>
+              <p className='text-muted-foreground text-xs'>target=&quot;_blank&quot;</p>
             </div>
             <Switch
               id='link-new-tab'

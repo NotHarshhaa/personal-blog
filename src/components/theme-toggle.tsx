@@ -4,6 +4,7 @@ import { Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 
+import { iconButtonClass } from '@/components/section'
 import { cn } from '@/lib/utils'
 
 const options = [
@@ -26,39 +27,18 @@ const ThemeToggle = ({ className, variant = 'segmented' }: ThemeToggleProps) => 
     setMounted(true)
   }, [])
 
-  if (!mounted) {
-    if (variant === 'icon') {
-      return (
-        <div
-          className={cn('border-border bg-muted/40 inline-flex size-8 border', className)}
-          aria-hidden
-        />
-      )
-    }
-    return (
-      <div
-        className={cn('border-border bg-muted/40 inline-flex h-8 min-w-[6rem] border', className)}
-        aria-hidden
-      />
-    )
-  }
-
   if (variant === 'icon') {
-    const isDark = resolvedTheme === 'dark'
-    const Icon = isDark ? Moon : Sun
-
+    // Icons swap through the `dark` class, which avoids a hydration mismatch.
     return (
       <button
         type='button'
-        onClick={() => setTheme(isDark ? 'light' : 'dark')}
-        aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
-        title={`${isDark ? 'Dark' : 'Light'} theme — click to switch`}
-        className={cn(
-          'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex size-8 cursor-pointer items-center justify-center border transition-colors',
-          className
-        )}
+        onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+        aria-label='Toggle theme'
+        title='Toggle theme'
+        className={cn(iconButtonClass, className)}
       >
-        <Icon className='size-3.5' strokeWidth={2} />
+        <Moon className='size-5 dark:hidden' />
+        <Sun className='hidden size-5 dark:block' />
       </button>
     )
   }
@@ -67,10 +47,10 @@ const ThemeToggle = ({ className, variant = 'segmented' }: ThemeToggleProps) => 
     <div
       role='group'
       aria-label='Theme'
-      className={cn('border-border bg-background inline-flex h-8 items-stretch border', className)}
+      className={cn('border-border bg-card inline-flex rounded-full border p-1', className)}
     >
       {options.map(({ value, label, icon: Icon }) => {
-        const active = theme === value
+        const active = mounted && theme === value
         return (
           <button
             key={value}
@@ -80,14 +60,13 @@ const ThemeToggle = ({ className, variant = 'segmented' }: ThemeToggleProps) => 
             aria-pressed={active}
             title={label}
             className={cn(
-              'flex h-8 min-w-8 flex-1 cursor-pointer items-center justify-center transition-colors',
-              'focus-visible:ring-ring/40 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
+              'flex h-9 min-w-11 flex-1 cursor-pointer items-center justify-center rounded-full transition-colors',
               active
                 ? 'bg-foreground text-background'
                 : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
-            <Icon className='size-3.5' strokeWidth={2} />
+            <Icon className='size-4' />
           </button>
         )
       })}

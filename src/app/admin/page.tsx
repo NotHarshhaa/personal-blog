@@ -1,10 +1,13 @@
 import { and, desc, eq } from 'drizzle-orm'
-import { ShieldCheckIcon, SquareTerminal } from 'lucide-react'
+import { ChartNoAxesColumnIcon, SquareTerminal } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
-import { Frame, FrameBody, StripHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import PageHeader from '@/components/page-header'
 import RefreshEngagementButton from '@/components/refresh-engagement-button'
+import { IconTile, Section } from '@/components/section'
+import { buttonVariants } from '@/components/ui'
 import { db } from '@/db'
 import { posts, subscribers } from '@/db/schema'
 import { getCurrentUser } from '@/lib/auth'
@@ -60,101 +63,48 @@ export default async function AdminPage() {
   }))
 
   return (
-    <div className='space-y-6'>
-      {/* Header */}
-      <Frame as='header'>
-        <StripHeader
-          left={
-            <>
-              <ShieldCheckIcon className='text-foreground size-3' aria-hidden />
-              <span className='text-foreground font-semibold'>Admin // System control panel</span>
-            </>
-          }
-          right={<span>Operator: {user.email}</span>}
-        />
-        <FrameBody className='space-y-1'>
-          <h1 className='font-heading text-foreground text-2xl font-semibold tracking-tight sm:text-3xl'>
-            Admin Dashboard
-          </h1>
-          <p className='text-muted-foreground text-sm'>
-            Dispatch pipelines, telemetry calibration, and the snippet vault — all operator controls
-            in one console.
+    <div className='space-y-12'>
+      <PageHeader
+        title='Admin'
+        description='Send the newsletter, refresh article numbers and manage snippets.'
+        className='mb-0 sm:mb-0'
+      />
+
+      <Section
+        id='newsletter'
+        title='Send the newsletter'
+        description='Turn a published post into an email and send it to every active subscriber through Resend.'
+      >
+        <NewsletterDispatcher subscriberCount={activeSubs.length} publishedPosts={publishedPosts} />
+      </Section>
+
+      <div className='grid gap-4 md:grid-cols-2'>
+        <Frame as='section' className='flex flex-col items-start p-5 sm:p-6'>
+          <IconTile icon={ChartNoAxesColumnIcon} />
+          <h2 className='mt-4 text-xl font-semibold'>Recalculate article metrics</h2>
+          <p className='text-muted-foreground mt-1 mb-5'>
+            Sync baseline views and engagement for your {publishedPosts.length} published posts,
+            based on publication date and reader velocity. Drafts keep their counters hidden.
           </p>
-        </FrameBody>
-      </Frame>
-
-      {/* Newsletter Delivery Engine Section */}
-      <Frame as='section'>
-        <StripHeader
-          left={
-            <span className='text-foreground font-semibold'>{'// 01: Email dispatch engine'}</span>
-          }
-          right={<span>{activeSubs.length} active subscribers</span>}
-        />
-        <FrameBody className='space-y-3'>
-          <h2 className='text-foreground text-base font-semibold sm:text-lg'>
-            Automated Newsletter Dispatch
-          </h2>
-          <p className='text-muted-foreground font-mono text-xs'>
-            Compile published Markdown &amp; Tiptap posts into sharp, monochromatic 0px-radius HTML
-            emails and dispatch them directly to all active subscribers via Resend.
-          </p>
-
-          <NewsletterDispatcher
-            subscriberCount={activeSubs.length}
-            publishedPosts={publishedPosts}
-          />
-        </FrameBody>
-      </Frame>
-
-      {/* Article Metrics Sync Section */}
-      <Frame as='section'>
-        <StripHeader
-          left={
-            <span className='text-foreground font-semibold'>{'// 02: Telemetry calibration'}</span>
-          }
-          right={<span>{publishedPosts.length} published posts</span>}
-        />
-        <FrameBody className='space-y-3'>
-          <h2 className='text-foreground text-base font-semibold sm:text-lg'>
-            Recalculate article metrics
-          </h2>
-          <p className='text-muted-foreground text-xs'>
-            Synchronize baseline views and engagement metrics for published articles based on their
-            publication date and reader velocity. Drafts keep their private counters hidden.
-          </p>
-          <RefreshEngagementButton />
-        </FrameBody>
-      </Frame>
-
-      {/* Snippet Vault Section */}
-      <Frame as='section'>
-        <StripHeader
-          left={
-            <span className='text-foreground font-semibold'>{'// 03: Snippet vault manager'}</span>
-          }
-          right={<span>/snippets // /raw/&lt;id&gt;</span>}
-        />
-        <FrameBody className='space-y-3'>
-          <h2 className='text-foreground text-base font-semibold sm:text-lg'>
-            Micro-dispatches &amp; CLI one-liners
-          </h2>
-          <p className='text-muted-foreground text-xs'>
-            File 30-second battle-tested configs — kubectl JSONPath tricks, Terraform state surgery,
-            GPG signing fixes, Docker optimizations — into the public vault at{' '}
-            <span className='text-foreground font-mono'>/snippets</span>. Every published snippet is
-            retrievable raw at <span className='text-foreground font-mono'>/raw/&lt;id&gt;</span>{' '}
-            for <span className='text-foreground font-mono'>curl | bash</span> piping.
+          <div className='mt-auto'>
+            <RefreshEngagementButton />
+          </div>
+        </Frame>
+        <Frame as='section' className='flex flex-col items-start p-5 sm:p-6'>
+          <IconTile icon={SquareTerminal} />
+          <h2 className='mt-4 text-xl font-semibold'>Snippets</h2>
+          <p className='text-muted-foreground mt-1 mb-5'>
+            Add and edit the short configs shown on /snippets. Every published snippet is also
+            available raw at /raw/&lt;id&gt;.
           </p>
           <Link
             href='/admin/snippets'
-            className='border-foreground/80 bg-card text-foreground hover:bg-foreground hover:text-background inline-flex cursor-pointer items-center gap-2 border px-4 py-2 font-mono text-xs tracking-widest uppercase transition-colors'
+            className={buttonVariants({ variant: 'outline', className: 'mt-auto' })}
           >
-            <SquareTerminal className='size-3.5' />
-            Open Snippet Manager
+            Manage snippets
           </Link>
-        </FrameBody>
-      </Frame>
+        </Frame>
+      </div>
     </div>
   )
 }

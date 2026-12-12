@@ -11,7 +11,7 @@ const Switch = (props: SwitchProps) => {
     <SwitchPrimitive.Root
       data-slot='switch'
       className={cn(
-        'shadow-xs peer inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent outline-none transition-all',
+        'peer inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent transition-all outline-none',
         'dark:data-[state=unchecked]:bg-input/80',
         'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
         'disabled:cursor-not-allowed disabled:opacity-50',

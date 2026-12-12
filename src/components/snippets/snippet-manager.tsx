@@ -1,6 +1,6 @@
 'use client'
 
-import { Loader2Icon, PencilIcon, PlusIcon, TerminalIcon, Trash2Icon, XIcon } from 'lucide-react'
+import { Loader2Icon, PencilIcon, PlusIcon, Trash2Icon, XIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { toast } from 'sonner'
@@ -124,11 +124,14 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
           const validationError = res.validationErrors
             ? Object.values(res.validationErrors).flat()[0]
             : undefined
-          toast.error(res.serverError ?? (typeof validationError === 'string' ? validationError : 'Validation error'))
+          toast.error(
+            res.serverError ??
+              (typeof validationError === 'string' ? validationError : 'Validation error')
+          )
           return
         }
 
-        toast.success(editingId ? 'Snippet updated' : 'Snippet filed in the vault')
+        toast.success(editingId ? 'Snippet updated' : 'Snippet added')
         resetForm()
         router.refresh()
       } catch {
@@ -158,10 +161,10 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
   }
 
   let SubmitIcon = PlusIcon
-  let submitIconClassName = 'size-3.5'
+  let submitIconClassName = ''
   if (isPending) {
     SubmitIcon = Loader2Icon
-    submitIconClassName = 'size-3.5 animate-spin'
+    submitIconClassName = 'animate-spin'
   } else if (editingId) {
     SubmitIcon = PencilIcon
   }
@@ -169,10 +172,10 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
   return (
     <div className='space-y-6'>
       <Frame as='section'>
-        <FrameHeader label={editingId ? 'Edit snippet' : 'File new snippet'}>
+        <FrameHeader label={editingId ? 'Edit snippet' : 'New snippet'}>
           {editingId && (
             <Button type='button' variant='ghost' size='sm' onClick={resetForm}>
-              <XIcon className='size-3.5' />
+              <XIcon />
               Cancel
             </Button>
           )}
@@ -204,7 +207,7 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
                 </SelectTrigger>
                 <SelectContent>
                   {LANGUAGES.map((language) => (
-                    <SelectItem key={language} value={language} className='uppercase'>
+                    <SelectItem key={language} value={language} className=''>
                       {language}
                     </SelectItem>
                   ))}
@@ -243,11 +246,11 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
               placeholder={'terraform force-unlock <LOCK_ID>'}
               rows={10}
               required
-              className='resize-y font-mono text-13'
+              className='resize-y font-mono text-sm'
             />
           </div>
 
-          <div className='border-border bg-muted/30 flex flex-wrap items-center justify-between gap-3 border px-3.5 py-3'>
+          <div className='flex flex-wrap items-center justify-between gap-3 pt-1'>
             <div className='flex items-center gap-2.5'>
               <Switch
                 id='snippet-published'
@@ -255,47 +258,40 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
                 onCheckedChange={(checked) => setField('published', checked)}
               />
               <Label htmlFor='snippet-published' className='cursor-pointer'>
-                Published (visible in the vault + raw endpoint)
+                Published (visible on /snippets and at its raw link)
               </Label>
             </div>
             <Button type='submit' disabled={isPending}>
               <SubmitIcon className={submitIconClassName} />
-              {editingId ? 'Save changes' : 'File snippet'}
+              {editingId ? 'Save changes' : 'Add snippet'}
             </Button>
           </div>
         </form>
       </Frame>
 
       <Frame as='section'>
-        <FrameHeader label='Vault inventory'>
-          <span className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
-            {initialSnippets.length} total
-          </span>
+        <FrameHeader label='All snippets'>
+          <span className='text-muted-foreground text-sm'>{initialSnippets.length} total</span>
         </FrameHeader>
         <div className='divide-border divide-y'>
           {initialSnippets.length === 0 && (
-            <p className='text-muted-foreground px-4 py-8 text-center font-mono text-xs sm:px-5'>
-              No snippets filed yet
-            </p>
+            <p className='text-muted-foreground px-4 py-8 text-center sm:px-5'>No snippets yet</p>
           )}
           {initialSnippets.map((snippet) => (
             <div
               key={snippet.id}
               className='hover:bg-muted/40 flex flex-wrap items-center gap-3 px-4 py-3 transition-colors sm:px-5'
             >
-              <span className='border-border bg-background flex size-8 shrink-0 items-center justify-center border'>
-                <TerminalIcon className='text-muted-foreground size-3.5' />
-              </span>
               <div className='min-w-0 flex-1'>
-                <p className='truncate text-sm font-semibold'>
+                <p className='truncate font-medium'>
                   {snippet.title}
                   {!snippet.published && (
-                    <span className='border-border text-muted-foreground ml-2 border px-1.5 py-0.5 align-middle font-mono text-4xs tracking-wider uppercase'>
+                    <span className='bg-muted text-muted-foreground ml-2 rounded-lg px-2 py-0.5 text-sm font-normal'>
                       Draft
                     </span>
                   )}
                 </p>
-                <p className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
+                <p className='text-muted-foreground text-sm'>
                   {snippet.language} · {formatPostDate(snippet.createdAt, { relative: true })} ·{' '}
                   {snippet.code.split('\n').length} lines
                 </p>
@@ -303,22 +299,22 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
               <div className='flex shrink-0 items-center gap-2'>
                 <Button
                   type='button'
-                  variant='secondary'
+                  variant='outline'
                   size='sm'
                   onClick={() => startEdit(snippet)}
                   disabled={isPending}
                 >
-                  <PencilIcon className='size-3.5' />
+                  <PencilIcon />
                   Edit
                 </Button>
                 <Button
                   type='button'
-                  variant='destructive'
+                  variant='ghost'
                   size='sm'
                   onClick={() => handleDelete(snippet)}
                   disabled={isPending}
                 >
-                  <Trash2Icon className='size-3.5' />
+                  <Trash2Icon />
                   Delete
                 </Button>
               </div>
@@ -326,10 +322,9 @@ const SnippetManager = ({ initialSnippets }: SnippetManagerProps) => {
           ))}
         </div>
         {initialSnippets.length > 0 && (
-          <div className='border-border border-t px-4 py-2 sm:px-5'>
-            <p className='text-muted-foreground font-mono text-3xs'>
-              Raw endpoint per snippet:{' '}
-              <span className='text-foreground'>/raw/&lt;snippet-id&gt;</span> — drafts return 404
+          <div className='border-border border-t px-4 py-3 sm:px-5'>
+            <p className='text-muted-foreground text-sm'>
+              Raw link: /raw/&lt;snippet-id&gt;. Drafts return 404.
             </p>
           </div>
         )}

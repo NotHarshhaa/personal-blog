@@ -5,22 +5,21 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
-import { cn } from '@/utils'
 
 type CopyRawButtonProps = {
   text: string
   label?: string
-  variant?: 'default' | 'outline' | 'secondary' | 'ghost' | 'blueprint'
+  variant?: 'default' | 'outline' | 'secondary' | 'ghost'
   className?: string
   successMessage?: string
 }
 
 const CopyRawButton = ({
   text,
-  label = 'Copy Raw',
+  label = 'Copy',
   variant = 'outline',
   className,
-  successMessage = 'Raw snippet copied to clipboard'
+  successMessage = 'Snippet copied to clipboard'
 }: CopyRawButtonProps) => {
   const [isCopied, setIsCopied] = useState(false)
 
@@ -38,17 +37,14 @@ const CopyRawButton = ({
   return (
     <Button
       type='button'
-      variant={isCopied ? 'blueprint' : variant}
+      variant={variant}
       size='sm'
       onClick={handleCopy}
       className={className}
-      aria-label={`${label} — copy snippet source to clipboard`}
+      aria-label={`${label} snippet to clipboard`}
     >
-      {isCopied ? <CheckIcon className='size-3.5' /> : <CopyIcon className='size-3.5' />}
+      {isCopied ? <CheckIcon className='text-primary' /> : <CopyIcon />}
       <span>{isCopied ? 'Copied' : label}</span>
-      <span aria-hidden className={cn('sr-only')}>
-        {successMessage}
-      </span>
     </Button>
   )
 }

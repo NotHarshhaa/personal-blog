@@ -25,7 +25,7 @@ const TEXT_COLORS = [
   { label: 'Ash', value: '#737373' },
   { label: 'Silver', value: '#a3a3a3' },
   { label: 'White', value: '#ffffff' },
-  { label: 'Blueprint Blue', value: '#1d4ed8' },
+  { label: 'Blue', value: '#1d4ed8' },
   { label: 'Cyan', value: '#0891b2' },
   { label: 'Teal', value: '#0d9488' },
   { label: 'Green', value: '#16a34a' },
@@ -108,9 +108,9 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
             <BaselineIcon className='size-3.5' aria-hidden />
             <span>Text color</span>
             {currentColor && (
-              <span className='ml-auto flex items-center gap-1 font-mono text-3xs uppercase'>
+              <span className='ml-auto flex items-center gap-1 text-xs'>
                 <span
-                  className='border-border inline-block size-3 border'
+                  className='border-border inline-block size-3 rounded-xl border'
                   style={{ backgroundColor: currentColor || 'transparent' }}
                 />
                 {currentColor || 'default'}
@@ -127,13 +127,13 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
                   title={c.label}
                   onClick={() => handleTextColor(c.value)}
                   className={cn(
-                    'border-border/80 relative flex size-6 items-center justify-center border transition-transform hover:scale-110',
+                    'border-border/80 relative flex size-6 items-center justify-center rounded-xl border transition-transform hover:scale-110',
                     !c.value && 'bg-background',
                     isSelected && 'ring-foreground ring-2 ring-offset-1'
                   )}
                   style={{ backgroundColor: c.value || undefined }}
                 >
-                  {!c.value && <span className='text-foreground text-4xs font-bold'>A</span>}
+                  {!c.value && <span className='text-foreground text-xs font-bold'>A</span>}
                   {isSelected && c.value && (
                     <CheckIcon
                       className={cn(
@@ -155,7 +155,7 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
           <div className='mt-1 flex items-center gap-1.5 px-1 pb-1'>
             <span
               aria-hidden
-              className='border-border size-6 shrink-0 border'
+              className='border-border size-6 shrink-0 rounded-xl border'
               style={{ backgroundColor: isValidHex ? customHex.trim() : undefined }}
             />
             <input
@@ -171,17 +171,17 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
               placeholder='#1d4ed8'
               aria-label='Custom text color hex code'
               className={cn(
-                'bg-background h-7 w-full border px-2 font-mono text-xs uppercase transition-colors outline-none',
+                'bg-background h-7 w-full rounded-xl border px-2 text-xs transition-colors outline-none',
                 customHex && !isValidHex
                   ? 'border-destructive text-destructive'
-                  : 'border-border focus:border-foreground'
+                  : 'border-border focus:border-primary'
               )}
             />
             <button
               type='button'
               onClick={handleCustomColor}
               disabled={!isValidHex}
-              className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex h-7 shrink-0 cursor-pointer items-center border px-2 font-mono text-3xs font-semibold tracking-wider uppercase transition-colors disabled:pointer-events-none disabled:opacity-40'
+              className='border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground inline-flex h-7 shrink-0 cursor-pointer items-center rounded-xl border px-2 text-xs font-semibold transition-colors disabled:pointer-events-none disabled:opacity-40'
             >
               Set
             </button>
@@ -196,9 +196,9 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
             <HighlighterIcon className='size-3.5' aria-hidden />
             <span>Highlight</span>
             {currentHighlight && (
-              <span className='ml-auto flex items-center gap-1 font-mono text-3xs uppercase'>
+              <span className='ml-auto flex items-center gap-1 text-xs'>
                 <span
-                  className='border-border inline-block size-3 border'
+                  className='border-border inline-block size-3 rounded-xl border'
                   style={{ backgroundColor: currentHighlight }}
                 />
                 {currentHighlight}
@@ -215,15 +215,13 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
                   title={h.label}
                   onClick={() => handleHighlight(h.value)}
                   className={cn(
-                    'border-border/80 flex size-6 items-center justify-center border transition-transform hover:scale-110',
+                    'border-border/80 flex size-6 items-center justify-center rounded-xl border transition-transform hover:scale-110',
                     !h.value && 'bg-background',
                     isSelected && 'ring-foreground ring-2 ring-offset-1'
                   )}
                   style={{ backgroundColor: h.value || undefined }}
                 >
-                  {!h.value && (
-                    <span className='text-muted-foreground text-4xs font-bold'>OFF</span>
-                  )}
+                  {!h.value && <span className='text-muted-foreground text-xs font-bold'>Off</span>}
                   {isSelected && h.value && <CheckIcon className='size-3 text-black' />}
                 </button>
               )

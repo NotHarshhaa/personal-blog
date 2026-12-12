@@ -65,7 +65,7 @@ export const Editor = (props: EditorProps) => {
 
   if (!editor) {
     return (
-      <div className='border-border bg-card/50 flex min-h-[220px] items-center justify-center border'>
+      <div className='border-border bg-card/50 flex min-h-[220px] items-center justify-center rounded-xl border'>
         <Loader2Icon className='text-muted-foreground size-7 animate-spin' />
       </div>
     )
@@ -78,7 +78,7 @@ export const Editor = (props: EditorProps) => {
       ref={editorRef}
       className={cn(
         'group relative flex w-full flex-col overflow-x-clip transition-all duration-200',
-        isEditable && 'border-border bg-background border',
+        isEditable && 'border-border bg-background rounded-xl border',
         isFocused && isEditable && 'border-foreground/50',
         className
       )}
@@ -88,7 +88,7 @@ export const Editor = (props: EditorProps) => {
 
       {/* Main Sticky Toolbar */}
       {isEditable && showToolbar && (
-        <div className='border-border/80 bg-card/95 sticky top-0 z-20 border-b px-2 py-1.5 backdrop-blur-md'>
+        <div className='border-border/80 bg-card/95 sticky top-0 z-20 border-b px-2 py-1.5'>
           <Toolbar editor={editor} onMetadataExtracted={onMetadataExtracted} />
         </div>
       )}

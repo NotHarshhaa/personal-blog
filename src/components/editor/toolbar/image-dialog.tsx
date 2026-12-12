@@ -105,10 +105,10 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
               }}
               aria-invalid={Boolean(trimmedSrc) && !isSrcValid}
               required
-              className='h-9 font-mono text-xs'
+              className='h-9 text-xs'
             />
             {Boolean(trimmedSrc) && !isSrcValid && (
-              <p className='text-destructive font-mono text-2xs'>
+              <p className='text-destructive text-sm'>
                 Must be an https://, http://, or /relative image path
               </p>
             )}
@@ -130,7 +130,10 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
             </div>
             <div className='space-y-2'>
               <Label htmlFor='image-title' className='text-sm font-medium'>
-                Caption <span className='text-muted-foreground text-xs'>(shown below image & in lightbox)</span>
+                Caption{' '}
+                <span className='text-muted-foreground text-xs'>
+                  (shown below image & in lightbox)
+                </span>
               </Label>
               <Input
                 id='image-title'
@@ -145,16 +148,18 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
 
           {/* Quick preset for uploaded post images */}
           <div className='flex items-center gap-1.5 pt-0.5'>
-            <span className='text-muted-foreground font-mono text-3xs uppercase'>Preset:</span>
+            <span className='text-muted-foreground text-xs'>Preset:</span>
             <button
               type='button'
               onClick={() => {
                 setSrc('/images/posts/nvidia-gb200-nvl72.jpg')
                 setAlt('NVIDIA GB200 NVL72 liquid-cooled rack architecture')
-                setTitle('NVIDIA GB200 NVL72 liquid-cooled rack architecture. Source: NVIDIA Developer')
+                setTitle(
+                  'NVIDIA GB200 NVL72 liquid-cooled rack architecture. Source: NVIDIA Developer'
+                )
                 setPreviewError(false)
               }}
-              className='border-border hover:border-foreground hover:text-foreground text-muted-foreground inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-3xs transition-colors'
+              className='border-border hover:border-primary hover:text-foreground text-muted-foreground inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 text-xs transition-colors'
             >
               + NVIDIA GB200 NVL72 Rack
             </button>
@@ -162,14 +167,12 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
 
           {/* Live Preview */}
           {isSrcValid ? (
-            <div className='border-border bg-muted/30 border p-3 rounded-lg'>
+            <div className='border-border bg-muted/30 rounded-lg border p-3'>
               <div className='flex items-center justify-between'>
-                <span className='text-muted-foreground font-mono text-3xs tracking-widest uppercase'>
+                <span className='text-muted-foreground text-xs'>
                   Preview (Clickable with rounded corners)
                 </span>
-                {previewError && (
-                  <span className='text-destructive font-mono text-3xs'>Failed to load</span>
-                )}
+                {previewError && <span className='text-destructive text-xs'>Failed to load</span>}
               </div>
               <div className='mt-2 flex flex-col items-center justify-center overflow-hidden'>
                 {previewError ? (
@@ -183,10 +186,10 @@ export const ImageDialog = ({ editor }: ImageDialogProps) => {
                       src={src.trim()}
                       alt={alt || title || 'Preview'}
                       onError={() => setPreviewError(true)}
-                      className='max-h-48 max-w-full rounded-2xl border border-border/80 object-contain shadow-sm'
+                      className='border-border/80 max-h-48 max-w-full rounded-2xl border object-contain shadow-sm'
                     />
                     {(title || alt) && (
-                      <p className='mt-2 text-center font-sans text-xs italic text-muted-foreground'>
+                      <p className='text-muted-foreground mt-2 text-center font-sans text-xs italic'>
                         {title || alt}
                       </p>
                     )}

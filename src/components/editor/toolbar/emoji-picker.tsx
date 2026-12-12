@@ -287,7 +287,7 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
       <DropdownMenuTrigger asChild>
         <button
           type='button'
-          className='text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring inline-flex size-8 items-center justify-center transition-colors select-none focus-visible:ring-1 focus-visible:outline-hidden'
+          className='text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring inline-flex size-8 items-center justify-center rounded-lg transition-colors select-none focus-visible:ring-1 focus-visible:outline-hidden'
           aria-label='Insert emoji'
         >
           <SmileIcon className='size-4' />
@@ -303,7 +303,7 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
             onChange={(e) => setSearch(e.target.value)}
             placeholder='Search emojis...'
             aria-label='Search emojis'
-            className='border-border bg-background focus:border-foreground h-7.5 w-full border pr-7 pl-8 font-mono text-xs transition-colors outline-none'
+            className='border-border bg-background focus:border-primary h-7.5 w-full rounded-xl border pr-7 pl-8 text-xs transition-colors outline-none'
           />
           {search && (
             <button
@@ -321,7 +321,7 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
           {/* Recently used */}
           {!search && recents.length > 0 && (
             <div>
-              <div className='text-muted-foreground mb-1 flex items-center gap-1 text-2xs font-semibold'>
+              <div className='text-muted-foreground mb-1 flex items-center gap-1 text-sm font-semibold'>
                 <ClockIcon className='size-3' aria-hidden />
                 <span>Recently used</span>
               </div>
@@ -331,7 +331,7 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
                     key={`recent-${emoji}`}
                     type='button'
                     onClick={() => handleSelectEmoji(emoji)}
-                    className='hover:bg-muted flex size-7 items-center justify-center text-base transition-transform hover:scale-125'
+                    className='hover:bg-muted flex size-7 items-center justify-center rounded-lg text-base transition-transform hover:scale-125'
                   >
                     {emoji}
                   </button>
@@ -341,13 +341,13 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
           )}
 
           {search && matchedEmoji.length === 0 ? (
-            <p className='text-muted-foreground px-1 py-6 text-center font-mono text-xs'>
+            <p className='text-muted-foreground px-1 py-6 text-center text-xs'>
               No emojis found for &quot;{search}&quot;
             </p>
           ) : (
             filteredCategories.map((cat) => (
               <div key={cat.name}>
-                <div className='text-muted-foreground mb-1 text-2xs font-semibold'>
+                <div className='text-muted-foreground mb-1 text-sm font-semibold'>
                   {search ? `${cat.name} (${cat.emojis.length})` : cat.name}
                 </div>
                 <div className='grid grid-cols-8 gap-1'>
@@ -356,7 +356,7 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
                       key={`${cat.name}-${emoji}`}
                       type='button'
                       onClick={() => handleSelectEmoji(emoji)}
-                      className='hover:bg-muted flex size-7 items-center justify-center text-base transition-transform hover:scale-125'
+                      className='hover:bg-muted flex size-7 items-center justify-center rounded-lg text-base transition-transform hover:scale-125'
                     >
                       {emoji}
                     </button>

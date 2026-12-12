@@ -90,7 +90,7 @@ export const YoutubeDialog = ({ editor }: YoutubeDialogProps) => {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               required
-              className='h-9 font-mono text-xs'
+              className='h-9 text-xs'
             />
           </div>
 
@@ -105,19 +105,17 @@ export const YoutubeDialog = ({ editor }: YoutubeDialogProps) => {
               placeholder='e.g. 90'
               value={startSeconds}
               onChange={(e) => setStartSeconds(e.target.value)}
-              className='h-9 font-mono text-xs'
+              className='h-9 text-xs'
             />
           </div>
 
-          <div className='divide-border border-border divide-y border'>
+          <div className='divide-border border-border divide-y rounded-xl border'>
             <div className='flex items-center justify-between gap-3 px-3 py-2.5'>
               <div className='space-y-0.5'>
                 <Label htmlFor='yt-controls' className='cursor-pointer text-sm font-medium'>
                   Show player controls
                 </Label>
-                <p className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
-                  play / volume / fullscreen bar
-                </p>
+                <p className='text-muted-foreground text-xs'>play / volume / fullscreen bar</p>
               </div>
               <Switch
                 id='yt-controls'
@@ -131,9 +129,7 @@ export const YoutubeDialog = ({ editor }: YoutubeDialogProps) => {
                 <Label htmlFor='yt-nocookie' className='cursor-pointer text-sm font-medium'>
                   Privacy-enhanced mode
                 </Label>
-                <p className='text-muted-foreground font-mono text-3xs tracking-wider uppercase'>
-                  youtube-nocookie.com embed
-                </p>
+                <p className='text-muted-foreground text-xs'>youtube-nocookie.com embed</p>
               </div>
               <Switch
                 id='yt-nocookie'

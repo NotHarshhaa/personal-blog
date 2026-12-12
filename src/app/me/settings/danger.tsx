@@ -1,13 +1,13 @@
 'use client'
 
-import { AlertTriangle, Loader2Icon } from 'lucide-react'
+import { Loader2Icon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import { useAction } from 'next-safe-action/hooks'
 import { useState } from 'react'
 
 import { deleteAccountAction } from '@/actions/delete-account-action'
-import { Frame, FrameBody, StripHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -57,44 +57,13 @@ const Danger = () => {
   }
 
   return (
-    <Frame className='border-destructive/40'>
-      <StripHeader
-        left={
-          <>
-            <AlertTriangle className='text-destructive size-3' aria-hidden />
-            <span className='text-destructive font-semibold'>Danger zone // Account deletion</span>
-          </>
-        }
-        right={<span>Irreversible</span>}
-        className='border-destructive/30 bg-destructive/5'
-      />
-      <FrameBody className='space-y-4'>
-        <div className='border-border flex flex-col items-start gap-4 border-b pb-4 sm:flex-row sm:items-center'>
-          <span className='border-destructive/40 bg-destructive/10 flex size-12 shrink-0 items-center justify-center border'>
-            <AlertTriangle className='text-destructive size-6' />
-          </span>
-          <div className='flex-1'>
-            <h4 className='text-destructive mb-1 text-lg font-semibold'>Delete account</h4>
-            <p className='text-muted-foreground text-sm leading-relaxed'>
-              This action will <span className='text-foreground font-semibold'>permanently</span>{' '}
-              remove all your posts, likes, and personal information. This cannot be undone.
-            </p>
-          </div>
-        </div>
-
-        <div className='border-border bg-muted/30 border p-4 text-sm sm:p-5'>
-          <div className='text-muted-foreground mb-3 flex items-center gap-2 font-mono text-3xs font-semibold tracking-widest uppercase'>
-            <AlertTriangle className='size-3.5' aria-hidden />
-            What will be deleted
-          </div>
-          <ul className='text-muted-foreground ml-1 list-inside list-disc space-y-1.5'>
-            <li>Your profile and account</li>
-            <li>All your posts and comments</li>
-            <li>All your likes and social data</li>
-            <li>All your settings and preferences</li>
-          </ul>
-        </div>
-
+    <Frame as='section' className='border-destructive/30 p-5 sm:p-6'>
+      <h2 className='text-xl font-semibold'>Delete account</h2>
+      <p className='text-muted-foreground mt-1'>
+        This permanently removes your profile, all your posts and comments, your likes and social
+        data, and your settings. It cannot be undone.
+      </p>
+      <div className='mt-5'>
         <AlertDialog
           open={isOpen}
           onOpenChange={(open) => {
@@ -108,28 +77,18 @@ const Danger = () => {
           <AlertDialogTrigger asChild>
             <Button
               variant='destructive'
-              size='lg'
-              className='mt-2 w-full cursor-pointer font-semibold'
               onClick={() => {
                 setIsOpen(true)
               }}
             >
-              <AlertTriangle className='mr-2 size-5' />
               Delete my account
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className='border-border max-w-md'>
+          <AlertDialogContent className='max-w-md'>
             <form onSubmit={handleDeleteAccount} className='space-y-5'>
               <AlertDialogHeader>
-                <div className='mb-2 flex items-center gap-3'>
-                  <span className='border-destructive/40 bg-destructive/10 flex size-10 items-center justify-center border'>
-                    <AlertTriangle className='text-destructive size-5' />
-                  </span>
-                  <AlertDialogTitle className='text-destructive text-lg sm:text-xl'>
-                    Are you absolutely sure?
-                  </AlertDialogTitle>
-                </div>
-                <AlertDialogDescription className='text-sm leading-relaxed'>
+                <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+                <AlertDialogDescription>
                   This action cannot be undone. This will permanently delete your account and remove
                   your data from our database.
                 </AlertDialogDescription>
@@ -159,7 +118,7 @@ const Danger = () => {
                   <span>I understand this action is irreversible</span>
                 </label>
               </div>
-              <AlertDialogFooter className='gap-2 sm:gap-0'>
+              <AlertDialogFooter>
                 <AlertDialogCancel
                   onClick={() => {
                     setIsOpen(false)
@@ -171,23 +130,17 @@ const Danger = () => {
                 </AlertDialogCancel>
                 <Button
                   variant='destructive'
-                  size='lg'
-                  className='px-6 font-semibold'
                   type='submit'
                   disabled={value !== 'delete my account' || !checked || action.isExecuting}
                 >
-                  {action.isExecuting ? (
-                    <Loader2Icon className='mr-2 size-4 animate-spin' />
-                  ) : (
-                    <AlertTriangle className='mr-2 size-4' />
-                  )}
+                  {action.isExecuting && <Loader2Icon className='animate-spin' />}
                   Yes, delete everything
                 </Button>
               </AlertDialogFooter>
             </form>
           </AlertDialogContent>
         </AlertDialog>
-      </FrameBody>
+      </div>
     </Frame>
   )
 }

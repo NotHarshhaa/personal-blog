@@ -1,9 +1,10 @@
 'use client'
 
-import { Cloud, Cpu, Layers, Sparkles, Terminal, Wrench } from 'lucide-react'
+import { Cloud, Cpu, Layers, Sparkles, Terminal } from 'lucide-react'
 import { useState } from 'react'
 
-import { Frame, StripHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { pillClass, pillRowClass, Section, tagClass } from '@/components/section'
 import { cn } from '@/utils'
 
 type Category = 'All' | 'DevOps & Cloud' | 'AI & LLMOps' | 'Backend & Systems' | 'Architecture'
@@ -162,10 +163,8 @@ const CATEGORY_ICONS: Record<Category, React.ComponentType<{ className?: string 
   Architecture: Cpu
 }
 
-const PROFICIENCY_LEVEL: Record<TechItem['proficiency'], number> = {
-  Production: 3,
-  Advanced: 2,
-  Intermediate: 1
+const PROFICIENCY_CLASS: Record<TechItem['proficiency'], string> = {
+  Production: 'bg-primary/10 text-primary'
 }
 
 export const TechStack = ({ className }: { className?: string }) => {
@@ -177,100 +176,54 @@ export const TechStack = ({ className }: { className?: string }) => {
       : TECH_ITEMS.filter((item) => item.category === activeCategory)
 
   return (
-    <Frame aria-label='Technical stack and systems expertise' className={cn('w-full', className)}>
-      <StripHeader
-        left={
-          <>
-            <Wrench className='text-foreground size-3' aria-hidden />
-            <span className='text-foreground font-semibold'>
-              Stack matrix // Architecture &amp; tooling
-            </span>
-          </>
-        }
-        right={<span>{filteredItems.length} technologies indexed</span>}
-      />
+    <Section
+      id='stack'
+      title='Tools I write about'
+      description='Architecture and tooling, with how far I have taken each one.'
+      className={className}
+    >
+      <div className={pillRowClass} role='group' aria-label='Filter tools by area'>
+        {CATEGORIES.map((cat) => {
+          const Icon = CATEGORY_ICONS[cat]
+          const isSelected = activeCategory === cat
+          const count =
+            cat === 'All' ? TECH_ITEMS.length : TECH_ITEMS.filter((t) => t.category === cat).length
 
-      <div className='space-y-5 p-4 sm:p-6'>
-        {/* Category Tabs */}
-        <div className='border-border flex flex-wrap gap-1.5 border-b pb-4'>
-          {CATEGORIES.map((cat) => {
-            const Icon = CATEGORY_ICONS[cat]
-            const isSelected = activeCategory === cat
-            const count =
-              cat === 'All'
-                ? TECH_ITEMS.length
-                : TECH_ITEMS.filter((t) => t.category === cat).length
-
-            return (
-              <button
-                key={cat}
-                type='button'
-                onClick={() => setActiveCategory(cat)}
-                className={cn(
-                  'inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 font-mono text-xs tracking-wider uppercase transition-all duration-150',
-                  isSelected
-                    ? 'border-foreground bg-foreground text-background font-semibold shadow-xs'
-                    : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
-                )}
-                aria-pressed={isSelected}
-              >
-                <Icon className='size-3' />
-                <span>{cat}</span>
-                <span
-                  className={cn(
-                    'text-3xs',
-                    isSelected ? 'text-background/80' : 'text-muted-foreground/60'
-                  )}
-                >
-                  [{count}]
-                </span>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Grid of Tech Pills */}
-        <div className='grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4'>
-          {filteredItems.map((tech) => {
-            const level = PROFICIENCY_LEVEL[tech.proficiency] ?? 0
-
-            return (
-              <div
-                key={tech.name}
-                className='hover-fill group border-border bg-background hover:border-foreground hover:bg-muted/40 flex items-center justify-between border px-3 py-2 transition-[color,background-color,border-color] duration-150'
-                title={`${tech.name} — ${tech.proficiency} proficiency`}
-              >
-                <div className='min-w-0 pr-2'>
-                  <p className='font-heading text-foreground truncate text-xs font-medium'>
-                    {tech.name}
-                  </p>
-                  <p className='text-muted-foreground font-mono text-4xs tracking-wider uppercase'>
-                    {tech.category}
-                  </p>
-                </div>
-
-                <div className='flex shrink-0 flex-col items-end gap-1'>
-                  <span className='border-border bg-muted/50 text-muted-foreground border px-1.5 py-0.5 font-mono text-4xs uppercase'>
-                    {tech.tag}
-                  </span>
-                  <div aria-hidden className='flex items-center gap-0.5'>
-                    {[1, 2, 3].map((dot) => (
-                      <span
-                        key={dot}
-                        className={cn(
-                          'border-muted-foreground/50 size-1 border',
-                          dot <= level && 'border-foreground bg-foreground'
-                        )}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
+          return (
+            <button
+              key={cat}
+              type='button'
+              onClick={() => setActiveCategory(cat)}
+              className={pillClass(isSelected)}
+              aria-pressed={isSelected}
+            >
+              <Icon className='size-4' />
+              {cat}
+              <span className='tabular-nums opacity-70'>{count}</span>
+            </button>
+          )
+        })}
       </div>
-    </Frame>
+
+      <Frame className='mt-4 overflow-hidden'>
+        <ul className='-mr-px -mb-px grid sm:grid-cols-2 lg:grid-cols-3'>
+          {filteredItems.map((tech) => (
+            <li
+              key={tech.name}
+              className='border-border flex items-center justify-between gap-3 border-r border-b px-4 py-3'
+            >
+              <span className='min-w-0'>
+                <span className='block font-medium'>{tech.name}</span>
+                <span className='text-muted-foreground block text-sm'>{tech.tag}</span>
+              </span>
+              <span className={cn(tagClass, 'shrink-0', PROFICIENCY_CLASS[tech.proficiency])}>
+                {tech.proficiency}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Frame>
+    </Section>
   )
 }
 

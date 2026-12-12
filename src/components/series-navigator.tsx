@@ -10,7 +10,9 @@ import {
 import Link from 'next/link'
 import { useState } from 'react'
 
-import { CornerBrackets } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { IconTile } from '@/components/section'
+import { Button } from '@/components/ui'
 import { cn } from '@/utils'
 
 type SeriesPostItem = {
@@ -31,16 +33,10 @@ type SeriesNavigatorProps = {
   currentOrder: number
 }
 
-export const SeriesNavigator = ({
-  series,
-  currentPostId,
-  currentOrder
-}: SeriesNavigatorProps) => {
+export const SeriesNavigator = ({ series, currentPostId, currentOrder }: SeriesNavigatorProps) => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const sortedPosts = [...series.posts].sort(
-    (a, b) => a.seriesOrder - b.seriesOrder
-  )
+  const sortedPosts = [...series.posts].sort((a, b) => a.seriesOrder - b.seriesOrder)
   const currentIndex = sortedPosts.findIndex((p) => p.id === currentPostId)
   const prevPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null
   const nextPost =
@@ -51,136 +47,89 @@ export const SeriesNavigator = ({
   const total = sortedPosts.length
 
   return (
-    <div className="relative border border-border bg-card">
-      <CornerBrackets />
-
-      {/* Series Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-6 items-center justify-center border border-border bg-background">
-            <LayersIcon className="size-3.5 text-foreground" />
-          </div>
-          <div className="leading-tight">
-            <p className="font-mono text-3xs tracking-widest text-muted-foreground uppercase">
-              Part of Track
+    <Frame as='section' aria-label={`Series: ${series.title}`}>
+      <div className='flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5'>
+        <div className='flex min-w-0 items-center gap-3'>
+          <IconTile icon={LayersIcon} />
+          <div className='min-w-0'>
+            <p className='text-muted-foreground text-sm'>
+              Part {currentOrder} of {total}
             </p>
-            <h2 className="text-sm font-semibold tracking-tight text-foreground">
-              {series.title}
-            </h2>
+            <h2 className='text-lg leading-snug font-semibold'>{series.title}</h2>
           </div>
         </div>
-
-        <div className="flex items-center gap-2">
-          <span className="border border-border bg-background px-2 py-0.5 font-mono text-2xs font-medium text-foreground">
-            PART {currentOrder} OF {total}
-          </span>
-          <button
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            className="inline-flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-2xs uppercase transition-colors hover:border-foreground hover:text-foreground cursor-pointer"
-            aria-expanded={isOpen}
-            aria-label="Toggle series overview"
-          >
-            <span>Outline</span>
-            <ChevronDownIcon
-              className={cn(
-                'size-3.5 transition-transform duration-200',
-                isOpen && 'rotate-180'
-              )}
-            />
-          </button>
-        </div>
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+        >
+          All parts
+          <ChevronDownIcon className={cn('transition-transform', isOpen && 'rotate-180')} />
+        </Button>
       </div>
 
-      {/* Expandable Series Track Outline */}
       {isOpen && (
-        <div className="border-b border-border bg-muted/10 p-3 sm:p-4">
-          <p className="mb-2.5 font-mono text-3xs tracking-widest text-muted-foreground uppercase">
-            Track Roadmap ({total} Steps)
-          </p>
-          <ul className="space-y-1.5">
-            {sortedPosts.map((post, idx) => {
-              const isCurrent = post.id === currentPostId
-              const isPast = idx < currentIndex
+        <ol className='border-border divide-border divide-y border-t'>
+          {sortedPosts.map((post, idx) => {
+            const isCurrent = post.id === currentPostId
 
-              return (
-                <li key={post.id}>
-                  <Link
-                    href={`/posts/${post.id}`}
-                    className={cn(
-                      'flex items-center justify-between gap-3 border p-2 text-xs transition-colors',
-                      isCurrent
-                        ? 'border-foreground bg-foreground text-background font-medium'
-                        : 'border-border/70 bg-background hover:border-foreground hover:text-foreground'
-                    )}
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className={cn(
-                          'font-mono text-3xs',
-                          isCurrent
-                            ? 'text-background/80'
-                            : 'text-muted-foreground'
-                        )}
-                      >
-                        {String(idx + 1).padStart(2, '0')}.
-                      </span>
-                      <span className="truncate">{post.title}</span>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-1">
-                      {isCurrent && (
-                        <span className="font-mono text-3xs uppercase tracking-wider text-background">
-                          Current
-                        </span>
-                      )}
-                      {!isCurrent && isPast && (
-                        <CheckCircle2Icon className="size-3.5 text-foreground" />
-                      )}
-                    </div>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+            return (
+              <li key={post.id}>
+                <Link
+                  href={`/posts/${post.id}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  className={cn(
+                    'hover:bg-muted flex items-center gap-3 px-4 py-3 transition-colors sm:px-5',
+                    isCurrent && 'bg-primary/10 text-primary font-medium'
+                  )}
+                >
+                  <span className='text-muted-foreground w-5 shrink-0 text-sm tabular-nums'>
+                    {idx + 1}
+                  </span>
+                  <span className='min-w-0 flex-1'>{post.title}</span>
+                  {isCurrent && <span className='shrink-0 text-sm'>You are here</span>}
+                  {!isCurrent && idx < currentIndex && (
+                    <CheckCircle2Icon aria-hidden className='text-primary size-4 shrink-0' />
+                  )}
+                </Link>
+              </li>
+            )
+          })}
+        </ol>
       )}
 
-      {/* Quick Prev / Next Navigation Footer */}
-      <div className="flex flex-col items-stretch justify-between gap-2 p-3 sm:flex-row sm:items-center sm:px-5">
-        {prevPost ? (
-          <Link
-            href={`/posts/${prevPost.id}`}
-            className="group inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeftIcon className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
-            <span className="font-mono text-3xs uppercase">
-              Prev: {prevPost.title}
-            </span>
-          </Link>
-        ) : (
-          <span className="font-mono text-3xs text-muted-foreground/40 uppercase">
-            First step in track
-          </span>
-        )}
-
-        {nextPost ? (
-          <Link
-            href={`/posts/${nextPost.id}`}
-            className="group inline-flex items-center gap-2 text-right text-xs text-muted-foreground transition-colors hover:text-foreground sm:ml-auto"
-          >
-            <span className="font-mono text-3xs uppercase">
-              Next: {nextPost.title}
-            </span>
-            <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        ) : (
-          <span className="font-mono text-3xs text-muted-foreground/40 uppercase sm:ml-auto">
-            Completed track
-          </span>
-        )}
-      </div>
-    </div>
+      {(prevPost ?? nextPost) && (
+        <div className='border-border grid gap-x-4 border-t p-2 sm:grid-cols-2'>
+          {prevPost ? (
+            <Link
+              href={`/posts/${prevPost.id}`}
+              className='hover:bg-muted flex min-w-0 items-center gap-3 rounded-xl p-3 transition-colors'
+            >
+              <ArrowLeftIcon aria-hidden className='text-muted-foreground size-4 shrink-0' />
+              <span className='min-w-0'>
+                <span className='text-muted-foreground block text-sm'>Previous</span>
+                <span className='block truncate font-medium'>{prevPost.title}</span>
+              </span>
+            </Link>
+          ) : (
+            <span className='max-sm:hidden' />
+          )}
+          {nextPost && (
+            <Link
+              href={`/posts/${nextPost.id}`}
+              className='hover:bg-muted flex min-w-0 items-center justify-end gap-3 rounded-xl p-3 text-right transition-colors'
+            >
+              <span className='min-w-0'>
+                <span className='text-muted-foreground block text-sm'>Next</span>
+                <span className='block truncate font-medium'>{nextPost.title}</span>
+              </span>
+              <ArrowRightIcon aria-hidden className='text-muted-foreground size-4 shrink-0' />
+            </Link>
+          )}
+        </div>
+      )}
+    </Frame>
   )
 }
 

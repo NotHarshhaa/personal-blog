@@ -1,9 +1,12 @@
-import { CalendarDaysIcon, FileIcon, GitBranchIcon, HeartIcon, LinkIcon, XIcon } from 'lucide-react'
+import { ExternalLinkIcon } from 'lucide-react'
 import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { Frame, FrameBody, StripHeader } from '@/components/frame'
+import EmptyState from '@/components/empty-state'
+import { Frame } from '@/components/frame'
 import PostCard from '@/components/post-card'
+import { Section } from '@/components/section'
+import { buttonVariants } from '@/components/ui'
 import UserAvatar from '@/components/user-avatar'
 import UserRoleBadge from '@/components/user-role-badge'
 import { getCurrentUser } from '@/lib/auth'
@@ -77,119 +80,77 @@ const UserPage = async (props: UserPageProps) => {
   })
 
   const socialLinks = [
-    { href: user.github, label: 'GitHub', icon: GitBranchIcon },
-    { href: user.twitter, label: 'Twitter', icon: XIcon },
-    { href: user.linkedin, label: 'LinkedIn', icon: LinkIcon }
-  ].filter((link): link is { href: string; label: string; icon: typeof GitBranchIcon } =>
-    isSafeExternalUrl(link.href)
-  )
+    { href: user.github, label: 'GitHub' },
+    { href: user.twitter, label: 'X / Twitter' },
+    { href: user.linkedin, label: 'LinkedIn' }
+  ].filter((link): link is { href: string; label: string } => isSafeExternalUrl(link.href))
+
+  const stats = [
+    { label: 'Articles', value: user.posts.length },
+    { label: 'Likes', value: totalLikes.toLocaleString() },
+    { label: 'Joined', value: joined }
+  ]
 
   return (
-    <div className='relative z-10 w-full space-y-6'>
-      <Frame as='header'>
-        <StripHeader
-          left={
-            <>
-              <span className='text-foreground font-semibold'>Profile // {user.name}</span>
-              <span className='hidden sm:inline'>· Joined {joined}</span>
-            </>
-          }
-          right={<span>{user.posts.length} published</span>}
-        />
-
-        <FrameBody className='space-y-5'>
-          <div className='flex flex-col items-center gap-5 sm:flex-row sm:items-start sm:gap-6'>
-            <div className='border-border bg-background relative size-24 shrink-0 overflow-hidden border sm:size-28'>
-              <UserAvatar
-                fill
-                src={user.image}
-                alt={user.name}
-                userId={id}
-                sizes='(max-width: 640px) 96px, 112px'
-              />
-            </div>
-            <div className='flex w-full flex-1 flex-col items-center gap-3 sm:items-start'>
-              <div className='flex flex-col items-center gap-2 sm:flex-row sm:gap-3'>
-                <h1 className='font-heading text-foreground text-2xl font-semibold tracking-tight sm:text-3xl'>
-                  {user.name}
-                </h1>
-                <UserRoleBadge role={user.role} />
-              </div>
-              {user.bio && (
-                <p className='text-muted-foreground max-w-2xl text-center text-sm leading-relaxed sm:text-left sm:text-base'>
-                  {user.bio}
-                </p>
-              )}
-              <div className='mt-1 flex flex-wrap items-center gap-2'>
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='hover-fill border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-2xs tracking-wider uppercase transition-colors'
-                  >
-                    <link.icon className='size-3.5' aria-hidden />
-                    <span>{link.label}</span>
-                  </a>
-                ))}
-                <span className='border-border/80 text-muted-foreground inline-flex items-center gap-1.5 border border-dashed px-2.5 py-1.5 font-mono text-2xs tracking-wider uppercase'>
-                  <CalendarDaysIcon className='size-3.5' aria-hidden />
-                  <span>{joined}</span>
-                </span>
-              </div>
-            </div>
+    <div className='space-y-10 sm:space-y-12'>
+      <Frame as='header' className='flex flex-col gap-5 p-5 sm:flex-row sm:gap-6 sm:p-8'>
+        <div className='relative size-24 shrink-0 overflow-hidden rounded-2xl sm:size-28'>
+          <UserAvatar
+            fill
+            src={user.image}
+            alt={user.name}
+            userId={id}
+            sizes='(max-width: 640px) 96px, 112px'
+          />
+        </div>
+        <div className='min-w-0 flex-1'>
+          <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
+            <h1 className='text-3xl leading-tight font-semibold sm:text-4xl'>{user.name}</h1>
+            <UserRoleBadge role={user.role} />
           </div>
-
-          {/* Stats row — telemetry style, divided cells */}
-          <div className='border-border grid grid-cols-2 border'>
-            <div className='border-border flex items-center justify-between border-r p-3.5'>
-              <span className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
-                <FileIcon className='size-3.5' aria-hidden />
-                Articles
-              </span>
-              <span className='text-foreground font-mono text-xl font-bold tracking-tight tabular-nums sm:text-2xl'>
-                {user.posts.length}
-              </span>
+          {user.bio && <p className='text-muted-foreground mt-2 max-w-2xl text-lg'>{user.bio}</p>}
+          <dl className='mt-5 flex flex-wrap gap-x-8 gap-y-3'>
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className='text-muted-foreground text-sm'>{stat.label}</dt>
+                <dd className='font-heading text-xl font-semibold tabular-nums'>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {socialLinks.length > 0 && (
+            <div className='mt-5 flex flex-wrap gap-2'>
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                >
+                  {link.label}
+                  <ExternalLinkIcon />
+                </a>
+              ))}
             </div>
-            <div className='flex items-center justify-between p-3.5'>
-              <span className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
-                <HeartIcon className='size-3.5' aria-hidden />
-                Appreciations
-              </span>
-              <span className='text-foreground font-mono text-xl font-bold tracking-tight tabular-nums sm:text-2xl'>
-                {totalLikes.toLocaleString()}
-              </span>
-            </div>
-          </div>
-        </FrameBody>
+          )}
+        </div>
       </Frame>
 
-      <Frame>
-        <StripHeader
-          left={
-            <span className='text-foreground font-semibold'>Posts // Published by {user.name}</span>
-          }
-          right={<span>{user.posts.length}</span>}
-        />
+      <Section id='articles' title={`Articles by ${user.name}`}>
         {user.posts.length > 0 ? (
-          <div className='divide-border divide-y'>
+          <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
             {postsWithDates.map((post) => (
               <PostCard key={post.id} post={post} showAuthor={false} user={formattedCurrentUser} />
             ))}
           </div>
         ) : (
-          <FrameBody className='flex flex-col items-center justify-center py-16 text-center'>
-            <span className='border-border bg-muted/30 mb-4 flex size-12 items-center justify-center border'>
-              <FileIcon className='text-muted-foreground size-5' aria-hidden />
-            </span>
-            <div className='text-foreground text-base font-semibold'>No posts yet</div>
-            <div className='text-muted-foreground mt-1 max-w-md text-sm'>
-              This user hasn&apos;t published any posts yet.
-            </div>
-          </FrameBody>
+          <EmptyState
+            title='No articles yet'
+            description='This writer has not published anything so far.'
+            showAction={false}
+          />
         )}
-      </Frame>
+      </Section>
     </div>
   )
 }

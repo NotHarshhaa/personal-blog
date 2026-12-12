@@ -25,7 +25,6 @@ import { useTheme } from 'next-themes'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
-import { CornerBrackets } from '@/components/frame'
 import {
   CommandDialog,
   CommandGroup,
@@ -268,9 +267,8 @@ export const CommandMenu = ({
       description='Quick search articles, topics, and actions'
     >
       <div className='relative'>
-        <CornerBrackets className='text-foreground size-3' />
         <CommandInput
-          placeholder='Search DevOps & AI articles, topics, commands...'
+          placeholder='Search articles, topics and pages'
           value={query}
           onValueChange={setQuery}
         />
@@ -278,17 +276,17 @@ export const CommandMenu = ({
         <CommandList>
           {!showStaticItems && !isHybridSearching && (
             <div className='flex flex-col items-center justify-center gap-2 py-4'>
-              <p className='text-foreground text-sm font-medium'>
+              <p className='text-foreground font-medium'>
                 {loading ? 'Searching articles...' : 'No results found'}
               </p>
-              <p className='text-muted-foreground text-xs'>
+              <p className='text-muted-foreground text-sm'>
                 Try searching for Kubernetes, Docker, MLOps, AWS, or Terraform
               </p>
             </div>
           )}
 
           {isHybridSearching && trimmedQuery.length >= 2 && !hasHybridResults && (
-            <div className='text-muted-foreground flex items-center justify-center gap-2 py-6 text-xs'>
+            <div className='text-muted-foreground flex items-center justify-center gap-2 py-6 text-sm'>
               <Loader2Icon className='size-3.5 animate-spin' />
               Searching articles...
             </div>
@@ -296,7 +294,7 @@ export const CommandMenu = ({
 
           {/* Ranked full-text search matches */}
           {hasHybridResults && (
-            <CommandGroup heading='Search Results'>
+            <CommandGroup heading='Results'>
               {hybridPosts.map((post) => (
                 <PostItem
                   key={post.id}
@@ -309,7 +307,7 @@ export const CommandMenu = ({
 
           {/* Full list when no query yet */}
           {showFullList && posts.length > 0 && (
-            <CommandGroup heading='Published Articles'>
+            <CommandGroup heading='Articles'>
               {posts
                 .filter((post) =>
                   matches(`${post.title} ${post.description ?? ''} ${post.tags?.join(' ') ?? ''}`)
@@ -327,7 +325,7 @@ export const CommandMenu = ({
           <CommandSeparator />
 
           {/* Topic Filters */}
-          <CommandGroup heading='Topics & Technology'>
+          <CommandGroup heading='Topics'>
             <div className='grid grid-cols-1 gap-1 sm:grid-cols-2'>
               {SITE_TOPICS.filter((topic) => matches(`topic ${topic}`)).map((topic) => (
                 <CommandItem
@@ -338,9 +336,9 @@ export const CommandMenu = ({
                   }
                   className='cursor-pointer'
                 >
-                  <TagIcon className='text-muted-foreground size-3.5 shrink-0' />
-                  <span className='font-mono text-xs tracking-wider uppercase'>#{topic}</span>
-                  <CommandShortcut className='font-mono text-4xs'>Filter</CommandShortcut>
+                  <TagIcon className='text-muted-foreground size-4 shrink-0' />
+                  <span>{topic}</span>
+                  <CommandShortcut className='text-xs'>Filter</CommandShortcut>
                 </CommandItem>
               ))}
             </div>
@@ -349,7 +347,7 @@ export const CommandMenu = ({
           <CommandSeparator />
 
           {/* Navigation */}
-          <CommandGroup heading='Navigation'>
+          <CommandGroup heading='Pages'>
             <NavItems
               matches={matches}
               userRole={userRole}
@@ -363,7 +361,7 @@ export const CommandMenu = ({
           <CommandSeparator />
 
           {/* Appearance & Quick Actions */}
-          <CommandGroup heading='Appearance & Tools'>
+          <CommandGroup heading='Theme and tools'>
             <ActionItems
               matches={matches}
               runCommand={runCommand}
@@ -377,26 +375,25 @@ export const CommandMenu = ({
         </CommandList>
 
         {/* Keyboard Shortcuts Footer */}
-        <div className='border-border bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-4 py-2.5 font-mono text-2xs select-none'>
+        <div className='border-border text-muted-foreground hidden items-center justify-between border-t px-4 py-3 text-sm select-none sm:flex'>
           <div className='flex items-center gap-3'>
             <span className='flex items-center gap-1.5'>
-              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-3xs'>
+              <kbd className='bg-muted text-foreground rounded-md px-1.5 py-0.5 font-sans text-xs'>
                 ↑↓
               </kbd>
               <span>Navigate</span>
             </span>
             <span className='flex items-center gap-1.5'>
-              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-3xs'>
+              <kbd className='bg-muted text-foreground rounded-md px-1.5 py-0.5 font-sans text-xs'>
                 ↵
               </kbd>
               <span>Select</span>
             </span>
           </div>
           <div className='flex items-center gap-2.5'>
-            <span className='text-muted-foreground/70 hidden sm:inline'>DevOps, Cloud & AI</span>
             <span className='flex items-center gap-1'>
-              <kbd className='border-border bg-background text-foreground border px-1.5 py-0.5 text-3xs'>
-                ESC
+              <kbd className='bg-muted text-foreground rounded-md px-1.5 py-0.5 font-sans text-xs'>
+                Esc
               </kbd>
               <span>Close</span>
             </span>
@@ -419,33 +416,26 @@ const PostItem = ({ post, onSelect, showScore = false }: PostItemProps) => (
     onSelect={onSelect}
     className='group flex items-start gap-3 py-3'
   >
-    <div className='border-border bg-background group-data-[selected=true]:border-foreground group-data-[selected=true]:bg-foreground group-data-[selected=true]:text-background mt-0.5 flex size-7 shrink-0 items-center justify-center border transition-colors'>
-      <FileTextIcon className='size-3.5' />
+    <div className='bg-primary/10 text-primary mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg'>
+      <FileTextIcon className='size-4' />
     </div>
     <div className='flex min-w-0 flex-1 flex-col gap-1'>
-      <span className='text-foreground truncate font-medium group-data-[selected=true]:font-semibold'>
-        {post.title}
-      </span>
+      <span className='text-foreground truncate font-medium'>{post.title}</span>
       {post.description && (
-        <span className='text-muted-foreground group-data-[selected=true]:text-foreground/90 line-clamp-2 text-xs leading-relaxed'>
-          {post.description}
-        </span>
+        <span className='text-muted-foreground line-clamp-1 text-sm'>{post.description}</span>
       )}
       {post.tags && post.tags.length > 0 && (
-        <div className='mt-1 flex flex-wrap gap-1'>
+        <div className='flex flex-wrap gap-x-3'>
           {post.tags.slice(0, 4).map((tag) => (
-            <span
-              key={tag}
-              className='border-border/80 bg-background/80 text-muted-foreground group-data-[selected=true]:border-foreground/60 group-data-[selected=true]:text-foreground border px-1.5 py-0.5 font-mono text-4xs tracking-wider uppercase'
-            >
-              #{tag}
+            <span key={tag} className='text-muted-foreground text-sm'>
+              {tag}
             </span>
           ))}
         </div>
       )}
     </div>
     {showScore && typeof post.score === 'number' && (
-      <span className='border-border bg-muted/40 text-muted-foreground mt-0.5 shrink-0 border px-1.5 py-0.5 font-mono text-4xs'>
+      <span className='border-border bg-muted/40 text-muted-foreground mt-0.5 shrink-0 rounded-md border px-1.5 py-0.5 text-xs'>
         {post.score.toFixed(3)}
       </span>
     )}
@@ -490,8 +480,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <DicesIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Open a Random Article</span>
-        <CommandShortcut className='font-mono text-3xs'>Random</CommandShortcut>
+        <span>Open a random article</span>
       </CommandItem>
     )}
 
@@ -502,8 +491,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <SquareTerminalIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Guest Shell — interactive reader terminal</span>
-        <CommandShortcut className='font-mono text-3xs'>Shell</CommandShortcut>
+        <span>Guest terminal</span>
       </CommandItem>
     )}
 
@@ -514,8 +502,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <SquareTerminalIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Snippet Vault — CLI one-liners &amp; 30-second fixes</span>
-        <CommandShortcut className='font-mono text-3xs'>Vault</CommandShortcut>
+        <span>Snippets</span>
       </CommandItem>
     )}
 
@@ -526,8 +513,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <CompassIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Learning Roadmaps & Series</span>
-        <CommandShortcut className='font-mono text-3xs'>Roadmaps</CommandShortcut>
+        <span>Roadmaps</span>
       </CommandItem>
     )}
 
@@ -538,8 +524,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <BookmarkIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Bookmarks & Read Later</span>
-        <CommandShortcut className='font-mono text-3xs'>Saved</CommandShortcut>
+        <span>Bookmarks</span>
       </CommandItem>
     )}
 
@@ -550,8 +535,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <MailIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>DevOps & AI Dispatch</span>
-        <CommandShortcut className='font-mono text-3xs'>Newsletter</CommandShortcut>
+        <span>Newsletter</span>
       </CommandItem>
     )}
 
@@ -562,7 +546,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <UserIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>My Posts & Drafts</span>
+        <span>My posts and drafts</span>
       </CommandItem>
     )}
 
@@ -573,7 +557,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <SettingsIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Account Settings</span>
+        <span>Account settings</span>
       </CommandItem>
     )}
 
@@ -584,8 +568,8 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <ShieldIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Admin Dashboard</span>
-        <CommandShortcut className='font-mono text-3xs'>Admin</CommandShortcut>
+        <span>Admin dashboard</span>
+        <CommandShortcut className='text-xs'>Admin</CommandShortcut>
       </CommandItem>
     )}
 
@@ -596,20 +580,22 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <SquareTerminalIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Manage Snippet Vault</span>
-        <CommandShortcut className='font-mono text-3xs'>Admin</CommandShortcut>
+        <span>Manage snippets</span>
+        <CommandShortcut className='text-xs'>Admin</CommandShortcut>
       </CommandItem>
     )}
 
     {matches('rss feed xml atom syndicate subscribe') && (
       <CommandItem
         value='rss feed xml atom syndicate subscribe'
-        onSelect={() => runCommand(() => globalThis.open('/feed.xml', '_blank', 'noopener,noreferrer'))}
+        onSelect={() =>
+          runCommand(() => globalThis.open('/feed.xml', '_blank', 'noopener,noreferrer'))
+        }
         className='cursor-pointer'
       >
         <RssIcon className='text-foreground size-4 shrink-0' />
-        <span>RSS Feed (/feed.xml)</span>
-        <CommandShortcut className='font-mono text-3xs'>XML</CommandShortcut>
+        <span>RSS feed</span>
+        <CommandShortcut className='text-xs'>XML</CommandShortcut>
       </CommandItem>
     )}
 
@@ -620,7 +606,7 @@ const NavItems = ({
         className='cursor-pointer'
       >
         <CompassIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Privacy Policy</span>
+        <span>Privacy policy</span>
       </CommandItem>
     )}
   </>
@@ -653,7 +639,7 @@ const ActionItems = ({
         className='cursor-pointer'
       >
         <SunIcon className='text-foreground size-4 shrink-0' />
-        <span>Switch to Light Theme</span>
+        <span>Light theme</span>
       </CommandItem>
     )}
 
@@ -664,7 +650,7 @@ const ActionItems = ({
         className='cursor-pointer'
       >
         <MoonIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Switch to Dark Theme</span>
+        <span>Dark theme</span>
       </CommandItem>
     )}
 
@@ -675,7 +661,7 @@ const ActionItems = ({
         className='cursor-pointer'
       >
         <LaptopIcon className='text-muted-foreground size-4 shrink-0' />
-        <span>Use System Theme</span>
+        <span>System theme</span>
       </CommandItem>
     )}
 
@@ -690,7 +676,7 @@ const ActionItems = ({
         ) : (
           <CopyIcon className='text-muted-foreground size-4 shrink-0' />
         )}
-        <span>Copy Current Page URL</span>
+        <span>Copy page link</span>
       </CommandItem>
     )}
 
@@ -705,7 +691,7 @@ const ActionItems = ({
         ) : (
           <RssIcon className='text-muted-foreground size-4 shrink-0' />
         )}
-        <span>Copy RSS Feed Link</span>
+        <span>Copy RSS link</span>
       </CommandItem>
     )}
   </>

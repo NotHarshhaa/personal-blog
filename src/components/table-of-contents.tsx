@@ -1,9 +1,8 @@
 'use client'
 
-import { ArrowUp, List } from 'lucide-react'
+import { List } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { CornerBrackets, Frame, FrameBody } from '@/components/frame'
 import {
   Button,
   Dialog,
@@ -13,6 +12,9 @@ import {
   DialogTrigger
 } from '@/components/ui'
 import { cn } from '@/utils'
+
+/** Distance from the top of the window, just below the sticky header */
+const READING_LINE = 160
 
 type Heading = {
   id: string
@@ -105,34 +107,31 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
   useEffect(() => {
     if (headings.length === 0) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id)
-          }
-        }
-      },
-      {
-        rootMargin: '-15% 0% -65% 0%',
-        threshold: 0
-      }
-    )
+    // The current section is the last heading above the reading line, so it
+    // stays right after jumps, reloads and fast scrolling.
+    let frame = 0
 
-    for (const heading of headings) {
-      const element = document.querySelector(`#${CSS.escape(heading.id)}`)
-      if (element) {
-        observer.observe(element)
-      }
-    }
-
-    return () => {
+    const updateActive = () => {
+      frame = 0
+      let current = headings[0]?.id ?? ''
       for (const heading of headings) {
         const element = document.querySelector(`#${CSS.escape(heading.id)}`)
-        if (element) {
-          observer.unobserve(element)
-        }
+        if (!element || element.getBoundingClientRect().top > READING_LINE) break
+        current = heading.id
       }
+      setActiveId(current)
+    }
+
+    const onScroll = () => {
+      if (frame === 0) frame = requestAnimationFrame(updateActive)
+    }
+
+    updateActive()
+    globalThis.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      globalThis.removeEventListener('scroll', onScroll)
+      if (frame !== 0) cancelAnimationFrame(frame)
     }
   }, [headings])
 
@@ -159,154 +158,94 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
     return idx === -1 ? 1 : idx + 1
   }, [headings, activeId])
 
-  // Keep the active entry visible while scrolling long articles
+  // Keep the active entry visible in the sidebar. Only the sidebar scrolls:
+  // scrollIntoView would also move the page itself.
+  const sidebarRef = useRef<HTMLElement | null>(null)
   const activeItemRef = useRef<HTMLAnchorElement | null>(null)
 
   useEffect(() => {
-    activeItemRef.current?.scrollIntoView({ block: 'nearest' })
+    const sidebar = sidebarRef.current
+    const item = activeItemRef.current
+    if (!sidebar || !item || !sidebar.contains(item)) return
+
+    const sidebarBox = sidebar.getBoundingClientRect()
+    const itemBox = item.getBoundingClientRect()
+    if (itemBox.top < sidebarBox.top) {
+      sidebar.scrollTop -= sidebarBox.top - itemBox.top
+    } else if (itemBox.bottom > sidebarBox.bottom) {
+      sidebar.scrollTop += itemBox.bottom - sidebarBox.bottom
+    }
   }, [activeId])
 
   if (headings.length === 0) return null
 
-  const renderTocItems = (isMobile = false) => (
-    <div className='relative'>
-      <nav
-        className={cn(
-          'space-y-1 overflow-y-auto overscroll-contain pr-1',
-          isMobile ? 'max-h-[65vh]' : 'max-h-[calc(100vh-14rem)]'
-        )}
-        aria-label='Table of contents'
-      >
-        <div className='border-border/80 relative space-y-1 border-l pl-2.5'>
-          {headings.map((heading, index) => {
-            const isActive = activeId === heading.id
-            const isSubheading = heading.level > 2
+  const renderTocItems = () => (
+    <nav aria-label='Table of contents'>
+      <ul className='border-border border-l'>
+        {headings.map((heading) => {
+          const isActive = activeId === heading.id
 
-            return (
+          return (
+            <li key={heading.id}>
               <a
-                key={heading.id}
                 href={`#${heading.id}`}
                 ref={isActive ? activeItemRef : undefined}
                 onClick={(e) => handleClick(e, heading.id)}
+                aria-current={isActive ? 'location' : undefined}
                 className={cn(
-                  'group relative flex items-start py-1 text-xs leading-snug transition-colors duration-150',
-                  isSubheading ? 'pl-2 text-2xs' : 'pl-0',
+                  '-ml-px block border-l-2 py-1.5 pr-2 text-sm leading-snug break-words transition-colors',
+                  heading.level > 2 ? 'pl-7' : 'pl-4',
                   isActive
-                    ? 'text-foreground font-semibold'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'border-primary text-primary font-medium'
+                    : 'text-muted-foreground hover:text-foreground border-transparent'
                 )}
               >
-                {/* Active Indicator Bar on Left Border */}
-                {isActive && (
-                  <span
-                    aria-hidden
-                    className='bg-foreground absolute top-1.5 -left-[11px] h-3.5 w-0.5 transition-all duration-150'
-                  />
-                )}
-
-                <span className='flex min-w-0 flex-1 items-start gap-1.5'>
-                  {isSubheading ? (
-                    <span
-                      aria-hidden
-                      className={cn(
-                        'mt-0.5 shrink-0 font-mono text-4xs',
-                        isActive ? 'text-foreground' : 'text-muted-foreground/75'
-                      )}
-                    >
-                      ↳
-                    </span>
-                  ) : (
-                    <span
-                      aria-hidden
-                      className={cn(
-                        'mt-0.5 shrink-0 font-mono text-3xs tracking-tight',
-                        isActive ? 'text-foreground font-bold' : 'text-muted-foreground/80'
-                      )}
-                    >
-                      {String(index + 1).padStart(2, '0')}.
-                    </span>
-                  )}
-                  <span className='line-clamp-2 break-words'>{heading.text}</span>
-                </span>
+                {heading.text}
               </a>
-            )
-          })}
-        </div>
-      </nav>
-
-      {/* Quick Jump to Top */}
-      <button
-        type='button'
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className='border-border text-muted-foreground hover:border-foreground hover:text-foreground mt-3.5 flex w-full cursor-pointer items-center justify-between border-t pt-2.5 font-mono text-3xs tracking-wider uppercase transition-colors'
-        aria-label='Scroll to top of article'
-      >
-        <span className='inline-flex items-center gap-1.5'>
-          <ArrowUp className='size-3' />
-          <span>Top of page</span>
-        </span>
-        <span className='text-muted-foreground text-4xs'>[{headings.length} items]</span>
-      </button>
-    </div>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
   )
 
   return (
     <>
-      {/* Desktop Sticky Blueprint Sidebar */}
-      <aside className={cn('sticky top-24 hidden w-64 shrink-0 lg:block', className)}>
-        <Frame>
-          {/* Compact mono header: fits the 256px sidebar without wrapping */}
-          <div className='border-border flex items-center justify-between gap-2 border-b px-3.5 py-2.5 sm:px-4'>
-            <span className='text-foreground inline-flex items-center gap-1.5 font-mono text-3xs font-semibold tracking-widest uppercase'>
-              <List className='size-3' aria-hidden />
-              Contents
-            </span>
-            <span className='text-muted-foreground font-mono text-3xs tabular-nums'>
-              [{String(activeIndex).padStart(2, '0')}/{String(headings.length).padStart(2, '0')}]
-            </span>
-          </div>
-
-          {/* Reading progress through the sections */}
-          <div aria-hidden className='bg-border/60 h-0.5 w-full'>
-            <div
-              className='bg-foreground h-full transition-all duration-300'
-              style={{ width: `${Math.round((activeIndex / headings.length) * 100)}%` }}
-            />
-          </div>
-
-          <FrameBody className='p-3 sm:p-4'>{renderTocItems(false)}</FrameBody>
-        </Frame>
+      <aside
+        ref={sidebarRef}
+        className={cn(
+          'sticky top-24 hidden max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain lg:block',
+          className
+        )}
+      >
+        <p className='mb-3 flex items-baseline justify-between gap-2 font-semibold'>
+          On this page
+          <span className='text-muted-foreground text-sm font-normal tabular-nums'>
+            {activeIndex} of {headings.length}
+          </span>
+        </p>
+        {renderTocItems()}
       </aside>
 
-      {/* Mobile Floating Blueprint Button & Drawer */}
-      <div className='fixed right-4 bottom-32 z-40 sm:right-6 sm:bottom-28 lg:hidden'>
+      <div className='fixed right-4 bottom-18 z-30 sm:right-6 sm:bottom-20 lg:hidden'>
         <Dialog open={isMobileOpen} onOpenChange={setIsMobileOpen}>
           <DialogTrigger asChild>
             <Button
-              className='border-border bg-card text-foreground hover:border-foreground hover:bg-foreground hover:text-background relative size-11 cursor-pointer rounded-none border shadow-lg transition-all active:translate-y-px'
-              aria-label='Open Table of Contents'
+              variant='outline'
+              size='icon-lg'
+              className='rounded-full shadow-md'
+              aria-label='Open table of contents'
             >
-              <CornerBrackets className='size-2' />
-              <List className='size-4' />
+              <List className='size-5' />
             </Button>
           </DialogTrigger>
-          <DialogContent className='border-border bg-card max-h-[85vh] max-w-[92vw] overscroll-contain rounded-none border p-0 shadow-2xl sm:max-w-md'>
-            <CornerBrackets />
-            <div className='border-border bg-muted/40 border-b px-4 py-3 pr-12'>
-              <DialogHeader className='p-0'>
-                <DialogTitle className='text-foreground flex items-center justify-between font-mono text-xs font-semibold tracking-wider uppercase'>
-                  <span className='flex items-center gap-2'>
-                    <List className='size-3.5' />
-                    Contents
-                  </span>
-                  <span className='text-muted-foreground text-3xs'>
-                    [{String(activeIndex).padStart(2, '0')}/
-                    {String(headings.length).padStart(2, '0')}]
-                  </span>
-                </DialogTitle>
-              </DialogHeader>
+          <DialogContent className='flex max-h-[85dvh] flex-col sm:max-w-md'>
+            <DialogHeader>
+              <DialogTitle>On this page</DialogTitle>
+            </DialogHeader>
+            <div className='-mr-3 min-h-0 overflow-y-auto overscroll-contain pr-3'>
+              {renderTocItems()}
             </div>
-            <div className='p-4'>{renderTocItems(true)}</div>
           </DialogContent>
         </Dialog>
       </div>

@@ -510,7 +510,7 @@ export const MarkdownDialog = ({ editor, onMetadataExtracted }: MarkdownDialogPr
               </div>
 
               {previewMode ? (
-                <div className='border-border bg-background max-h-[440px] min-h-[220px] overflow-x-hidden overflow-y-auto rounded-md border p-4 text-sm break-words shadow-xs sm:min-h-[300px] sm:p-6'>
+                <div className='border-border bg-background max-h-[440px] min-h-[220px] overflow-x-hidden overflow-y-auto rounded-md border p-4 text-sm break-words sm:min-h-[300px] sm:p-6'>
                   {previewHtml ? (
                     <div
                       className='prose dark:prose-invert max-w-none text-sm leading-relaxed break-words [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&>*:first-child]:mt-0 [&>*:last-child]:mb-0'
@@ -528,7 +528,7 @@ export const MarkdownDialog = ({ editor, onMetadataExtracted }: MarkdownDialogPr
                   placeholder='# Hello World&#10;&#10;Write or paste your **markdown** here...'
                   value={markdownInput}
                   onChange={(e) => setMarkdownInput(e.target.value)}
-                  className='min-h-[220px] resize-y font-mono text-xs leading-relaxed break-words sm:min-h-[300px]'
+                  className='min-h-[220px] resize-y font-mono text-sm leading-relaxed break-words sm:min-h-[300px]'
                   spellCheck={false}
                 />
               )}
@@ -578,7 +578,7 @@ export const MarkdownDialog = ({ editor, onMetadataExtracted }: MarkdownDialogPr
             <div className='border-border/80 bg-muted/20 flex flex-wrap items-center justify-between gap-3 rounded-md border px-3 py-2.5'>
               <div className='space-y-0.5'>
                 <span className='text-xs font-medium'>Insertion Strategy</span>
-                <p className='text-muted-foreground text-2xs'>
+                <p className='text-muted-foreground text-sm'>
                   Choose how the converted markdown is placed into the document
                 </p>
               </div>
@@ -630,7 +630,7 @@ export const MarkdownDialog = ({ editor, onMetadataExtracted }: MarkdownDialogPr
                 <Label htmlFor='md-export' className='text-xs font-medium'>
                   Current Document in Markdown Format
                 </Label>
-                <span className='text-muted-foreground text-2xs'>
+                <span className='text-muted-foreground text-sm'>
                   {exportedMarkdown.length} characters
                 </span>
               </div>
@@ -638,7 +638,7 @@ export const MarkdownDialog = ({ editor, onMetadataExtracted }: MarkdownDialogPr
                 id='md-export'
                 readOnly
                 value={exportedMarkdown}
-                className='bg-muted/30 min-h-[240px] resize-y font-mono text-xs leading-relaxed break-words sm:min-h-[320px]'
+                className='bg-muted/30 min-h-[240px] resize-y font-mono text-sm leading-relaxed break-words sm:min-h-[320px]'
                 placeholder='Editor is currently empty...'
               />
             </div>

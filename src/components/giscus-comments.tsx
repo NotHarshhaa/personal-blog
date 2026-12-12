@@ -1,10 +1,12 @@
 'use client'
 
-import { ExternalLinkIcon, MessageSquareIcon, SparklesIcon } from 'lucide-react'
+import { ExternalLinkIcon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useEffect, useRef, useState } from 'react'
 
-import { Frame, FrameBody, FrameHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { Section } from '@/components/section'
+import { buttonVariants } from '@/components/ui'
 
 type GiscusCommentsProps = {
   postId: string
@@ -74,50 +76,33 @@ export const GiscusComments = ({ postId, postTitle }: GiscusCommentsProps) => {
   }, [resolvedTheme, isConfigured])
 
   return (
-    <Frame as="section" aria-label="Article discussions">
-      <FrameHeader label="Community Discussions">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <MessageSquareIcon className="size-3.5" />
-          <span>GitHub Discussions</span>
-        </div>
-      </FrameHeader>
-      <FrameBody className="space-y-6">
-        {isConfigured ? (
-          <div ref={containerRef} className="giscus-wrapper min-h-[160px] w-full" />
-        ) : (
-          <div className="flex flex-col items-start justify-between gap-4 border border-dashed border-border p-5 sm:flex-row sm:items-center">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <SparklesIcon className="size-4 text-foreground" />
-                <h3 className="text-sm font-semibold text-foreground">
-                  Join the Discussion on {postTitle}
-                </h3>
-              </div>
-              <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
-                Comments and Q&A are powered by GitHub Discussions. To enable them with zero maintenance, add your repository IDs to your environment variables or visit{' '}
-                <a
-                  href="https://giscus.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-foreground"
-                >
-                  giscus.app
-                </a>.
-              </p>
-            </div>
-            <a
-              href={`https://github.com/${repo}/discussions`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 border border-border bg-background px-3 py-1.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-foreground hover:bg-muted"
-            >
-              <span>GitHub Discussions</span>
-              <ExternalLinkIcon className="size-3" />
-            </a>
+    <Section
+      id='comments'
+      title='Comments'
+      description='Comments and questions live in GitHub Discussions.'
+    >
+      {isConfigured ? (
+        <div ref={containerRef} className='giscus-wrapper min-h-40 w-full' />
+      ) : (
+        <Frame className='flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center'>
+          <div>
+            <h3 className='font-semibold'>Join the discussion on {postTitle}</h3>
+            <p className='text-muted-foreground mt-1 max-w-xl'>
+              Ask a question or share what worked for you on GitHub.
+            </p>
           </div>
-        )}
-      </FrameBody>
-    </Frame>
+          <a
+            href={`https://github.com/${repo}/discussions`}
+            target='_blank'
+            rel='noopener noreferrer'
+            className={buttonVariants({ variant: 'outline' })}
+          >
+            GitHub Discussions
+            <ExternalLinkIcon />
+          </a>
+        </Frame>
+      )}
+    </Section>
   )
 }
 

@@ -3,7 +3,7 @@
 import { Eye } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
-import { CornerBrackets } from '@/components/frame'
+import { cn } from '@/utils'
 
 export function ViewsBadge({ className }: { readonly className?: string }) {
   const [displayViews, setDisplayViews] = useState<number | null>(null)
@@ -122,19 +122,18 @@ export function ViewsBadge({ className }: { readonly className?: string }) {
   }, [targetViews])
 
   return (
-    <div
-      className={`text-muted-foreground relative inline-flex items-center gap-1.5 px-2 py-1 text-sm ${className ?? ''}`}
+    <p
+      className={cn('text-muted-foreground inline-flex items-center gap-2 px-2', className)}
       title='Total reads across the site'
     >
-      <CornerBrackets />
-      <Eye className='text-foreground/80 size-4 shrink-0' />
-      <span
-        suppressHydrationWarning
-        className='text-foreground font-mono text-xs font-semibold tracking-tight tabular-nums'
-      >
-        {displayViews?.toLocaleString('en-US') ?? '—'}
+      <Eye aria-hidden className='size-4 shrink-0' />
+      <span suppressHydrationWarning>
+        <span className='text-foreground font-medium tabular-nums'>
+          {displayViews?.toLocaleString('en-US') ?? '—'}
+        </span>{' '}
+        total reads
       </span>
-    </div>
+    </p>
   )
 }
 

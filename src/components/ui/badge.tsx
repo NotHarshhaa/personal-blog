@@ -5,20 +5,17 @@ import { cn } from '@/utils'
 
 const badgeVariants = cva({
   base: [
-    'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-none border px-2 py-0.5 font-mono text-2xs font-medium tracking-wider whitespace-nowrap uppercase transition-[color,background-color,border-color]',
-    'dark:aria-invalid:ring-destructive/40',
-    'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-    'aria-invalid:ring-destructive/20 aria-invalid:border-destructive',
-    '[&>svg]:pointer-events-none [&>svg]:size-3'
+    'inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-lg px-2.5 py-1 text-xs font-medium whitespace-nowrap',
+    '[&>svg]:pointer-events-none [&>svg]:size-3.5'
   ],
   variants: {
     variant: {
-      default: 'border-foreground/80 bg-foreground text-background',
-      secondary: 'border-border bg-muted text-foreground',
-      destructive: 'border-destructive/50 bg-destructive/12 text-destructive',
-      success: 'border-success/50 bg-success/12 text-success',
-      warning: 'border-warning/50 bg-warning/12 text-warning',
-      outline: 'border-border bg-background text-foreground'
+      default: 'bg-primary/10 text-primary',
+      secondary: 'bg-muted text-foreground',
+      destructive: 'bg-destructive/10 text-destructive',
+      success: 'bg-success/10 text-success',
+      warning: 'bg-warning/10 text-warning',
+      outline: 'border-border text-foreground border'
     }
   },
   defaultVariants: {

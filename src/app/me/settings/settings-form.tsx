@@ -21,7 +21,8 @@ import { useForm, useWatch } from 'react-hook-form'
 
 import { updateUserSchema } from '@/actions/schema'
 import { updateUserAction } from '@/actions/update-user-action'
-import { CornerBrackets, Frame, StripHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { pillClass } from '@/components/section'
 import {
   Avatar,
   AvatarFallback,
@@ -37,16 +38,15 @@ import {
   Textarea,
   toast
 } from '@/components/ui'
-import { cn } from '@/lib/utils'
 
 type SettingsFormProps = {
   user: User
 }
 
 const themeOptions = [
-  { value: 'system', label: 'System', icon: <MonitorIcon className='size-3.5' /> },
-  { value: 'light', label: 'Light', icon: <SunIcon className='size-3.5' /> },
-  { value: 'dark', label: 'Dark', icon: <MoonIcon className='size-3.5' /> }
+  { value: 'system', label: 'System', icon: <MonitorIcon className='size-4' /> },
+  { value: 'light', label: 'Light', icon: <SunIcon className='size-4' /> },
+  { value: 'dark', label: 'Dark', icon: <MoonIcon className='size-4' /> }
 ]
 
 type SettingsFormValues = z.infer<typeof updateUserSchema>
@@ -104,56 +104,16 @@ const SettingsForm = (props: SettingsFormProps) => {
 
   return (
     <Frame>
-      <StripHeader
-        left={
-          <span className='text-foreground font-semibold'>Profile // Identity & appearance</span>
-        }
-        right={<span>Changes apply everywhere your profile shows</span>}
-      />
-
-      {/* Sticky save bar */}
-      <div className='border-border bg-card/95 sticky top-0 z-10 flex items-center justify-between gap-3 border-b px-4 py-2.5 backdrop-blur-md'>
-        <p className='text-muted-foreground inline-flex items-center gap-1.5 font-mono text-3xs tracking-widest uppercase'>
-          {isDirty ? (
-            <>
-              <span className='relative flex size-1.5'>
-                <span className='bg-warning absolute inline-flex h-full w-full animate-ping rounded-full opacity-75' />
-                <span className='bg-warning relative inline-flex size-1.5 rounded-full' />
-              </span>
-              <span className='text-warning font-semibold'>Unsaved changes</span>
-            </>
-          ) : (
-            <span>All changes saved</span>
-          )}
-        </p>
-        <Button
-          type='submit'
-          form='settings-form'
-          disabled={action.isExecuting}
-          className='cursor-pointer'
-        >
-          {action.isExecuting && <Loader2Icon className='mr-2 size-4 animate-spin' />}
-          Save changes
-        </Button>
-      </div>
-
       <Form {...form}>
-        <form id='settings-form' className='space-y-0' onSubmit={form.handleSubmit(onSubmit)}>
-          {/* 01: Identity */}
-          <div className='space-y-5 p-5'>
-            <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
-              {'// 01: Identity'}
-            </p>
+        <form id='settings-form' onSubmit={form.handleSubmit(onSubmit)}>
+          <div className='space-y-5 p-5 sm:p-6'>
+            <h2 className='text-xl font-semibold'>Profile</h2>
 
             <div className='flex flex-col items-center gap-6 md:flex-row md:items-start md:gap-8'>
               {/* Live preview card */}
-              <div className='border-border bg-muted/20 relative w-full max-w-xs shrink-0 border p-4 md:w-56'>
-                <CornerBrackets className='size-2' />
-                <span className='bg-card text-muted-foreground absolute -top-2.5 right-2 px-1.5 font-mono text-4xs tracking-widest uppercase'>
-                  Live preview
-                </span>
+              <div className='bg-muted/50 w-full max-w-xs shrink-0 rounded-2xl p-5 md:w-52'>
                 <div className='flex flex-col items-center gap-3'>
-                  <Avatar className='border-border size-20 border sm:size-24'>
+                  <Avatar className='size-20 rounded-2xl sm:size-24'>
                     <AvatarImage src={displayImage} width={96} height={96} alt={displayName} />
                     <AvatarFallback className='bg-muted'>
                       <UserIcon className='text-muted-foreground size-8 sm:size-10' />
@@ -163,7 +123,7 @@ const SettingsForm = (props: SettingsFormProps) => {
                     <div className='font-heading text-foreground text-base font-semibold tracking-tight sm:text-lg'>
                       {displayName}
                     </div>
-                    <div className='text-muted-foreground mt-1 max-w-xs text-xs sm:text-sm'>
+                    <div className='text-muted-foreground mt-1 max-w-xs text-sm'>
                       {displayBio.length > 0 ? displayBio : 'No bio yet.'}
                     </div>
                   </div>
@@ -176,7 +136,7 @@ const SettingsForm = (props: SettingsFormProps) => {
                   name='name'
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className='text-sm font-semibold'>Name</FormLabel>
+                      <FormLabel className='text-sm font-medium'>Name</FormLabel>
                       <FormControl>
                         <Input type='text' id='name' placeholder='Your name' {...field} />
                       </FormControl>
@@ -189,13 +149,12 @@ const SettingsForm = (props: SettingsFormProps) => {
                   name='image'
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className='text-sm font-semibold'>Avatar image URL</FormLabel>
+                      <FormLabel className='text-sm font-medium'>Avatar image URL</FormLabel>
                       <FormControl>
                         <Input
                           type='url'
                           id='image'
                           placeholder='https://example.com/avatar.jpg'
-                          className='font-mono text-xs'
                           {...field}
                         />
                       </FormControl>
@@ -208,7 +167,7 @@ const SettingsForm = (props: SettingsFormProps) => {
                   name='bio'
                   render={({ field }) => (
                     <FormItem className='md:col-span-2'>
-                      <FormLabel className='text-sm font-semibold'>Bio</FormLabel>
+                      <FormLabel className='text-sm font-medium'>Bio</FormLabel>
                       <FormControl>
                         <Textarea
                           id='bio'
@@ -227,11 +186,8 @@ const SettingsForm = (props: SettingsFormProps) => {
 
           <div className='bg-border h-px w-full' role='separator' />
 
-          {/* 02: Social links */}
-          <div className='space-y-5 p-5'>
-            <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
-              {'// 02: Social links'}
-            </p>
+          <div className='space-y-5 p-5 sm:p-6'>
+            <h2 className='text-xl font-semibold'>Social links</h2>
 
             <div className='grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3'>
               <FormField
@@ -239,7 +195,7 @@ const SettingsForm = (props: SettingsFormProps) => {
                 name='github'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className='flex items-center gap-2 text-sm font-semibold'>
+                    <FormLabel className='flex items-center gap-2 text-sm font-medium'>
                       <GitBranch className='size-4' />
                       GitHub
                     </FormLabel>
@@ -248,7 +204,6 @@ const SettingsForm = (props: SettingsFormProps) => {
                         type='url'
                         id='github'
                         placeholder='https://github.com/username'
-                        className='font-mono text-xs'
                         {...field}
                       />
                     </FormControl>
@@ -261,7 +216,7 @@ const SettingsForm = (props: SettingsFormProps) => {
                 name='twitter'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className='flex items-center gap-2 text-sm font-semibold'>
+                    <FormLabel className='flex items-center gap-2 text-sm font-medium'>
                       <X className='size-4' />
                       Twitter
                     </FormLabel>
@@ -270,7 +225,6 @@ const SettingsForm = (props: SettingsFormProps) => {
                         type='url'
                         id='twitter'
                         placeholder='https://twitter.com/username'
-                        className='font-mono text-xs'
                         {...field}
                       />
                     </FormControl>
@@ -283,7 +237,7 @@ const SettingsForm = (props: SettingsFormProps) => {
                 name='linkedin'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className='flex items-center gap-2 text-sm font-semibold'>
+                    <FormLabel className='flex items-center gap-2 text-sm font-medium'>
                       <LinkIcon className='size-4' />
                       LinkedIn
                     </FormLabel>
@@ -292,7 +246,6 @@ const SettingsForm = (props: SettingsFormProps) => {
                         type='url'
                         id='linkedin'
                         placeholder='https://linkedin.com/in/username'
-                        className='font-mono text-xs'
                         {...field}
                       />
                     </FormControl>
@@ -305,19 +258,16 @@ const SettingsForm = (props: SettingsFormProps) => {
 
           <div className='bg-border h-px w-full' role='separator' />
 
-          {/* 03: Appearance */}
-          <div className='space-y-4 p-5'>
-            <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-widest uppercase'>
-              {'// 03: Appearance'}
-            </p>
+          <div className='space-y-4 p-5 sm:p-6'>
+            <h2 className='text-xl font-semibold'>Appearance</h2>
 
             <FormField
               control={form.control}
               name='theme'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className='text-sm font-semibold'>Theme preference</FormLabel>
-                  <div className='mt-3 flex flex-wrap gap-2'>
+                  <FormLabel className='text-sm font-medium'>Theme preference</FormLabel>
+                  <div className='mt-1 flex flex-wrap gap-2'>
                     {themeOptions.map((opt) => {
                       const isActive = field.value === opt.value
                       return (
@@ -329,12 +279,7 @@ const SettingsForm = (props: SettingsFormProps) => {
                             setTheme(opt.value)
                           }}
                           aria-pressed={isActive}
-                          className={cn(
-                            'inline-flex cursor-pointer items-center gap-2 border px-3.5 py-2 font-mono text-xs tracking-wider uppercase transition-colors',
-                            isActive
-                              ? 'border-foreground bg-foreground text-background font-semibold'
-                              : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
-                          )}
+                          className={pillClass(isActive)}
                         >
                           {opt.icon}
                           <span>{opt.label}</span>
@@ -346,6 +291,16 @@ const SettingsForm = (props: SettingsFormProps) => {
                 </FormItem>
               )}
             />
+          </div>
+
+          <div className='border-border bg-card sticky bottom-0 z-10 flex items-center justify-between gap-3 rounded-b-2xl border-t px-5 py-4 sm:px-6'>
+            <p className={isDirty ? 'text-warning font-medium' : 'text-muted-foreground'}>
+              {isDirty ? 'Unsaved changes' : 'All changes saved'}
+            </p>
+            <Button type='submit' disabled={action.isExecuting}>
+              {action.isExecuting && <Loader2Icon className='animate-spin' />}
+              Save changes
+            </Button>
           </div>
         </form>
       </Form>

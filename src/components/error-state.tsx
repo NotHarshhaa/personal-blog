@@ -1,17 +1,17 @@
-import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 
-import { Frame, FrameBody, FrameHeader } from "@/components/frame";
-import { cn } from "@/lib/utils";
+import { Frame } from '@/components/frame'
+import { cn } from '@/lib/utils'
 
 type ErrorStateProps = {
-  status: string;
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  actions: ReactNode;
-  className?: string;
-};
+  status: string
+  title: string
+  description: string
+  icon: LucideIcon
+  actions: ReactNode
+  className?: string
+}
 
 const ErrorState = ({
   status,
@@ -19,34 +19,29 @@ const ErrorState = ({
   description,
   icon: Icon,
   actions,
-  className,
+  className
 }: ErrorStateProps) => {
   return (
-    <Frame className={cn("mx-auto max-w-3xl", className)}>
-      <FrameHeader label="System response">
-        <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground uppercase">
-          {status}
-        </span>
-      </FrameHeader>
-      <FrameBody className="flex flex-col items-center py-12 text-center sm:py-16">
-        <div className="mb-6 flex size-16 items-center justify-center border border-border bg-muted/40 sm:size-20">
-          <Icon
-            className="size-7 text-muted-foreground sm:size-8"
-            aria-hidden
-          />
-        </div>
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          {title}
-        </h1>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {description}
-        </p>
-        <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          {actions}
-        </div>
-      </FrameBody>
+    <Frame
+      className={cn(
+        'mx-auto flex max-w-2xl flex-col items-center px-5 py-12 text-center sm:py-16',
+        className
+      )}
+    >
+      <span
+        aria-hidden
+        className='bg-primary/10 text-primary flex size-14 items-center justify-center rounded-2xl'
+      >
+        <Icon className='size-7' />
+      </span>
+      <p className='text-muted-foreground mt-5 text-sm font-medium'>{status}</p>
+      <h1 className='mt-1 text-3xl font-semibold sm:text-4xl'>{title}</h1>
+      <p className='text-muted-foreground mt-3 max-w-xl text-lg'>{description}</p>
+      <div className='mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row'>
+        {actions}
+      </div>
     </Frame>
-  );
-};
+  )
+}
 
-export default ErrorState;
+export default ErrorState

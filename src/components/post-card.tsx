@@ -2,13 +2,14 @@
 
 import type { Like, Post, User } from '@/db/schema'
 
-import { ArrowUpRightIcon, ClockIcon, EyeIcon, FlameIcon, HeartIcon } from 'lucide-react'
+import { EyeIcon, FlameIcon, HeartIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { memo } from 'react'
 import readingTime from 'reading-time'
 
-import { CornerBrackets, StripHeader } from '@/components/frame'
+import { tagClass } from '@/components/section'
+import { Badge } from '@/components/ui/badge'
 import { cn } from '@/utils'
 import { formatPostDate } from '@/utils/format-post-date'
 
@@ -30,227 +31,112 @@ export type PostCardProps = {
   activeTag?: string | null
   onTagClick?: (tag: string) => void
   featured?: boolean
+  /** Let a featured card fill a three-column row, with the banner beside the text */
+  wide?: boolean
 }
 
-const PostCardHeaderStrip = ({
-  href,
-  id,
-  featured,
-  published,
-  isNew,
-  readTime
-}: {
-  href: string
-  id: string
-  featured: boolean
-  published: boolean
-  isNew: boolean
-  readTime: string
-}) => (
-  <Link href={href} className='relative block' tabIndex={-1} aria-hidden>
-    <StripHeader
-      left={
-        <span className='flex items-center gap-2 truncate'>
-          <span>DOC // {id.slice(0, 8)}</span>
-          {featured && (
-            <span className='border-border bg-background text-foreground border px-1.5 py-px text-4xs font-semibold'>
-              Featured
-            </span>
-          )}
-        </span>
-      }
-      right={
-        <>
-          {!published && (
-            <span className='border-muted-foreground/50 border border-dashed px-1.5 py-px text-4xs font-semibold'>
-              Draft
-            </span>
-          )}
-          {isNew && (
-            <span
-              className='bg-foreground text-background px-1.5 py-px text-4xs font-semibold'
-              aria-label='Published within the last week'
-            >
-              New
-            </span>
-          )}
-          <span className='inline-flex items-center gap-1'>
-            <ClockIcon className='size-2.5' aria-hidden />
-            {readTime}
-          </span>
-        </>
-      }
-      className='group-hover/card:bg-muted/50 transition-colors'
-    />
-  </Link>
-)
+type PostTagsProps = {
+  tags: string[]
+  activeTag?: string | null
+  onSelect: (tag: string) => void
+}
 
-const PostCardMetaRow = ({
-  showAuthor,
-  author,
-  createdAt,
-  id,
-  user,
-  title
-}: {
-  showAuthor: boolean
-  author: PostCardProps['post']['user']
-  createdAt: Date
-  id: string
-  user: User | null
-  title: string
-}) => (
-  <div className='mt-4 flex items-center justify-between gap-3 pt-1'>
-    {showAuthor ? (
-      <Link
-        href={`/users/${author.id}`}
-        className='group/author hover:text-foreground flex min-w-0 flex-1 items-center gap-2'
-        aria-label={`View posts by ${author.name}`}
-      >
-        <UserAvatar
-          width={20}
-          height={20}
-          src={author.image}
-          alt={author.name}
-          userId={author.id}
-          className='border-border size-5 shrink-0 border'
-        />
-        <div className='text-muted-foreground flex min-w-0 items-center gap-1.5 font-mono text-xs'>
-          <span className='text-foreground font-medium whitespace-nowrap'>{author.name}</span>
-          <span aria-hidden>·</span>
-          <time
-            dateTime={createdAt.toISOString()}
-            className='shrink-0 text-2xs whitespace-nowrap'
-          >
-            {formatPostDate(createdAt, { relative: true })}
-          </time>
-        </div>
-      </Link>
-    ) : (
-      <time
-        dateTime={createdAt.toISOString()}
-        className='text-muted-foreground font-mono text-2xs whitespace-nowrap'
-      >
-        {formatPostDate(createdAt, { relative: true })}
-      </time>
-    )}
+const PostTags = ({ tags, activeTag, onSelect }: PostTagsProps) => (
+  <div className='mt-4 mb-5 flex flex-wrap gap-1.5'>
+    {tags.map((tag) => {
+      const isSelected = activeTag?.toLowerCase().trim() === tag.toLowerCase().trim()
 
-    <div className='relative z-20 ml-2 shrink-0'>
-      <Controls id={id} user={user} authorId={author.id} postTitle={title} />
-    </div>
+      return (
+        <button
+          key={tag}
+          type='button'
+          onClick={() => onSelect(tag)}
+          className={cn(
+            tagClass,
+            'relative z-10 cursor-pointer transition-colors',
+            isSelected ? 'bg-foreground text-background' : 'hover:bg-primary/10 hover:text-primary'
+          )}
+          aria-pressed={isSelected}
+          aria-label={`Filter by topic: ${tag}`}
+        >
+          {tag}
+        </button>
+      )
+    })}
   </div>
 )
 
-const PostCardFooter = ({
-  tags,
-  activeTag,
-  onTagSelect,
-  views,
-  likeCount,
-  isPopular,
-  isUserLiked,
-  published
-}: {
-  tags?: string[]
-  activeTag?: string | null
-  onTagSelect: (tag: string) => void
+type PostNumbersProps = {
   views: number
   likeCount: number
+  readTime: string | null
   isPopular: boolean
   isUserLiked: boolean
-  published: boolean
-}) => (
-  <div className='mt-auto space-y-3 pt-4'>
-    {tags && tags.length > 0 && (
-      <div className='flex flex-wrap gap-1.5'>
-        {tags.map((tag) => {
-          const isSelected =
-            Boolean(activeTag) && activeTag?.toLowerCase().trim() === tag.toLowerCase().trim()
+}
 
-          return (
-            <button
-              key={tag}
-              type='button'
-              onClick={(e) => {
-                e.preventDefault()
-                e.stopPropagation()
-                onTagSelect(tag)
-              }}
-              className={cn(
-                'hover-fill focus-visible:ring-foreground/50 relative z-20 inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 font-mono text-3xs tracking-wider uppercase transition-[color,background-color,border-color] duration-150 focus-visible:ring-2 focus-visible:outline-none',
-                isSelected
-                  ? 'border-foreground bg-foreground text-background font-semibold'
-                  : 'border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground'
-              )}
-              aria-pressed={isSelected}
-              aria-label={`Filter by topic: ${tag}`}
-            >
-              <span className={isSelected ? 'text-background/80' : 'text-muted-foreground/80'}>
-                #
-              </span>
-              <span>{tag}</span>
-            </button>
-          )
-        })}
-      </div>
-    )}
+const PostNumbers = ({ views, likeCount, readTime, isPopular, isUserLiked }: PostNumbersProps) => {
+  const ViewsIcon = isPopular ? FlameIcon : EyeIcon
 
-    <div className='border-border flex items-center justify-between gap-2 border-t pt-3 font-mono text-2xs'>
-      <div className='flex items-center gap-4'>
-        <span
-          className='inline-flex items-center gap-1.5'
-          title={`${views.toLocaleString()} total reads${isPopular ? ' · High engagement' : ''}`}
-          aria-label={`${views.toLocaleString()} views`}
-        >
-          {isPopular ? (
-            <FlameIcon className='text-warning size-3.5' aria-hidden />
-          ) : (
-            <EyeIcon
-              className='text-muted-foreground group-hover/card:text-foreground size-3.5 transition-colors'
-              aria-hidden
-            />
-          )}
-          <span className='text-foreground font-semibold tabular-nums'>
-            {views.toLocaleString()}
-          </span>
-        </span>
-
-        <span
-          className={cn('inline-flex items-center gap-1.5', isUserLiked && 'text-destructive')}
-          title={`${likeCount.toLocaleString()} likes${isUserLiked ? ' · You liked this' : ''}`}
-          aria-label={`${likeCount.toLocaleString()} likes`}
-        >
-          <HeartIcon
-            className={cn(
-              'size-3.5 transition-transform duration-150',
-              isUserLiked
-                ? 'fill-destructive text-destructive'
-                : 'text-muted-foreground group-hover/card:text-destructive group-hover/card:scale-110'
-            )}
-            aria-hidden
-          />
-          <span className={cn('font-semibold tabular-nums', !isUserLiked && 'text-foreground')}>
-            {likeCount.toLocaleString()}
-          </span>
-        </span>
-      </div>
-
+  return (
+    <p className='flex items-center gap-4'>
       <span
-        aria-hidden
-        className='text-muted-foreground group-hover/card:text-foreground inline-flex items-center gap-1 text-3xs font-semibold tracking-widest uppercase transition-colors duration-150'
+        className='inline-flex items-center gap-1.5 tabular-nums'
+        title={`${views.toLocaleString()} views${isPopular ? ', popular' : ''}`}
       >
-        {published ? 'Read' : 'Edit'}
-        <ArrowUpRightIcon
-          className='size-3 transition-transform duration-150 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5'
-          aria-hidden
-        />
+        <ViewsIcon className={cn('size-4', isPopular && 'text-warning')} aria-hidden />
+        {views.toLocaleString()}
+        <span className='sr-only'>views</span>
       </span>
-    </div>
+      <span
+        className={cn(
+          'inline-flex items-center gap-1.5 tabular-nums',
+          isUserLiked && 'text-destructive'
+        )}
+        title={`${likeCount.toLocaleString()} likes${isUserLiked ? ', including yours' : ''}`}
+      >
+        <HeartIcon className={cn('size-4', isUserLiked && 'fill-current')} aria-hidden />
+        {likeCount.toLocaleString()}
+        <span className='sr-only'>likes</span>
+      </span>
+      {readTime && <span>{readTime}</span>}
+    </p>
+  )
+}
+
+type PostBannerProps = {
+  src: string
+  featured: boolean
+  wide: boolean
+}
+
+const PostBanner = ({ src, featured, wide }: PostBannerProps) => (
+  <div
+    className={cn(
+      'border-border aspect-video overflow-hidden border-b',
+      featured && 'sm:aspect-auto',
+      wide && 'lg:flex lg:items-center lg:border-r lg:border-b-0'
+    )}
+  >
+    {/* eslint-disable-next-line @next/next/no-img-element -- supports arbitrary external URLs and local paths */}
+    <img
+      src={src}
+      alt=''
+      className={cn('size-full object-cover', featured && 'sm:h-auto sm:max-h-96')}
+      loading='lazy'
+    />
   </div>
 )
 
 const PostCard = memo((props: PostCardProps) => {
-  const { post, user, showAuthor = true, activeTag, featured = false, onTagClick } = props
+  const {
+    post,
+    user,
+    showAuthor = true,
+    activeTag,
+    featured = false,
+    wide = false,
+    onTagClick
+  } = props
   const {
     id,
     title,
@@ -265,8 +151,7 @@ const PostCard = memo((props: PostCardProps) => {
   const router = useRouter()
 
   const href = `/${published ? 'posts' : 'editor'}/${id}`
-  const actionLabel = published ? 'Read article' : 'Edit draft'
-  const readTime = readingTime(description ?? title).text
+  const readTime = post.content ? readingTime(post.content).text : null
   const isNew = published && Date.now() - createdAt.getTime() < 7 * 24 * 60 * 60 * 1000
   const isPopular = published && (views >= 1000 || likeCount >= 30)
   const isUserLiked = Boolean(
@@ -284,89 +169,93 @@ const PostCard = memo((props: PostCardProps) => {
 
   return (
     <article
-      data-panel
-      data-panel-interactive
       className={cn(
-        'hover-fill group/card border-border bg-card hover:border-border-strong relative flex flex-col border transition-[border-color,box-shadow,transform] duration-200 ease-out',
-        'hover:-translate-y-0.5',
-        'focus-within:border-foreground',
+        'border-border bg-card hover:border-primary relative flex min-w-0 flex-col overflow-hidden rounded-2xl border transition-colors',
+        featured && 'sm:col-span-2',
+        wide && 'lg:col-span-3',
+        wide && banner && 'lg:grid lg:grid-cols-2',
         !published && 'border-dashed'
       )}
     >
-      <CornerBrackets className='border-foreground/85 opacity-0 transition-opacity duration-150 group-focus-within/card:opacity-100 group-hover/card:opacity-100' />
+      {banner && <PostBanner src={banner} featured={featured} wide={wide} />}
 
-      <PostCardHeaderStrip
-        href={href}
-        id={id}
-        featured={featured}
-        published={published}
-        isNew={isNew}
-        readTime={readTime}
-      />
-
-      {banner && (
-        <Link
-          href={href}
-          tabIndex={-1}
-          aria-hidden
-          className='border-border bg-muted/10 relative block h-40 w-full overflow-hidden border-b sm:h-44'
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- supports arbitrary external URLs and local paths */}
-          <img
-            src={banner}
-            alt=''
-            className='size-full object-contain p-1 transition-transform duration-300 ease-out group-hover/card:scale-[1.02]'
-            loading='lazy'
-          />
-        </Link>
-      )}
-
-      {/* Main Content Area */}
-      <div className={cn('flex flex-1 flex-col', featured ? 'p-5 sm:p-6' : 'p-5')}>
-        <Link
-          href={href}
-          className='group/title block focus-visible:outline-none'
-          aria-label={`${actionLabel}: ${title}`}
-        >
-          <h2
-            className={cn(
-              'font-heading text-foreground font-medium tracking-tight text-pretty transition-colors group-hover/title:underline',
-              featured ? 'line-clamp-2 text-xl sm:text-2xl' : 'line-clamp-2 text-lg sm:text-xl'
+      <div className={cn('flex flex-1 flex-col p-5', featured && 'sm:p-6')}>
+        {(featured || isNew || !published) && (
+          <div className='mb-3 flex flex-wrap gap-1.5'>
+            {featured && <Badge>Latest</Badge>}
+            {isNew && (
+              <Badge variant='secondary' aria-label='Published within the last week'>
+                New
+              </Badge>
             )}
+            {!published && <Badge variant='warning'>Draft</Badge>}
+          </div>
+        )}
+
+        <h3
+          className={cn(
+            'leading-snug font-semibold',
+            featured ? 'line-clamp-3 text-xl sm:text-2xl' : 'line-clamp-3 text-lg'
+          )}
+        >
+          {/* The link covers the whole card; tags, author and menu sit above it */}
+          <Link
+            href={href}
+            className='focus-visible:after:outline-primary after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2'
+            aria-label={published ? undefined : `Edit draft: ${title}`}
           >
             {title}
-          </h2>
-          {description && (
-            <p
-              className={cn(
-                'text-muted-foreground mt-2 text-xs leading-relaxed sm:text-sm',
-                featured ? 'line-clamp-3 max-w-3xl' : 'line-clamp-2'
+          </Link>
+        </h3>
+        {description && (
+          <p
+            className={cn('text-muted-foreground mt-2', featured ? 'line-clamp-4' : 'line-clamp-3')}
+          >
+            {description}
+          </p>
+        )}
+
+        {post.tags && post.tags.length > 0 && (
+          <PostTags tags={post.tags} activeTag={activeTag} onSelect={handleTagSelect} />
+        )}
+
+        <div className='text-muted-foreground mt-auto flex items-end justify-between gap-2 pt-4 text-sm'>
+          <div className='min-w-0 space-y-1.5'>
+            <p className='flex flex-wrap items-center gap-x-2 gap-y-1'>
+              {showAuthor && (
+                <Link
+                  href={`/users/${author.id}`}
+                  className='text-foreground relative z-10 inline-flex min-w-0 items-center gap-2 font-medium hover:underline'
+                  aria-label={`View posts by ${author.name}`}
+                >
+                  <UserAvatar
+                    width={24}
+                    height={24}
+                    src={author.image}
+                    alt=''
+                    userId={author.id}
+                    className='size-6 shrink-0'
+                  />
+                  <span className='truncate'>{author.name}</span>
+                </Link>
               )}
-            >
-              {description}
+              <time dateTime={createdAt.toISOString()}>
+                {formatPostDate(createdAt, { relative: true })}
+              </time>
             </p>
-          )}
-        </Link>
+            <PostNumbers
+              views={views}
+              likeCount={likeCount}
+              readTime={readTime}
+              isPopular={isPopular}
+              isUserLiked={isUserLiked}
+            />
+          </div>
 
-        <PostCardMetaRow
-          showAuthor={showAuthor}
-          author={author}
-          createdAt={createdAt}
-          id={id}
-          user={user}
-          title={title}
-        />
-
-        <PostCardFooter
-          tags={post.tags}
-          activeTag={activeTag}
-          onTagSelect={handleTagSelect}
-          views={views}
-          likeCount={likeCount}
-          isPopular={isPopular}
-          isUserLiked={isUserLiked}
-          published={published}
-        />
+          <div className='relative z-10 -mr-2 -mb-2 shrink-0'>
+            <Controls id={id} user={user} authorId={author.id} postTitle={title} />
+          </div>
+        </div>
       </div>
     </article>
   )

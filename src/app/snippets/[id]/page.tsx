@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 
-import { ArrowLeft, Calendar, TerminalIcon, UserIcon } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { CornerBrackets, Frame, FrameBody, FrameHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { Section, tagLinkClass } from '@/components/section'
 import CopyRawButton from '@/components/snippets/copy-raw-button'
 import CurlCommand from '@/components/snippets/curl-command'
-import { CodeBlock } from '@/components/ui/code-block'
+import { buttonVariants } from '@/components/ui'
 import { SITE_TITLE, SITE_URL } from '@/lib/constants'
 import { getSnippetById } from '@/queries/get-snippet-by-id'
 import { formatPostDate } from '@/utils/format-post-date'
@@ -104,132 +105,92 @@ const SnippetPage = async (props: SnippetPageProps) => {
   }
 
   return (
-    <article className='relative z-10 w-full space-y-6 sm:space-y-8'>
+    <article className='mx-auto max-w-3xl'>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <div className='text-muted-foreground flex items-center justify-between font-mono text-xs'>
+      <header>
         <Link
           href='/snippets'
-          className='group hover:text-foreground inline-flex items-center gap-1.5 transition-colors'
+          className='text-muted-foreground hover:text-foreground inline-flex min-h-9 items-center gap-1.5 text-sm font-medium'
         >
-          <ArrowLeft className='size-3.5 transition-transform group-hover:-translate-x-1' />
-          <span>Back to the vault</span>
+          <ArrowLeft aria-hidden className='size-4' />
+          All snippets
         </Link>
+        <h1 className='mt-3 text-3xl leading-tight font-semibold sm:text-4xl'>{snippet.title}</h1>
+        {snippet.description && (
+          <p className='text-muted-foreground mt-3 text-lg'>{snippet.description}</p>
+        )}
+        <p className='text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-1'>
+          <span>{snippet.user.name}</span>
+          <time dateTime={dateTime}>{formatPostDate(snippet.createdAt, { relative: true })}</time>
+        </p>
+        {snippet.tags.length > 0 && (
+          <ul className='mt-4 flex flex-wrap gap-1.5' aria-label='Snippet topics'>
+            {snippet.tags.map((tag) => (
+              <li key={tag}>
+                <Link href={`/snippets?tag=${encodeURIComponent(tag)}`} className={tagLinkClass}>
+                  {tag}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </header>
 
-        <a
-          href={`/raw/${snippet.id}`}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='border-border bg-background hover:border-foreground hover:text-foreground inline-flex items-center gap-1 border px-2 py-0.5 text-2xs tracking-wider uppercase transition-colors'
-        >
-          <TerminalIcon className='size-3' />
-          <span>View raw</span>
-        </a>
-      </div>
-
-      <Frame as='header'>
-        <FrameHeader label='Snippet'>
-          <div className='text-muted-foreground flex items-center gap-2 font-mono text-3xs uppercase'>
-            <span className='border-border bg-background text-foreground inline-flex items-center gap-1 border px-2 py-0.5 font-semibold'>
-              <Icon className='size-3' />
-              {snippet.language}
+      <Frame as='section' aria-label='Source' className='mt-8 overflow-hidden'>
+        <div className='border-border flex items-center justify-between gap-3 border-b py-2 pr-2 pl-4 sm:pl-5'>
+          <span className='flex items-center gap-2 text-sm'>
+            <Icon className='size-4' />
+            <span className='font-medium'>{snippet.language}</span>
+            <span className='text-muted-foreground'>
+              {lineCount} {lineCount === 1 ? 'line' : 'lines'}
             </span>
-            <span>{lineCount} lines</span>
-          </div>
-        </FrameHeader>
-
-        <FrameBody className='space-y-5'>
-          <div className='flex flex-wrap items-center gap-2'>
-            <div className='border-border bg-background text-muted-foreground inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-2xs'>
-              <UserIcon className='size-3' />
-              <span>{snippet.user.name}</span>
-            </div>
-            <div className='border-border bg-background/80 text-muted-foreground inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-2xs'>
-              <Calendar className='size-3' />
-              <time dateTime={dateTime}>
-                {formatPostDate(snippet.createdAt, { relative: true })}
-              </time>
-            </div>
-          </div>
-
-          <h1 className='text-foreground text-2xl font-bold tracking-tight text-balance sm:text-3xl lg:text-4xl'>
-            {snippet.title}
-          </h1>
-
-          {snippet.description && (
-            <div className='border-foreground/30 border-l-2 py-0.5 pl-3.5'>
-              <p className='text-muted-foreground max-w-3xl text-sm leading-relaxed sm:text-base'>
-                {snippet.description}
-              </p>
-            </div>
-          )}
-
-          {snippet.tags.length > 0 && (
-            <ul className='flex flex-wrap gap-1.5 pt-1' aria-label='Snippet topics'>
-              {snippet.tags.map((tag) => (
-                <li key={tag}>
-                  <Link
-                    href={`/snippets?tag=${encodeURIComponent(tag)}`}
-                    className='border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground inline-block border px-2.5 py-1 font-mono text-2xs tracking-wide uppercase transition-colors'
-                  >
-                    #{tag}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </FrameBody>
+          </span>
+          <span className='flex items-center gap-1'>
+            <a
+              href={`/raw/${snippet.id}`}
+              target='_blank'
+              rel='noopener noreferrer'
+              className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+            >
+              View raw
+            </a>
+            <CopyRawButton text={snippet.code} successMessage={`"${snippet.title}" copied`} />
+          </span>
+        </div>
+        <pre className='bg-muted/50 overflow-x-auto p-4 font-mono text-sm leading-relaxed sm:p-5'>
+          <code>{snippet.code}</code>
+        </pre>
       </Frame>
 
-      <Frame>
-        <FrameHeader label='Source'>
-          <CopyRawButton text={snippet.code} successMessage={`"${snippet.title}" copied raw`} />
-        </FrameHeader>
-        <FrameBody>
-          <CodeBlock title={snippet.language} data-lang={snippet.language} className='text-xs'>
-            <code>{snippet.code}</code>
-          </CodeBlock>
-        </FrameBody>
-      </Frame>
-
-      <Frame>
-        <FrameHeader label='Zero-friction retrieval' />
-        <FrameBody className='space-y-4'>
-          <CurlCommand
-            command={isShell ? curlPipeCommand : curlCommand}
-            hint={
-              isShell
-                ? 'Pipes the raw source straight into your shell. Review the raw output first if you are cautious.'
-                : 'Fetches the raw snippet — review it, then redirect or pipe it however you like.'
-            }
-          />
-          <div className='border-border bg-muted/40 relative border p-3.5'>
-            <CornerBrackets className='size-2' />
-            <p className='text-muted-foreground font-mono text-2xs leading-relaxed'>
-              <span className='text-foreground font-semibold'>PERMANENT URL:</span>{' '}
-              <a
-                href={`/raw/${snippet.id}`}
-                target='_blank'
-                rel='noopener noreferrer'
-                className='text-foreground decoration-border hover:decoration-foreground break-all underline underline-offset-2 transition-colors'
-              >
-                {rawUrl}
-              </a>
-              <br />
-              <span className='text-foreground font-semibold'>THIS PAGE:</span>{' '}
-              <a
-                href={`/snippets/${snippet.id}`}
-                className='text-foreground decoration-border hover:decoration-foreground break-all underline underline-offset-2 transition-colors'
-              >
-                {SITE_URL}/snippets/{snippet.id}
-              </a>
-            </p>
-          </div>
-        </FrameBody>
-      </Frame>
+      <Section
+        id='fetch'
+        title={isShell ? 'Run it from your shell' : 'Fetch it with curl'}
+        className='mt-12'
+      >
+        <CurlCommand
+          command={isShell ? curlPipeCommand : curlCommand}
+          hint={
+            isShell
+              ? 'Pipes the raw source straight into your shell. Review the raw output first if you are cautious.'
+              : 'Fetches the raw snippet. Review it, then redirect or pipe it however you like.'
+          }
+        />
+        <p className='text-muted-foreground mt-4'>
+          Permanent raw link:{' '}
+          <a
+            href={`/raw/${snippet.id}`}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='text-primary break-all underline underline-offset-2'
+          >
+            {rawUrl}
+          </a>
+        </p>
+      </Section>
     </article>
   )
 }

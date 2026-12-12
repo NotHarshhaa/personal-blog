@@ -1,15 +1,6 @@
 'use client'
 
-import {
-  ChevronDown,
-  ChevronUp,
-  CornerDownLeft,
-  Plus,
-  RefreshCw,
-  SlidersHorizontal,
-  Terminal,
-  X
-} from 'lucide-react'
+import { ChevronDown, ChevronUp, Plus, RefreshCw, SlidersHorizontal, X } from 'lucide-react'
 import {
   createContext,
   type ReactNode,
@@ -22,7 +13,10 @@ import {
 } from 'react'
 import { toast } from 'sonner'
 
-import { CornerBrackets } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { IconTile } from '@/components/section'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 
 type RunbookContextType = {
@@ -281,15 +275,11 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
   // If article has no detected variables, keep bar hidden unless reader wants to add one
   if (activeCount === 0 && !isAddingNew) {
     return (
-      <div className={cn('not-prose my-4 flex items-center justify-between text-xs', className)}>
-        <button
-          type="button"
-          onClick={() => setIsAddingNew(true)}
-          className="inline-flex items-center gap-1.5 border border-dashed border-border bg-card/60 px-2.5 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
-        >
-          <SlidersHorizontal className="size-3" />
-          <span>+ Parameterize Runbook (Inject Custom Variables)</span>
-        </button>
+      <div className={cn('mb-4', className)}>
+        <Button variant='ghost' size='sm' className='-ml-3' onClick={() => setIsAddingNew(true)}>
+          <SlidersHorizontal />
+          Swap your own values into the code
+        </Button>
       </div>
     )
   }
@@ -299,175 +289,130 @@ export const RunbookVariablesBar = ({ className }: { className?: string }) => {
     if (!newKey.trim()) return
     const addedKey = addVariable(newKey, newVal)
     if (!addedKey) {
-      toast.error('Parameter name must start with a letter (A-Z, 0-9, _)')
+      toast.error('Variable name must start with a letter (A-Z, 0-9, _)')
       return
     }
     setNewKey('')
     setNewVal('')
     setIsAddingNew(false)
-    toast.success(`Parameter $${addedKey} added`)
+    toast.success(`$${addedKey} added`)
   }
 
   return (
-    <div
-      className={cn(
-        'not-prose relative my-6 w-full border border-border bg-card text-foreground select-none',
-        className
-      )}
-    >
-      <CornerBrackets />
-
-      {/* Blueprint Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/40 px-3.5 py-2 sm:px-4">
-        <div className="flex items-center gap-2">
-          <Terminal className="size-3.5 text-foreground" />
-          <span className="font-mono text-2xs font-semibold tracking-wider uppercase text-foreground">
-            Runbook Parameters // Live Code Injection
-          </span>
-          <span className="border border-border bg-background px-1.5 py-0.2 font-mono text-4xs text-muted-foreground">
-            {activeCount} {activeCount === 1 ? 'variable' : 'variables'}
-          </span>
-          {hasCustomizations && (
-            <span className="inline-flex items-center gap-1 border border-foreground/30 bg-foreground/10 px-1.5 py-0.2 font-mono text-4xs font-medium text-foreground">
-              <span className="size-1.5 animate-pulse bg-foreground" />
-              Customized
-            </span>
-          )}
+    <Frame as='section' aria-label='Your values' className={cn('mb-8', className)}>
+      <div className='flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5'>
+        <div className='flex min-w-0 items-center gap-3'>
+          <IconTile icon={SlidersHorizontal} />
+          <div>
+            <h2 className='text-lg leading-snug font-semibold'>Your values</h2>
+            <p className='text-muted-foreground text-sm'>
+              {activeCount} {activeCount === 1 ? 'variable' : 'variables'}
+              {hasCustomizations && ', customized'}
+            </p>
+          </div>
         </div>
-
-        <div className="flex items-center gap-1.5">
+        <div className='flex items-center gap-1'>
           {hasCustomizations && (
-            <button
-              type="button"
+            <Button
+              variant='ghost'
+              size='sm'
               onClick={resetVariables}
-              title="Reset parameters to article defaults"
-              className="inline-flex items-center gap-1 border border-border bg-background px-2 py-0.5 font-mono text-3xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+              title='Reset values to the article defaults'
             >
-              <RefreshCw className="size-2.5" />
-              <span>Reset</span>
-            </button>
+              <RefreshCw />
+              Reset
+            </Button>
           )}
-
-          <button
-            type="button"
+          <Button
+            variant='ghost'
+            size='icon'
             onClick={() => setIsExpanded((prev) => !prev)}
-            aria-label={isExpanded ? 'Collapse parameters' : 'Expand parameters'}
-            className="border border-border bg-background p-1 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+            aria-expanded={isExpanded}
+            aria-label={isExpanded ? 'Collapse values' : 'Expand values'}
           >
-            {isExpanded ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
-          </button>
+            {isExpanded ? <ChevronUp /> : <ChevronDown />}
+          </Button>
         </div>
       </div>
 
-      {/* Expanded Content Area */}
       {isExpanded && (
-        <div className="space-y-3 p-3.5 sm:p-4">
-          <p className="font-mono text-2xs leading-relaxed text-muted-foreground">
-            Type your custom values below. All terminal commands, Kubernetes manifests, and
-            configurations on this page will automatically update before you copy them.
+        <div className='border-border space-y-4 border-t p-4 sm:p-5'>
+          <p className='text-muted-foreground'>
+            Type your own values below. Every command, manifest and config on this page updates
+            before you copy it.
           </p>
 
-          {/* Variables Grid */}
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div className='grid gap-3 sm:grid-cols-2'>
             {Object.entries(variables).map(([key, val]) => {
               const isModified = val !== defaults[key]
 
               return (
-                <div
-                  key={key}
-                  className={cn(
-                    'flex items-center border bg-background font-mono text-xs transition-colors',
-                    isModified ? 'border-foreground ring-1 ring-foreground/20' : 'border-border'
-                  )}
-                >
-                  {/* Label / Key */}
-                  <span className="flex shrink-0 items-center gap-1 border-r border-border bg-muted/30 px-2 py-1.5 text-2xs font-medium text-foreground">
+                <div key={key}>
+                  <label htmlFor={`runbook-${key}`} className='mb-1 block font-mono text-sm'>
                     ${key}
-                  </span>
-
-                  {/* Editable Value */}
-                  <input
-                    type="text"
-                    value={val}
-                    onChange={(e) => setVariable(key, e.target.value)}
-                    placeholder={defaults[key] ?? 'value...'}
-                    className="w-full min-w-0 bg-transparent px-2 py-1.5 font-mono text-2xs text-foreground placeholder:text-muted-foreground/40 focus:outline-none"
-                  />
-
-                  {/* Remove custom param if user-added */}
-                  {customKeys.includes(key) && (
-                    <button
-                      type="button"
-                      onClick={() => removeVariable(key)}
-                      title="Remove parameter"
-                      aria-label={`Remove parameter ${key}`}
-                      className="cursor-pointer px-1.5 text-muted-foreground hover:text-foreground"
-                    >
-                      <X className="size-3" />
-                    </button>
-                  )}
+                  </label>
+                  <div className='relative'>
+                    <Input
+                      id={`runbook-${key}`}
+                      type='text'
+                      value={val}
+                      onChange={(e) => setVariable(key, e.target.value)}
+                      placeholder={defaults[key] ?? 'value'}
+                      className={cn(
+                        'font-mono',
+                        isModified && 'border-primary',
+                        customKeys.includes(key) && 'pr-11'
+                      )}
+                    />
+                    {customKeys.includes(key) && (
+                      <button
+                        type='button'
+                        onClick={() => removeVariable(key)}
+                        title='Remove value'
+                        aria-label={`Remove ${key}`}
+                        className='text-muted-foreground hover:text-foreground absolute top-0 right-0 flex size-11 cursor-pointer items-center justify-center'
+                      >
+                        <X className='size-4' />
+                      </button>
+                    )}
+                  </div>
                 </div>
               )
             })}
           </div>
 
-          {/* Add Custom Variable Form */}
           {isAddingNew ? (
-            <form
-              onSubmit={handleAddNewSubmit}
-              className="flex flex-wrap items-center gap-2 border border-dashed border-border bg-background/50 p-2 font-mono text-xs"
-            >
-              <div className="flex items-center gap-1">
-                <span className="text-muted-foreground">$</span>
-                <input
-                  type="text"
-                  value={newKey}
-                  onChange={(e) => setNewKey(e.target.value)}
-                  placeholder="PARAM_NAME"
-                  className="w-32 border border-border bg-background px-2 py-1 font-mono text-2xs uppercase text-foreground placeholder:normal-case placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none"
-                />
-              </div>
-              <span className="text-muted-foreground">=</span>
-              <input
-                type="text"
+            <form onSubmit={handleAddNewSubmit} className='flex flex-col gap-2 sm:flex-row'>
+              <Input
+                type='text'
+                value={newKey}
+                onChange={(e) => setNewKey(e.target.value)}
+                placeholder='NAME'
+                aria-label='Variable name'
+                className='font-mono'
+              />
+              <Input
+                type='text'
                 value={newVal}
                 onChange={(e) => setNewVal(e.target.value)}
-                placeholder="custom-value"
-                className="w-40 border border-border bg-background px-2 py-1 font-mono text-2xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none"
+                placeholder='value'
+                aria-label='Variable value'
+                className='font-mono'
               />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1 border border-foreground bg-foreground px-2 py-1 font-mono text-3xs text-background transition-colors hover:bg-foreground/90"
-              >
-                <CornerDownLeft className="size-3" />
-                <span>Inject</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsAddingNew(false)}
-                className="border border-border bg-background px-2 py-1 font-mono text-3xs text-muted-foreground hover:text-foreground"
-              >
+              <Button type='submit'>Add</Button>
+              <Button variant='ghost' onClick={() => setIsAddingNew(false)}>
                 Cancel
-              </button>
+              </Button>
             </form>
           ) : (
-            <div className="flex items-center justify-between pt-1 font-mono text-3xs text-muted-foreground">
-              <button
-                type="button"
-                onClick={() => setIsAddingNew(true)}
-                className="inline-flex items-center gap-1 border border-dashed border-border px-2 py-0.5 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
-              >
-                <Plus className="size-2.5" />
-                <span>Add custom variable</span>
-              </button>
-              <span className="hidden sm:inline opacity-70">
-                Variables auto-inject into all code blocks & copy buttons
-              </span>
-            </div>
+            <Button variant='outline' size='sm' onClick={() => setIsAddingNew(true)}>
+              <Plus />
+              Add a variable
+            </Button>
           )}
         </div>
       )}
-    </div>
+    </Frame>
   )
 }
 

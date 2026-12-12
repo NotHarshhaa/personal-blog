@@ -150,7 +150,7 @@ export const Toolbar = ({ editor, onMetadataExtracted }: ToolbarProps) => {
 
       <ToolbarDivider />
 
-      {/* Markdown Import/Export, Mathematics & Architecture Blueprints */}
+      {/* Markdown Import/Export, Mathematics & diagrams */}
       <div className='flex items-center gap-0.5'>
         <MarkdownDialog editor={editor} onMetadataExtracted={onMetadataExtracted} />
         <MathDialog editor={editor} />

@@ -1,12 +1,19 @@
 'use client'
 
-import { ExternalLink, GitCommit } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 
-import { Frame, StripHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { Section } from '@/components/section'
 import { useGithubHeatmap } from '@/hooks/use-github-heatmap'
 import { cn } from '@/utils'
 
-const HEAT_OPACITY = [0.1, 0.3, 0.52, 0.76, 1]
+const LEVEL_CLASSES = [
+  'bg-muted',
+  'bg-primary/25',
+  'bg-primary/50',
+  'bg-primary/75',
+  'bg-primary'
+] as const
 const MONTH_NAMES = [
   'Jan',
   'Feb',
@@ -37,84 +44,58 @@ export const GithubActivity = ({ username = 'NotHarshhaa', className }: GithubAc
   )
 
   return (
-    <Frame aria-label='GitHub commit activity' className={cn('w-full', className)}>
-      <StripHeader
-        left={
-          <>
-            <GitCommit className='text-foreground size-3' aria-hidden />
-            <span className='text-foreground font-semibold'>Open source // GitHub activity</span>
-          </>
-        }
-        right={
-          <a
-            href={`https://github.com/${username}`}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='hover:text-foreground inline-flex items-center gap-1.5 transition-colors'
-          >
-            <span>@{username}</span>
-            <ExternalLink className='size-3' aria-hidden />
-          </a>
-        }
-      />
-
-      <div className='p-4 sm:p-5'>
+    <Section
+      id='github'
+      title='GitHub activity'
+      description={
+        heatmap.live
+          ? `${heatmap.total.toLocaleString()} contributions in the last year`
+          : 'Contributions in the last year'
+      }
+      action={
+        <a
+          href={`https://github.com/${username}`}
+          target='_blank'
+          rel='noopener noreferrer'
+          className='text-primary inline-flex min-h-8 items-center gap-1.5 font-medium hover:underline'
+        >
+          @{username}
+          <ExternalLink className='size-4' aria-hidden />
+        </a>
+      }
+      className={className}
+    >
+      <Frame className='p-4 sm:p-5'>
         <div className='overflow-x-auto pb-2'>
-          <div className='min-w-[680px]'>
-            {/* Month labels at the top */}
-            <div className='text-muted-foreground/75 mb-2 flex justify-between pr-4 font-mono text-3xs tracking-wider uppercase'>
+          <div className='min-w-[760px]'>
+            <div className='text-muted-foreground mb-2 flex justify-between pr-4 text-sm'>
               {monthLabels.map((m, i) => (
                 <span key={`${m}-${i}`}>{m}</span>
               ))}
             </div>
-
-            {/* Heatmap Grid */}
-            <div className='grid grid-flow-col grid-rows-7 gap-[3.5px]'>
-              {heatmap.cells.map((level, i) =>
-                level === null ? (
-                  <span key={i} className='size-[10px]' />
-                ) : (
-                  <span
-                    key={i}
-                    className='border-border/40 bg-foreground size-[10px] cursor-pointer border transition-transform duration-150 hover:z-10 hover:scale-125'
-                    style={{ opacity: HEAT_OPACITY[level] }}
-                    title={`Activity level: ${level}`}
-                  />
-                )
-              )}
-            </div>
-
-            {/* Info and stats at the bottom */}
-            <div className='border-border/60 text-muted-foreground mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 font-mono text-2xs'>
-              <span className='flex items-center gap-2'>
-                <GitCommit className='text-foreground size-3.5' />
-                <span>
-                  {heatmap.live
-                    ? `${heatmap.total.toLocaleString()} contributions in the last year`
-                    : '650+ contributions in the last year'}
-                </span>
-                <span className='text-muted-foreground text-3xs'>
-                  {heatmap.live ? '[LIVE SYNC]' : '[TELEMETRY CACHE]'}
-                </span>
-              </span>
-
-              {/* Legend */}
-              <div className='flex items-center gap-1.5 text-3xs uppercase'>
-                <span>Less</span>
-                {HEAT_OPACITY.map((opacity, idx) => (
-                  <span
-                    key={idx}
-                    className='border-border/50 bg-foreground size-[9px] border'
-                    style={{ opacity }}
-                  />
-                ))}
-                <span>More</span>
-              </div>
+            <div className='grid grid-flow-col grid-rows-7 gap-1'>
+              {heatmap.cells.map((level, i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    'aspect-square min-w-2.5 rounded-[3px]',
+                    level !== null && LEVEL_CLASSES[level]
+                  )}
+                  title={level === null ? undefined : `Activity level ${level} of 4`}
+                />
+              ))}
             </div>
           </div>
         </div>
-      </div>
-    </Frame>
+        <div className='text-muted-foreground mt-3 flex items-center justify-end gap-1.5 text-sm'>
+          <span>Less</span>
+          {LEVEL_CLASSES.map((levelClass) => (
+            <span key={levelClass} className={cn('size-3 rounded-[3px]', levelClass)} />
+          ))}
+          <span>More</span>
+        </div>
+      </Frame>
+    </Section>
   )
 }
 

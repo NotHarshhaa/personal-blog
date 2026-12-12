@@ -83,7 +83,7 @@ export const DiagramDialog = ({ editor }: DiagramDialogProps) => {
     <Dialog open={isOpen} onOpenChange={handleOpen}>
       <DialogTrigger asChild>
         <ToolbarButton
-          tooltip='Insert Architecture Blueprint (Mermaid)'
+          tooltip='Insert diagram (Mermaid)'
           shortcut='$$mermaid'
           icon={<LayersIcon className='size-4' />}
         />
@@ -92,7 +92,7 @@ export const DiagramDialog = ({ editor }: DiagramDialogProps) => {
         <DialogHeader>
           <DialogTitle className='flex items-center gap-2'>
             <LayersIcon className='size-5' />
-            <span>Insert Architecture Blueprint</span>
+            <span>Insert diagram</span>
           </DialogTitle>
           <DialogDescription>
             Create monochromatic 0px-radius SVG system topologies with pan & zoom controls.
@@ -114,7 +114,7 @@ export const DiagramDialog = ({ editor }: DiagramDialogProps) => {
                     setCode(item.code)
                     setCaption(item.caption)
                   }}
-                  className='border-border bg-muted/40 hover:bg-muted hover:border-foreground/50 text-foreground cursor-pointer border px-2.5 py-1 font-mono text-xs transition-colors'
+                  className='border-border bg-muted/40 hover:bg-muted hover:border-primary text-foreground cursor-pointer rounded-xl border px-2.5 py-1 font-mono text-xs transition-colors'
                 >
                   +{item.name}
                 </button>
@@ -133,11 +133,11 @@ export const DiagramDialog = ({ editor }: DiagramDialogProps) => {
               onChange={(e) => setCode(e.target.value)}
               placeholder='flowchart LR&#10;    A[Gateway] --> B[Service]'
               rows={8}
-              className='w-full min-w-0 font-mono text-xs'
+              className='w-full min-w-0 font-mono text-sm'
             />
           </div>
 
-          {/* Blueprint Caption */}
+          {/* Caption */}
           <div className='w-full min-w-0 space-y-1.5'>
             <Label htmlFor='diagram-caption' className='text-xs font-medium'>
               Figure Caption / Title (Optional)
@@ -147,7 +147,7 @@ export const DiagramDialog = ({ editor }: DiagramDialogProps) => {
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               placeholder='e.g. Multi-Tenant EKS Cluster Topology'
-              className='w-full min-w-0 font-mono text-xs'
+              className='w-full min-w-0 font-mono text-sm'
             />
           </div>
         </div>
@@ -158,7 +158,7 @@ export const DiagramDialog = ({ editor }: DiagramDialogProps) => {
           </Button>
           <Button type='button' onClick={handleInsert} disabled={!code.trim()} className='gap-1.5'>
             <CheckIcon className='size-4' />
-            <span>Insert Blueprint</span>
+            <span>Insert</span>
           </Button>
         </DialogFooter>
       </DialogContent>

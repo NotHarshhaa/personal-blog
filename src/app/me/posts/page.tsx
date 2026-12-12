@@ -10,7 +10,7 @@ import { getPostsLikedByUserId } from '@/queries/get-posts-liked-by-user-id'
 import PostsClient from './page.client'
 
 export const metadata: Metadata = {
-  title: 'Content Library'
+  title: 'Your posts'
 }
 
 const PostsPage = async () => {
@@ -36,11 +36,9 @@ const PostsPage = async () => {
   }))
 
   return (
-    <div className="relative z-10 w-full space-y-6 sm:space-y-8">
-      <Suspense fallback={null}>
-        <PostsClient posts={postsWithDates} user={formattedUser} />
-      </Suspense>
-    </div>
+    <Suspense fallback={null}>
+      <PostsClient posts={postsWithDates} user={formattedUser} />
+    </Suspense>
   )
 }
 

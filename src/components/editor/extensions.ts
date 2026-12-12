@@ -112,7 +112,7 @@ export const extensions: AnyExtension[] = [
   // Mathematics (KaTeX / LaTeX)
   MathExtension,
 
-  // Architecture Blueprints & Topologies (Mermaid)
+  // Diagrams (Mermaid)
   DiagramExtension,
 
   // Text Styling & Typography
@@ -222,7 +222,7 @@ export const extensions: AnyExtension[] = [
     defaultLanguage: 'plaintext',
     HTMLAttributes: {
       class:
-        'not-prose code-block-blueprint relative my-6 w-full border border-border bg-card font-mono text-13'
+        'not-prose code-block-editing relative my-6 w-full rounded-2xl border border-border bg-card font-mono text-sm'
     },
     languageClassPrefix: 'language-'
   }),

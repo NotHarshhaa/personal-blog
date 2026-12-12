@@ -6,8 +6,10 @@ import { useSearchParams } from 'next/navigation'
 import { Suspense, useState } from 'react'
 
 import { subscribeNewsletterAction } from '@/actions/subscribe-newsletter-action'
-import { CornerBrackets, Frame, FrameBody, FrameHeader } from '@/components/frame'
+import { Frame } from '@/components/frame'
+import { IconTile } from '@/components/section'
 import { Button, toast } from '@/components/ui'
+import { cn } from '@/utils'
 
 function UnsubscribedContent() {
   const searchParams = useSearchParams()
@@ -43,82 +45,45 @@ function UnsubscribedContent() {
       return `You are once again subscribed with ${email}.`
     }
     if (email) {
-      return `${email} has been safely removed from our automated dispatch list.`
+      return `${email} has been removed from the newsletter.`
     }
-    return 'Your email address has been safely removed from our dispatch list.'
+    return 'Your email address has been removed from the newsletter.'
   }
 
-  let headingText = 'Unsubscribe Confirmed'
+  let headingText = 'You are unsubscribed'
   if (isInvalidToken) {
-    headingText = 'Invalid Unsubscribe Link'
+    headingText = 'This link does not work'
   } else if (resubscribed) {
-    headingText = 'Subscription Reactivated'
+    headingText = 'You are subscribed again'
   }
 
   return (
-    <div className="mx-auto max-w-xl space-y-6 py-12">
-      <Frame>
-        <CornerBrackets />
-        <FrameHeader label="DISPATCH PROTOCOL // STATUS">
-          <span className="font-mono text-3xs text-muted-foreground uppercase">
-            STATUS: {isInvalidToken ? '403 INVALID' : '200 OK'}
-          </span>
-        </FrameHeader>
-        <FrameBody className="space-y-4 text-center">
-          <div className="mx-auto flex size-12 items-center justify-center border border-border bg-muted/30">
-            {resubscribed ? (
-              <CheckCircle2Icon className="size-6 text-foreground" />
-            ) : (
-              <MailXIcon className="size-6 text-muted-foreground" />
-            )}
-          </div>
+    <Frame className='mx-auto max-w-xl px-6 py-10 text-center'>
+      <IconTile
+        icon={resubscribed ? CheckCircle2Icon : MailXIcon}
+        className={cn('mx-auto', !resubscribed && 'bg-muted text-muted-foreground')}
+      />
+      <h1 className='mt-5 text-2xl font-semibold sm:text-3xl'>{headingText}</h1>
+      <p className='text-muted-foreground mt-2 break-words'>{getConfirmationMessage()}</p>
 
-          <div className="space-y-1">
-            <h1 className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-              {headingText}
-            </h1>
-            <p className="font-mono text-xs text-muted-foreground">
-              {getConfirmationMessage()}
-            </p>
-          </div>
-
-          <div className="border-t border-border/80 pt-4">
-            {resubscribed ? (
-              <Button asChild variant="default" corners>
-                <Link href="/">Return to Homepage ↘</Link>
-              </Button>
-            ) : (
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                {email && !isInvalidToken && (
-                  <Button
-                    variant="outline"
-                    corners
-                    onClick={handleResubscribe}
-                    disabled={loading}
-                  >
-                    {loading ? 'Reactivating...' : 'Did this by mistake? Resubscribe'}
-                  </Button>
-                )}
-                <Button asChild variant="ghost">
-                  <Link href="/">Back to Blog ↗</Link>
-                </Button>
-              </div>
-            )}
-          </div>
-        </FrameBody>
-      </Frame>
-    </div>
+      <div className='mt-6 flex flex-wrap justify-center gap-2'>
+        {email && !isInvalidToken && !resubscribed && (
+          <Button variant='outline' onClick={handleResubscribe} disabled={loading}>
+            {loading ? 'Resubscribing...' : 'Resubscribe'}
+          </Button>
+        )}
+        <Button asChild variant={resubscribed ? 'default' : 'ghost'}>
+          <Link href='/'>Back to the blog</Link>
+        </Button>
+      </div>
+    </Frame>
   )
 }
 
 export default function UnsubscribedPage() {
   return (
     <Suspense
-      fallback={
-        <div className="p-8 text-center font-mono text-xs text-muted-foreground">
-          CALIBRATING STATUS...
-        </div>
-      }
+      fallback={<p className='text-muted-foreground p-8 text-center'>Checking your link...</p>}
     >
       <UnsubscribedContent />
     </Suspense>

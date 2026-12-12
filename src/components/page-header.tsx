@@ -1,28 +1,20 @@
-import { Frame, FrameBody, StripHeader } from '@/components/frame'
+import type { ReactNode } from 'react'
+
+import { cn } from '@/lib/utils'
 
 type PageHeaderProps = {
   title: string
-  description?: string
-} & React.ComponentProps<'div'>
-
-const PageHeader = (props: PageHeaderProps) => {
-  const { title, description, className, ...rest } = props
-
-  return (
-    <Frame className={className} {...rest}>
-      <StripHeader
-        left={<span className='text-foreground font-semibold'>Section // Overview</span>}
-      />
-      <FrameBody className='space-y-2'>
-        <h1 className='text-2xl font-semibold tracking-tight sm:text-3xl'>{title}</h1>
-        {description && (
-          <p className='text-muted-foreground max-w-2xl text-sm leading-relaxed sm:text-base'>
-            {description}
-          </p>
-        )}
-      </FrameBody>
-    </Frame>
-  )
+  description?: ReactNode
+  className?: string
+  children?: ReactNode
 }
+
+const PageHeader = ({ title, description, className, children }: PageHeaderProps) => (
+  <header className={cn('mb-8 max-w-3xl sm:mb-10', className)}>
+    <h1 className='text-3xl leading-tight font-semibold sm:text-4xl'>{title}</h1>
+    {description != null && <p className='text-muted-foreground mt-3 text-lg'>{description}</p>}
+    {children != null && <div className='mt-5'>{children}</div>}
+  </header>
+)
 
 export default PageHeader

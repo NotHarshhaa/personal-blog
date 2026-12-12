@@ -32,7 +32,7 @@ const DropdownMenuContent = (props: DropdownMenuContentProps) => {
         data-slot='dropdown-menu-content'
         sideOffset={sideOffset}
         className={cn(
-          'bg-popover text-popover-foreground border-border z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto border p-1 shadow-lg',
+          'bg-popover text-popover-foreground border-border z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-2xl border p-1.5 shadow-lg',
           'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
           'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
           'data-[side=top]:slide-in-from-bottom-2',
@@ -67,13 +67,11 @@ const DropdownMenuItem = (props: DropdownMenuItemProps) => {
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        'relative flex cursor-pointer items-center gap-2 px-2 py-1.5 text-sm outline-hidden select-none',
-        // Blueprint indicator bar on the highlighted item's left edge
-        'before:bg-foreground before:absolute before:top-1/2 before:left-0 before:h-3.5 before:w-0.5 before:-translate-y-1/2 before:opacity-0 before:transition-opacity',
-        'data-[highlighted]:bg-muted data-[highlighted]:text-foreground data-[highlighted]:before:opacity-100',
+        'relative flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm outline-hidden select-none',
+        'data-[highlighted]:bg-muted data-[highlighted]:text-foreground',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         'data-[inset]:pl-8',
-        'data-[variant=destructive]:text-destructive data-[variant=destructive]:data-[highlighted]:bg-destructive/10 data-[variant=destructive]:data-[highlighted]:text-destructive data-[variant=destructive]:data-[highlighted]:before:bg-destructive data-[variant=destructive]:*:[svg]:!text-destructive',
+        'data-[variant=destructive]:text-destructive data-[variant=destructive]:data-[highlighted]:bg-destructive/10 data-[variant=destructive]:data-[highlighted]:text-destructive data-[variant=destructive]:*:[svg]:!text-destructive',
         '[&_svg]:pointer-events-none [&_svg]:shrink-0',
         "[&_svg:not([class*='text-'])]:text-muted-foreground",
         "[&_svg:not([class*='size-'])]:size-4",
@@ -93,7 +91,7 @@ const DropdownMenuCheckboxItem = (props: DropdownMenuCheckboxItemProps) => {
     <DropdownMenuPrimitive.CheckboxItem
       data-slot='dropdown-menu-checkbox-item'
       className={cn(
-        'relative flex cursor-pointer items-center gap-2 py-1.5 pr-2 pl-8 text-sm outline-hidden select-none',
+        'relative flex cursor-pointer items-center gap-2 rounded-lg py-2 pr-2.5 pl-8 text-sm outline-hidden select-none',
         'data-[highlighted]:bg-muted data-[highlighted]:text-foreground',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -128,7 +126,7 @@ const DropdownMenuRadioItem = (props: DropdownMenuRadioItemProps) => {
     <DropdownMenuPrimitive.RadioItem
       data-slot='dropdown-menu-radio-item'
       className={cn(
-        'relative flex cursor-pointer items-center gap-2 py-1.5 pr-2 pl-8 text-sm outline-hidden select-none',
+        'relative flex cursor-pointer items-center gap-2 rounded-lg py-2 pr-2.5 pl-8 text-sm outline-hidden select-none',
         'data-[highlighted]:bg-muted data-[highlighted]:text-foreground',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -187,7 +185,7 @@ const DropdownMenuShortcut = (props: DropdownMenuShortcutProps) => {
     <kbd
       data-slot='dropdown-menu-shortcut'
       className={cn(
-        'text-muted-foreground border-border bg-muted ml-auto border px-1.5 py-0.5 font-mono text-3xs font-semibold tracking-widest',
+        'text-muted-foreground border-border bg-muted ml-auto rounded-md border px-1.5 py-0.5 text-xs font-semibold',
         className
       )}
       {...rest}
@@ -213,7 +211,7 @@ const DropdownMenuSubTrigger = (props: DropdownMenuSubTriggerProps) => {
       data-slot='dropdown-menu-sub-trigger'
       data-inset={inset}
       className={cn(
-        'flex cursor-pointer items-center gap-2 px-2 py-1.5 text-sm outline-hidden select-none',
+        'flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm outline-hidden select-none',
         'data-[highlighted]:bg-muted data-[highlighted]:text-foreground',
         'data-[inset]:pl-8',
         'data-[state=open]:bg-muted data-[state=open]:text-foreground',
@@ -239,7 +237,7 @@ const DropdownMenuSubContent = (props: DropdownMenuSubContentProps) => {
     <DropdownMenuPrimitive.SubContent
       data-slot='dropdown-menu-sub-content'
       className={cn(
-        'bg-popover text-popover-foreground border-border z-50 min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden border p-1 shadow-lg',
+        'bg-popover text-popover-foreground border-border z-50 min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-2xl border p-1.5 shadow-lg',
         'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
         'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
         'data-[side=top]:slide-in-from-bottom-2',

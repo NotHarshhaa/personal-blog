@@ -57,7 +57,7 @@ const ScrollToTop = () => {
       onClick={scrollToTop}
       size='icon'
       variant='outline'
-      className='border-border bg-card fixed right-4 bottom-20 z-40 size-10 shadow-md sm:right-6 sm:bottom-14'
+      className='fixed right-4 bottom-4 z-30 size-11 rounded-full shadow-md sm:right-6 sm:bottom-6'
       aria-label={`Scroll to top (${Math.round(progress * 100)}% read)`}
       title={`${Math.round(progress * 100)}% read`}
     >
@@ -72,7 +72,7 @@ const ScrollToTop = () => {
           cy='20'
           r='18'
           fill='none'
-          stroke='var(--foreground)'
+          stroke='var(--primary)'
           strokeWidth='2'
           strokeLinecap='round'
           strokeDasharray={STROKE}

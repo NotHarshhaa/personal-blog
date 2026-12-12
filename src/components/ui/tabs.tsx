@@ -25,7 +25,7 @@ const TabsList = (props: TabsListProps) => {
     <TabsPrimitive.List
       data-slot='tabs-list'
       className={cn(
-        'border-border bg-muted/60 text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-none border p-[3px]',
+        'border-border bg-muted/60 text-muted-foreground inline-flex h-11 w-fit items-center justify-center rounded-xl border p-1',
         className
       )}
       {...rest}
@@ -42,7 +42,7 @@ const TabsTrigger = (props: TabsTriggerProps) => {
     <TabsPrimitive.Trigger
       data-slot='tabs-trigger'
       className={cn(
-        'text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-none border border-transparent px-2.5 py-1 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color]',
+        'text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-transparent px-3.5 py-1 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color]',
         'hover:text-foreground',
         'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring focus-visible:ring-[3px] focus-visible:outline-1',
         'disabled:pointer-events-none disabled:opacity-50',

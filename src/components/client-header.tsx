@@ -8,23 +8,23 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
+import { buttonVariants } from '@/components/ui'
 import { SITE_NAME } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 import { formatPostDate } from '@/utils/format-post-date'
 
 import CommandMenu from './command-menu'
-import { CornerBrackets } from './frame'
-import { HoverMark } from './hover-mark'
 import Menu from './menu'
 import NewPostButton from './new-post-button.lazy'
+import { iconButtonClass } from './section'
 import ThemeToggle from './theme-toggle'
 
 const NAV_ITEMS = [
   { href: '/', label: 'Posts', match: (p: string) => p === '/' || p.startsWith('/posts') },
-  { href: '/snippets', label: 'Vault', match: (p: string) => p.startsWith('/snippets') },
+  { href: '/snippets', label: 'Snippets', match: (p: string) => p.startsWith('/snippets') },
   { href: '/roadmaps', label: 'Roadmaps', match: (p: string) => p.startsWith('/roadmaps') },
   { href: '/bookmarks', label: 'Bookmarks', match: (p: string) => p.startsWith('/bookmarks') },
-  { href: '/newsletter', label: 'Dispatch', match: (p: string) => p.startsWith('/newsletter') }
+  { href: '/newsletter', label: 'Newsletter', match: (p: string) => p.startsWith('/newsletter') }
 ]
 
 type Props = {
@@ -46,9 +46,7 @@ type SearchPost = {
 }
 
 const ClientHeader = ({ user }: Props) => {
-  const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isCommandOpen, setIsCommandOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [results, setResults] = useState<SearchPost[]>([])
@@ -70,31 +68,6 @@ const ClientHeader = ({ user }: Props) => {
   const pathname = usePathname()
   const notificationsRef = useRef<HTMLDivElement>(null)
   const notificationButtonRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    let ticking = false
-    let lastScrolled = false
-
-    const updateScrolled = () => {
-      const next = globalThis.scrollY > 8
-      if (next !== lastScrolled) {
-        lastScrolled = next
-        setIsScrolled(next)
-      }
-      ticking = false
-    }
-
-    const handleScroll = () => {
-      if (!ticking) {
-        ticking = true
-        requestAnimationFrame(updateScrolled)
-      }
-    }
-
-    globalThis.addEventListener('scroll', handleScroll, { passive: true })
-    updateScrolled()
-    return () => globalThis.removeEventListener('scroll', handleScroll)
-  }, [])
 
   useEffect(() => {
     try {
@@ -132,12 +105,12 @@ const ClientHeader = ({ user }: Props) => {
   }, [])
 
   useEffect(() => {
-    if (!isSearchOpen && !isMobileMenuOpen) {
+    if (!isMobileMenuOpen) {
       setSearch('')
       setResults([])
       setShowDropdown(false)
     }
-  }, [isSearchOpen, isMobileMenuOpen])
+  }, [isMobileMenuOpen])
 
   useEffect(() => {
     setIsMobileMenuOpen(false)
@@ -148,22 +121,21 @@ const ClientHeader = ({ user }: Props) => {
     if (!isMobileMenuOpen) return
     document.body.style.overflow = 'hidden'
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
+      if (globalThis.innerWidth >= 1024) {
         setIsMobileMenuOpen(false)
       }
     }
-    window.addEventListener('resize', handleResize)
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false)
+    }
+    globalThis.addEventListener('resize', handleResize)
+    globalThis.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = ''
-      window.removeEventListener('resize', handleResize)
+      globalThis.removeEventListener('resize', handleResize)
+      globalThis.removeEventListener('keydown', handleKeyDown)
     }
   }, [isMobileMenuOpen])
-
-  useEffect(() => {
-    if (isSearchOpen || isMobileMenuOpen) {
-      requestAnimationFrame(() => searchRef.current?.focus())
-    }
-  }, [isSearchOpen, isMobileMenuOpen])
 
   useEffect(() => {
     const query = search.trim()
@@ -267,380 +239,278 @@ const ClientHeader = ({ user }: Props) => {
 
   const unread = notifications.filter((n) => !readIds.includes(n.id)).length
 
-  const notificationsList = (
-    <>
-      {notifications.length === 0 ? (
-        <p className='text-muted-foreground px-4 py-6 text-center font-mono text-xs'>
-          No notifications yet
-        </p>
-      ) : (
-        notifications.map((notif) => {
+  const notificationsList =
+    notifications.length === 0 ? (
+      <p className='text-muted-foreground px-4 py-8 text-center text-sm'>No notifications yet</p>
+    ) : (
+      <ul className='divide-border divide-y'>
+        {notifications.map((notif) => {
           const isRead = readIds.includes(notif.id)
           return (
-            <HoverMark
-              key={notif.id}
-              label='Open'
-              className={cn(
-                'border-border border-b transition-colors last:border-0',
-                !isRead && 'bg-muted/30'
-              )}
-            >
+            <li key={notif.id}>
               <button
                 type='button'
                 onClick={() => handleNotificationClick(notif.id, notif.postId)}
-                className='flex w-full cursor-pointer flex-col gap-1 px-4 py-3 text-left'
+                className='hover:bg-muted flex w-full cursor-pointer gap-3 px-4 py-3 text-left transition-colors focus-visible:-outline-offset-2'
               >
-                <div className='flex items-center justify-between gap-2'>
+                <span
+                  aria-hidden
+                  className={cn(
+                    'mt-1.5 size-2 shrink-0 rounded-full',
+                    isRead ? 'bg-transparent' : 'bg-primary'
+                  )}
+                />
+                <span className='min-w-0 flex-1'>
                   <span
                     className={cn(
-                      'line-clamp-1 text-xs font-semibold',
-                      isRead ? 'text-muted-foreground font-normal' : 'text-foreground'
+                      'line-clamp-2 text-sm',
+                      isRead ? 'text-muted-foreground' : 'font-medium'
                     )}
                   >
                     {notif.title}
                   </span>
-                  <span className='text-muted-foreground shrink-0 font-mono text-3xs'>
-                    {formatPostDate(notif.createdAt, { relative: true })}
+                  <span className='text-muted-foreground mt-0.5 line-clamp-2 text-sm'>
+                    {notif.description}
                   </span>
-                </div>
-                <span className='text-muted-foreground line-clamp-2 text-xs'>
-                  {notif.description}
+                  <span className='text-muted-foreground mt-1 block text-xs'>
+                    {formatPostDate(notif.createdAt, { relative: true })}
+                    {!isRead && <span className='sr-only'> (unread)</span>}
+                  </span>
                 </span>
               </button>
-            </HoverMark>
+            </li>
           )
-        })
-      )}
-    </>
-  )
+        })}
+      </ul>
+    )
 
   const notificationsPanel = (
-    <div className='border-border bg-card relative border shadow-xl'>
-      <CornerBrackets />
-      <div className='border-border bg-muted/40 flex items-center justify-between border-b px-3.5 py-2 font-mono'>
-        <div className='flex items-center gap-2'>
-          <span className='bg-success size-1.5 animate-pulse rounded-full' />
-          <h2 className='text-foreground text-2xs font-bold tracking-wider uppercase'>
-            {'// DISPATCHES'}
-          </h2>
-        </div>
+    <div className='border-border bg-popover overflow-hidden rounded-2xl border lg:shadow-lg'>
+      <div className='border-border flex min-h-12 items-center justify-between gap-3 border-b px-4 py-2'>
+        <h2 className='text-base font-semibold'>Notifications</h2>
         {unread > 0 ? (
-          <span className='border-border bg-foreground text-background border px-1.5 py-0.5 font-mono text-4xs font-bold tracking-wider'>
-            {unread} NEW
-          </span>
-        ) : (
-          <span className='text-muted-foreground font-mono text-3xs uppercase'>
-            ALL CAUGHT UP
-          </span>
-        )}
-      </div>
-      <div className='divide-border max-h-72 divide-y overflow-y-auto overscroll-contain'>
-        {notificationsList}
-      </div>
-      {notifications.length > 0 && (
-        <div className='border-border bg-muted/30 flex items-center justify-between border-t p-2 font-mono text-3xs'>
           <button
             type='button'
             onClick={handleClearAll}
-            className='border-border bg-background text-muted-foreground hover:border-foreground hover:bg-muted hover:text-foreground flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 transition-colors'
+            className='text-primary cursor-pointer text-sm font-medium hover:underline'
           >
-            <span>[MARK ALL AS READ]</span>
+            Mark all as read
           </button>
-          <span className='text-muted-foreground'>{notifications.length} TOTAL</span>
-        </div>
+        ) : (
+          <span className='text-muted-foreground text-sm'>All caught up</span>
+        )}
+      </div>
+      <div className='max-h-80 overflow-y-auto overscroll-contain'>{notificationsList}</div>
+      {notifications.length > 0 && (
+        <p className='border-border text-muted-foreground border-t px-4 py-2 text-sm'>
+          {notifications.length} total{unread > 0 && `, ${unread} new`}
+        </p>
       )}
     </div>
   )
 
   const handleSearchResultSelect = (postId: string) => {
-    setIsSearchOpen(false)
     setIsMobileMenuOpen(false)
     setShowDropdown(false)
     setSearch('')
     router.push(`/posts/${postId}`)
   }
 
-  const searchResults = (
-    <>
-      {loading && <p className='text-muted-foreground p-4 text-center text-sm'>Loading...</p>}
-      {!loading && results.length === 0 && (
-        <p className='text-muted-foreground p-4 text-center text-sm'>No results found.</p>
-      )}
-      {!loading &&
-        results.map((post) => (
-          <HoverMark
-            key={post.id}
-            label='Read article'
-            className='border-border border-b last:border-0'
-          >
-            <button
-              type='button'
-              className='block w-full px-4 py-3 text-left'
-              onClick={() => handleSearchResultSelect(post.id)}
-            >
-              <p className='text-sm font-medium'>{post.title}</p>
-              <p className='text-muted-foreground mt-0.5 line-clamp-2 text-xs'>
-                {post.description}
-              </p>
-            </button>
-          </HoverMark>
-        ))}
-    </>
-  )
-
   const searchField = (
     <div className='relative'>
-      <div className='border-border bg-background flex items-center gap-3 border px-3 py-2.5'>
-        <Search className='text-muted-foreground size-4 shrink-0' />
-        <input
-          ref={searchRef}
-          type='text'
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder='Search posts...'
-          aria-label='Search posts'
-          className='placeholder:text-muted-foreground w-full bg-transparent text-base outline-none sm:text-sm'
-          onFocus={() => search && setShowDropdown(true)}
-        />
-      </div>
+      <Search
+        aria-hidden
+        className='text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2'
+      />
+      <input
+        ref={searchRef}
+        type='text'
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder='Search posts'
+        aria-label='Search posts'
+        className='border-border bg-card placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-12 w-full rounded-full border pr-4 pl-11 text-base outline-none focus:ring-3'
+        onFocus={() => search && setShowDropdown(true)}
+      />
       {showDropdown && (
-        <div className='border-border bg-card absolute inset-x-0 z-50 mt-1 max-h-72 overflow-auto overscroll-contain border shadow-lg'>
-          {searchResults}
+        <div className='border-border bg-popover absolute inset-x-0 z-50 mt-2 max-h-80 overflow-auto overscroll-contain rounded-2xl border shadow-lg'>
+          {loading && (
+            <p className='text-muted-foreground p-4 text-center text-sm'>Searching posts...</p>
+          )}
+          {!loading && results.length === 0 && (
+            <p className='text-muted-foreground p-4 text-center text-sm'>No results found.</p>
+          )}
+          {!loading && results.length > 0 && (
+            <ul className='divide-border divide-y'>
+              {results.map((post) => (
+                <li key={post.id}>
+                  <button
+                    type='button'
+                    className='hover:bg-muted block w-full cursor-pointer px-4 py-3 text-left'
+                    // Runs before the outside-click handler closes the list
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onClick={() => handleSearchResultSelect(post.id)}
+                  >
+                    <span className='block font-medium'>{post.title}</span>
+                    <span className='text-muted-foreground mt-0.5 line-clamp-2 text-sm'>
+                      {post.description}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </div>
   )
 
+  const menuUser = user
+    ? {
+        ...user,
+        emailVerified: null,
+        createdAt: new Date(user.createdAt),
+        updatedAt: new Date(user.updatedAt)
+      }
+    : null
+  const isAdmin = user?.role === 'admin'
+
   return (
-    <header
-      className={cn(
-        'border-border bg-card/90 sticky top-0 z-40 w-full border-b backdrop-blur-md transition-[border-color,box-shadow] duration-150',
-        isScrolled && 'border-border-strong shadow-sm'
-      )}
-    >
-      <div className='mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8'>
-        {/* Left: Brand identity + system status */}
-        <div className='flex min-w-0 items-center gap-3'>
-          <Link href='/' className='group flex min-w-0 items-center gap-2.5'>
-            <Image
-              src='/logo.svg'
-              alt='Logo'
-              width={28}
-              height={28}
-              className='border-border bg-background size-7 shrink-0 border p-0.5 transition-transform duration-150 group-hover:scale-105'
-            />
-            <div className='flex min-w-0 items-baseline gap-2'>
-              <span className='font-heading text-foreground truncate text-sm font-bold tracking-tight sm:text-base'>
-                {SITE_NAME}
-              </span>
-              <span className='text-border hidden sm:inline lg:hidden xl:inline' aria-hidden>
-                /
-              </span>
-              <span className='text-muted-foreground hidden shrink-0 font-mono text-3xs tracking-[0.14em] uppercase sm:inline lg:hidden xl:inline'>
-                by Harshhaa
-              </span>
-            </div>
-          </Link>
+    <header className='border-border bg-background sticky top-0 z-40 w-full border-b'>
+      <div className='site-shell flex h-16 items-center justify-between gap-3'>
+        <Link
+          href='/'
+          className='font-heading flex min-w-0 items-center gap-2.5 font-semibold tracking-tight sm:text-lg'
+        >
+          <Image src='/logo.svg' alt='' width={28} height={28} className='size-7 shrink-0' />
+          <span className='truncate'>{SITE_NAME}</span>
+        </Link>
 
-          <div className='border-border bg-muted/50 hidden items-center gap-1.5 border px-2 py-0.5 font-mono text-4xs tracking-wider uppercase 2xl:flex'>
-            <span className='relative flex size-1.5'>
-              <span className='bg-success/60 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75' />
-              <span className='bg-success relative inline-flex size-1.5 rounded-full' />
-            </span>
-            <span className='text-foreground font-medium'>SYS:OK</span>
-          </div>
-        </div>
-
-        {/* Center: Architectural bottom-bar navigation rail */}
-        <nav className='hidden h-14 items-center gap-1 lg:flex' aria-label='Main Navigation'>
-          {NAV_ITEMS.map((item) => {
-            const isActive = item.match(pathname)
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'relative flex h-14 items-center px-3 font-mono text-2xs tracking-wider uppercase transition-colors duration-150',
-                  isActive
-                    ? 'text-foreground after:bg-signal font-semibold after:absolute after:inset-x-2 after:bottom-0 after:h-0.5'
-                    : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'
-                )}
-              >
-                {item.label}
-              </Link>
-            )
-          })}
+        <nav className='hidden shrink-0 lg:block' aria-label='Main'>
+          <ul className='flex items-center'>
+            {NAV_ITEMS.map((item) => {
+              const isActive = item.match(pathname)
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={cn(
+                      'inline-flex h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors',
+                      isActive
+                        ? 'bg-foreground text-background'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
         </nav>
 
-        {/* Right: Command search + utilities + session */}
-        <div className='flex shrink-0 items-center gap-1.5 sm:gap-2'>
+        <div className='flex shrink-0 items-center'>
           <button
             type='button'
             onClick={() => setIsCommandOpen(true)}
-            className='border-border bg-background/80 text-muted-foreground hover:border-border-strong hover:text-foreground hidden h-8 cursor-pointer items-center gap-2 border px-2.5 text-xs transition-colors lg:flex'
-            aria-label='Search articles and run commands (Cmd+K)'
-            title='Quick Search (⌘K)'
+            className={iconButtonClass}
+            aria-label='Search articles and run commands'
+            title='Search (Ctrl K)'
           >
-            <Search className='size-3.5' />
-            <span className='hidden font-mono text-xs xl:inline'>Search...</span>
-            <kbd className='border-border bg-muted text-foreground rounded-none border px-1.5 py-0.5 font-mono text-3xs font-semibold'>
-              ⌘K
-            </kbd>
+            <Search className='size-5' />
           </button>
 
-          <div className='hidden items-center gap-1.5 md:flex'>
-            <div className='relative'>
-              <button
-                ref={notificationButtonRef}
-                type='button'
-                onClick={() => setShowNotifications(!showNotifications)}
-                className={cn(
-                  'text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground relative flex size-8 cursor-pointer items-center justify-center border transition-colors',
-                  showNotifications
-                    ? 'border-border-strong bg-muted text-foreground'
-                    : 'border-border/70 bg-background/60'
-                )}
-                aria-label='Show notifications'
-              >
-                <Bell className='size-4' />
-                {unread > 0 && (
-                  <span className='bg-destructive absolute top-1.5 right-1.5 size-1.5 rounded-full' />
-                )}
-              </button>
-
-              {showNotifications && (
-                <div
-                  ref={notificationsRef}
-                  className='absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)]'
-                >
-                  {notificationsPanel}
-                </div>
+          <div className='relative hidden lg:block'>
+            <button
+              ref={notificationButtonRef}
+              type='button'
+              onClick={() => setShowNotifications(!showNotifications)}
+              className={cn(iconButtonClass, showNotifications && 'bg-muted text-foreground')}
+              aria-label={unread > 0 ? `Notifications, ${unread} new` : 'Notifications'}
+              aria-expanded={showNotifications}
+              title='Notifications'
+            >
+              <Bell className='size-5' />
+              {unread > 0 && (
+                <span className='bg-primary ring-background absolute top-2.5 right-2.5 size-2.5 rounded-full ring-2' />
               )}
-            </div>
+            </button>
 
-            {user?.role === 'admin' && <NewPostButton />}
-            <ThemeToggle variant='icon' />
+            {showNotifications && (
+              <div ref={notificationsRef} className='absolute right-0 z-50 mt-2 w-96'>
+                {notificationsPanel}
+              </div>
+            )}
           </div>
 
-          {user?.role === 'admin' && (
-            <div className='md:hidden'>
-              <NewPostButton compact />
-            </div>
-          )}
+          <ThemeToggle variant='icon' className='max-lg:hidden' />
 
-          <button
-            type='button'
-            onClick={() => setIsCommandOpen(true)}
-            className='border-border bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground flex size-8 cursor-pointer items-center justify-center border transition-colors lg:hidden'
-            aria-label='Open search command palette'
-          >
-            <Search className='size-4' />
-          </button>
+          {isAdmin && <NewPostButton compact />}
 
-          <Menu
-            user={
-              user
-                ? {
-                    ...user,
-                    emailVerified: null,
-                    createdAt: new Date(user.createdAt),
-                    updatedAt: new Date(user.updatedAt)
-                  }
-                : null
-            }
-          />
+          <div className={cn('ml-1.5', !user && 'max-sm:hidden')}>
+            <Menu user={menuUser} />
+          </div>
 
           <button
             type='button'
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className='border-border bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground flex size-8 items-center justify-center border transition-colors lg:hidden'
-            aria-label='Toggle menu'
+            className={cn(iconButtonClass, '-mr-2 lg:hidden')}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
+            aria-controls='mobile-menu'
           >
-            {isMobileMenuOpen ? <X className='size-4' /> : <MenuIcon className='size-4' />}
+            {isMobileMenuOpen ? <X className='size-5' /> : <MenuIcon className='size-5' />}
           </button>
         </div>
       </div>
 
-      {isSearchOpen && (
-        <div className='border-border hidden border-t md:block'>
-          <div className='relative mx-auto max-w-[90rem] px-4 py-3 sm:px-6 lg:px-8'>
-            {searchField}
-          </div>
-        </div>
-      )}
-
       {isMobileMenuOpen && (
-        <div className='border-border bg-card max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t lg:hidden'>
-          <div className='mx-auto max-w-[90rem] space-y-5 px-4 py-5 sm:px-6'>
-            <div>
-              <p className='text-muted-foreground mb-2 font-mono text-3xs font-semibold tracking-[0.18em] uppercase'>
-                Search
-              </p>
-              {searchField}
-            </div>
+        <div
+          id='mobile-menu'
+          className='bg-background absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain lg:hidden'
+        >
+          <div className='site-shell space-y-6 py-5'>
+            {searchField}
 
-            <div className='space-y-2'>
-              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-[0.18em] uppercase'>
-                Navigation
-              </p>
-              <div className='grid grid-cols-2 gap-2 font-mono text-xs'>
+            <nav aria-label='Mobile'>
+              <ul className='divide-border border-border bg-card divide-y overflow-hidden rounded-2xl border'>
                 {NAV_ITEMS.map((item) => {
                   const isActive = item.match(pathname)
                   return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(
-                        'hover-fill flex items-center justify-between border p-2.5 tracking-wider uppercase transition-colors',
-                        isActive
-                          ? 'border-foreground bg-foreground text-background font-semibold'
-                          : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground'
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      {isActive && <span className='bg-background size-1.5 rounded-full' />}
-                    </Link>
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={cn(
+                          'hover:bg-muted flex min-h-13 items-center px-4 text-lg font-medium focus-visible:-outline-offset-2',
+                          isActive && 'text-primary'
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
                   )
                 })}
-              </div>
-            </div>
+              </ul>
+            </nav>
 
-            <div className='space-y-2'>
-              <div className='flex items-center justify-between'>
-                <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-[0.18em] uppercase'>
-                  Notifications
-                </p>
-                {unread > 0 && (
-                  <span className='border-border bg-muted border px-2 py-0.5 font-mono text-3xs font-medium'>
-                    {unread} new
-                  </span>
-                )}
-              </div>
-              <div className='border-border bg-background border'>
-                <div className='max-h-48 overflow-y-auto overscroll-contain'>
-                  {notificationsList}
-                </div>
-                {notifications.length > 0 && (
-                  <div className='border-border border-t p-2'>
-                    <button
-                      type='button'
-                      onClick={handleClearAll}
-                      className='border-border text-muted-foreground hover:bg-muted hover:text-foreground w-full cursor-pointer border px-3 py-2 font-mono text-xs'
-                    >
-                      Clear all
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
+            {!user && (
+              <Link
+                href={`/login?redirect=${encodeURIComponent(pathname)}`}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={buttonVariants({ className: 'w-full sm:hidden' })}
+              >
+                Log in
+              </Link>
+            )}
 
-            <div className='space-y-2'>
-              <p className='text-muted-foreground font-mono text-3xs font-semibold tracking-[0.18em] uppercase'>
-                Theme
-              </p>
-              <ThemeToggle className='flex w-full [&>button]:flex-1' />
+            {notificationsPanel}
+
+            <div className='flex items-center justify-between gap-3'>
+              <span className='font-semibold'>Theme</span>
+              <ThemeToggle />
             </div>
           </div>
         </div>

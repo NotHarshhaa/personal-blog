@@ -13,10 +13,10 @@ const Textarea = (props: TextareaProps) => {
     <TextareaAutosize
       data-slot='textarea'
       className={cn(
-        'border-input bg-background text-foreground flex field-sizing-content min-h-16 w-full rounded-none border px-3 py-2 text-base shadow-2xs transition-[color,border-color,box-shadow] outline-none',
+        'border-input bg-background text-foreground flex field-sizing-content min-h-16 w-full rounded-xl border px-3.5 py-2.5 text-base transition-[color,border-color,box-shadow] outline-none',
         'md:text-sm',
         'placeholder:text-muted-foreground',
-        'focus-visible:border-foreground focus-visible:ring-ring/35 focus-visible:ring-2',
+        'focus-visible:border-primary focus-visible:ring-primary/20 focus-visible:ring-3',
         'aria-invalid:ring-destructive/25 aria-invalid:border-destructive',
         'disabled:cursor-not-allowed disabled:opacity-50',
         className

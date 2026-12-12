@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useAction } from 'next-safe-action/hooks'
 
 import { createPostAction } from '@/actions/create-post-action'
+import { iconButtonClass } from '@/components/section'
 import { Button, toast } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
@@ -33,21 +34,29 @@ const NewPostButton = ({ className, compact = false }: NewPostButtonProps) => {
     await action.executeAsync({ title: 'Untitled post' })
   }
 
+  if (compact) {
+    return (
+      <button
+        type='button'
+        className={cn(iconButtonClass, className)}
+        onClick={newPost}
+        disabled={action.isExecuting}
+        aria-label='Write new post'
+        title='Write new post'
+      >
+        {action.isExecuting ? (
+          <Loader2Icon className='size-5 animate-spin' />
+        ) : (
+          <PenSquareIcon className='size-5' />
+        )}
+      </button>
+    )
+  }
+
   return (
-    <Button
-      variant={compact ? 'ghost' : 'outline'}
-      corners={!compact}
-      className={cn(compact ? 'size-9 px-0' : 'py-1.5', className)}
-      onClick={newPost}
-      disabled={action.isExecuting}
-      aria-label={compact ? 'Write new post' : undefined}
-    >
-      {action.isExecuting ? (
-        <Loader2Icon className={cn('size-4 animate-spin', !compact && 'mr-2')} />
-      ) : (
-        <PenSquareIcon className={cn('size-4', !compact && 'mr-2')} />
-      )}
-      {!compact && 'Write'}
+    <Button className={className} onClick={newPost} disabled={action.isExecuting}>
+      {action.isExecuting ? <Loader2Icon className='animate-spin' /> : <PenSquareIcon />}
+      Write
     </Button>
   )
 }
