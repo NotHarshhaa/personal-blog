@@ -383,7 +383,7 @@ const ClientHeader = ({ user }: Props) => {
           className='font-heading flex min-w-0 items-center gap-2.5 font-semibold tracking-tight sm:text-lg'
         >
           <Image src='/logo.svg' alt='' width={28} height={28} className='size-7 shrink-0' />
-          <span className='truncate'>{SITE_NAME}</span>
+          <span className='line-clamp-2 leading-tight'>{SITE_NAME}</span>
         </Link>
 
         <nav className='hidden shrink-0 lg:block' aria-label='Main'>
@@ -444,7 +444,7 @@ const ClientHeader = ({ user }: Props) => {
             )}
           </div>
 
-          <ThemeToggle variant='icon' className='max-lg:hidden' />
+          <ThemeToggle variant='icon' />
 
           {isAdmin && <NewPostButton compact />}
 
@@ -506,12 +506,12 @@ const ClientHeader = ({ user }: Props) => {
               </Link>
             )}
 
-            {notificationsPanel}
-
             <div className='flex items-center justify-between gap-3'>
               <span className='font-semibold'>Theme</span>
               <ThemeToggle />
             </div>
+
+            {notificationsPanel}
           </div>
         </div>
       )}
