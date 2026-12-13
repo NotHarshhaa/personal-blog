@@ -416,7 +416,7 @@ const PostItem = ({ post, onSelect, showScore = false }: PostItemProps) => (
     onSelect={onSelect}
     className='group flex items-start gap-3 py-3'
   >
-    <div className='bg-primary/10 text-primary mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg'>
+    <div className='bg-tonal text-tonal-foreground mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg'>
       <FileTextIcon className='size-4' />
     </div>
     <div className='flex min-w-0 flex-1 flex-col gap-1'>

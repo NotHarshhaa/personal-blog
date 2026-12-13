@@ -26,7 +26,7 @@ const EmptyState = ({
   return (
     <Frame>
       <FrameBody className='flex flex-col items-center py-16 text-center'>
-        <span className='bg-primary/10 text-primary mb-4 flex size-14 items-center justify-center rounded-2xl'>
+        <span className='bg-tonal text-tonal-foreground mb-4 flex size-14 items-center justify-center rounded-2xl'>
           {icon ?? <FileText className='size-6' />}
         </span>
         <h3 className='text-lg font-semibold'>{title}</h3>

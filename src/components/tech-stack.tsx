@@ -3,7 +3,6 @@
 import { Cloud, Cpu, Layers, Sparkles, Terminal } from 'lucide-react'
 import { useState } from 'react'
 
-import { Frame } from '@/components/frame'
 import { pillClass, pillRowClass, Section, tagClass } from '@/components/section'
 import { cn } from '@/utils'
 
@@ -164,7 +163,7 @@ const CATEGORY_ICONS: Record<Category, React.ComponentType<{ className?: string 
 }
 
 const PROFICIENCY_CLASS: Record<TechItem['proficiency'], string> = {
-  Production: 'bg-primary/10 text-primary'
+  Production: 'bg-tonal text-tonal-foreground'
 }
 
 export const TechStack = ({ className }: { className?: string }) => {
@@ -205,12 +204,11 @@ export const TechStack = ({ className }: { className?: string }) => {
         })}
       </div>
 
-      <Frame className='mt-4 overflow-hidden'>
-        <ul className='-mr-px -mb-px grid sm:grid-cols-2 lg:grid-cols-3'>
+        <ul className='group-list mt-4 sm:grid-cols-2 lg:grid-cols-3'>
           {filteredItems.map((tech) => (
             <li
               key={tech.name}
-              className='border-border flex items-center justify-between gap-3 border-r border-b px-4 py-3'
+              className='flex items-center justify-between gap-3 px-5 py-3.5'
             >
               <span className='min-w-0'>
                 <span className='block font-medium'>{tech.name}</span>
@@ -222,7 +220,6 @@ export const TechStack = ({ className }: { className?: string }) => {
             </li>
           ))}
         </ul>
-      </Frame>
     </Section>
   )
 }

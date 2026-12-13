@@ -30,7 +30,7 @@ const ErrorState = ({
     >
       <span
         aria-hidden
-        className='bg-primary/10 text-primary flex size-14 items-center justify-center rounded-2xl'
+        className='bg-tonal text-tonal-foreground flex size-14 items-center justify-center rounded-2xl'
       >
         <Icon className='size-7' />
       </span>

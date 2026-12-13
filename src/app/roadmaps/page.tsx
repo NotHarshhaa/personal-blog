@@ -172,7 +172,7 @@ const RoadmapsPage = async () => {
             description={track.description}
             action={
               <span className='text-muted-foreground flex flex-wrap items-center gap-2'>
-                <span className={cn(tagClass, 'bg-primary/10 text-primary')}>
+                <span className={cn(tagClass, 'bg-tonal text-tonal-foreground')}>
                   {track.difficulty}
                 </span>
                 {track.posts.length} {track.posts.length === 1 ? 'article' : 'articles'}
@@ -189,7 +189,7 @@ const RoadmapsPage = async () => {
                     >
                       <span
                         aria-hidden
-                        className='bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl font-semibold tabular-nums'
+                        className='bg-tonal text-tonal-foreground flex size-10 shrink-0 items-center justify-center rounded-xl font-semibold tabular-nums'
                       >
                         {stepIdx + 1}
                       </span>

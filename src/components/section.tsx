@@ -18,7 +18,7 @@ export const Section = ({ id, title, description, action, className, children }:
     aria-labelledby={`${id}-title`}
     className={cn('min-w-0 scroll-mt-24', className)}
   >
-    <div className='mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2'>
+    <div className='mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 px-2'>
       <div>
         <h2 id={`${id}-title`} className='text-3xl leading-tight font-semibold sm:text-4xl'>
           {title}
@@ -42,7 +42,7 @@ export const IconTile = ({ icon: Icon, className }: IconTileProps) => (
   <span
     aria-hidden
     className={cn(
-      'bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl',
+      'bg-tonal text-tonal-foreground flex size-11 shrink-0 items-center justify-center rounded-full',
       className
     )}
   >
@@ -53,10 +53,11 @@ export const IconTile = ({ icon: Icon, className }: IconTileProps) => (
 /** Filter pill styling, shared by every row of filters. */
 export const pillClass = (active: boolean) =>
   cn(
-    'inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors',
+    'inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 px-4 text-sm font-medium whitespace-nowrap transition-[background-color,border-radius] duration-200',
+    // Selecting a filter also rounds it off, as Material's button groups do
     active
-      ? 'bg-primary text-primary-foreground border-transparent'
-      : 'bg-muted text-foreground hover:bg-border border-transparent'
+      ? 'bg-primary text-primary-foreground rounded-[1.25rem]'
+      : 'bg-tonal text-tonal-foreground hover:bg-tonal/70 rounded-xl'
   )
 
 /** Scrolls sideways on phones and wraps from the `sm` breakpoint up. */

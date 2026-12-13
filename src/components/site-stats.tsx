@@ -18,14 +18,14 @@ const SiteStats = async () => {
 
   return (
     <section aria-labelledby='stats-title'>
-      <h2 id='stats-title' className='mb-4 text-2xl font-semibold'>
+      <h2 id='stats-title' className='mb-4 px-2 text-2xl font-semibold'>
         The blog so far
       </h2>
-      <dl className='border-border grid grid-cols-2 gap-x-6 gap-y-6 border-t pt-5'>
+      <dl className='tone-cycle grid grid-cols-2 gap-2'>
         {stats.map((stat) => (
-          <div key={stat.label} className='flex flex-col'>
+          <div key={stat.label} className='flex flex-col p-4'>
             <dt className='text-muted-foreground order-2 mt-1'>{stat.label}</dt>
-            <dd className='font-heading order-1 text-2xl leading-tight font-semibold tabular-nums'>
+            <dd className='font-heading order-1 text-xl leading-tight font-semibold tabular-nums'>
               {stat.value}
             </dd>
           </div>

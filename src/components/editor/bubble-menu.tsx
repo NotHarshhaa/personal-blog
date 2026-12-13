@@ -28,7 +28,7 @@ const bubbleButtonClass = (isActive: boolean) =>
   cn(
     'inline-flex size-7 items-center justify-center text-xs font-medium transition-colors',
     isActive
-      ? 'bg-foreground text-background font-semibold'
+      ? 'bg-tonal text-tonal-foreground font-semibold'
       : 'text-muted-foreground hover:bg-muted hover:text-foreground'
   )
 

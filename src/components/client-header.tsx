@@ -329,7 +329,7 @@ const ClientHeader = ({ user }: Props) => {
         onChange={(e) => setSearch(e.target.value)}
         placeholder='Search posts'
         aria-label='Search posts'
-        className='border-input bg-background placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-12 w-full rounded-full border pr-4 pl-11 text-base outline-none focus:ring-3'
+        className='bg-card placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-12 w-full rounded-full border border-transparent pr-4 pl-11 text-base outline-none focus:ring-3'
         onFocus={() => search && setShowDropdown(true)}
       />
       {showDropdown && (
@@ -376,7 +376,7 @@ const ClientHeader = ({ user }: Props) => {
   const isAdmin = user?.role === 'admin'
 
   return (
-    <header className='border-border bg-background sticky top-0 z-40 w-full border-b'>
+    <header className='bg-background sticky top-0 z-40 w-full'>
       <div className='site-shell flex h-16 items-center justify-between gap-3'>
         <Link
           href='/'
@@ -398,7 +398,7 @@ const ClientHeader = ({ user }: Props) => {
                     className={cn(
                       'inline-flex h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors',
                       isActive
-                        ? 'bg-foreground text-background'
+                        ? 'bg-tonal text-tonal-foreground'
                         : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                     )}
                   >
@@ -474,7 +474,7 @@ const ClientHeader = ({ user }: Props) => {
             {searchField}
 
             <nav aria-label='Mobile'>
-              <ul className='divide-border border-border bg-card divide-y overflow-hidden rounded-2xl border'>
+              <ul className='group-list'>
                 {NAV_ITEMS.map((item) => {
                   const isActive = item.match(pathname)
                   return (

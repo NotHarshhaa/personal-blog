@@ -78,7 +78,7 @@ export const BookmarkButton = ({
   return (
     <Button
       variant='outline'
-      className={cn(active && 'border-primary/40 bg-primary/10 text-primary')}
+      className={cn(active && 'border-primary/40 bg-tonal text-tonal-foreground')}
       disabled={!isLoaded}
       onClick={handleToggle}
       aria-pressed={active}

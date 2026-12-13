@@ -15,7 +15,7 @@ const roleConfig = {
   admin: {
     icon: <ShieldCheckIcon />,
     label: 'Admin',
-    className: 'bg-primary/10 text-primary'
+    className: 'bg-tonal text-tonal-foreground'
   },
   moderator: {
     icon: <StarIcon />,

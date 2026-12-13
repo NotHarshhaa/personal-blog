@@ -249,7 +249,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
 
   return (
     <div className='min-w-0'>
-      <div className='flex flex-wrap items-end justify-between gap-x-6 gap-y-3'>
+      <div className='flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-2'>
         <div>
           <Title
             className={
@@ -290,13 +290,13 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder='Search articles'
             aria-label='Search articles'
-            className='border-input bg-background placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-11 w-full rounded-full border pr-11 pl-11 text-base outline-none focus:ring-3'
+            className='bg-card placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-12 w-full rounded-full border border-transparent pr-11 pl-11 text-base outline-none focus:ring-3'
           />
           {searchQuery && (
             <button
               type='button'
               onClick={() => setSearchQuery('')}
-              className='text-muted-foreground hover:text-foreground absolute top-0 right-0 flex size-11 cursor-pointer items-center justify-center'
+              className='text-muted-foreground hover:text-foreground absolute top-0.5 right-0.5 flex size-11 cursor-pointer items-center justify-center'
               aria-label='Clear search'
             >
               <X className='size-4' />
@@ -306,7 +306,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
         <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
           <SelectTrigger
             aria-label='Sort articles'
-            className='border-input bg-background shrink-0 rounded-full px-4 sm:w-36'
+            className='bg-card h-12! shrink-0 rounded-full border-transparent px-5 sm:w-36'
           >
             <SelectValue />
           </SelectTrigger>
@@ -378,7 +378,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
 
       {sortedPosts.length === 0 ? (
         <Frame className='mt-6 flex flex-col items-center px-5 py-14 text-center'>
-          <span className='bg-primary/10 text-primary mb-4 flex size-14 items-center justify-center rounded-2xl'>
+          <span className='bg-tonal text-tonal-foreground mb-4 flex size-14 items-center justify-center rounded-2xl'>
             <TagIcon className='size-6' />
           </span>
           <p className='text-lg font-semibold'>No articles match your filters</p>

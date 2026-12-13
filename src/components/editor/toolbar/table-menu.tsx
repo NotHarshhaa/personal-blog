@@ -50,7 +50,7 @@ export const TableMenu = ({ editor }: TableMenuProps) => {
             'inline-flex size-8 items-center justify-center text-sm font-medium transition-colors select-none',
             'text-muted-foreground hover:bg-muted hover:text-foreground',
             'focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-hidden',
-            isTableActive && 'bg-foreground text-background font-semibold'
+            isTableActive && 'bg-tonal text-tonal-foreground font-semibold'
           )}
           aria-label='Table menu'
         >

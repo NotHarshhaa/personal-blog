@@ -12,11 +12,10 @@
     var(--height-page) - var(--height-header) - calc(var(--spacing) * 40 - var(--height-header))
   );
 
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-heading:
-    var(--font-funnel-display), var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* Between Tailwind's text-xs and text-sm */
   --text-2xs: 0.8125rem;

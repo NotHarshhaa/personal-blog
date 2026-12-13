@@ -234,7 +234,9 @@ const Form = (props: FormProps) => {
                 <span
                   className={cn(
                     'rounded-lg px-2.5 py-1 font-medium',
-                    isPublished ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
+                    isPublished
+                      ? 'bg-tonal text-tonal-foreground'
+                      : 'bg-muted text-muted-foreground'
                   )}
                 >
                   {isPublished ? 'Published' : 'Draft'}
@@ -419,7 +421,7 @@ const Form = (props: FormProps) => {
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className='bg-primary/10 text-primary inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium'
+                  className='bg-tonal text-tonal-foreground inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium'
                 >
                   {tag}
                   <button

@@ -213,7 +213,7 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
           {filename || selectedLanguageLabel}
         </span>
         {hasCustomizations && (
-          <span className='bg-primary/10 text-primary rounded-lg px-2 py-0.5 text-xs font-medium'>
+          <span className='bg-tonal text-tonal-foreground rounded-lg px-2 py-0.5 text-xs font-medium'>
             Your values
           </span>
         )}

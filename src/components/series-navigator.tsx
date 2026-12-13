@@ -81,7 +81,7 @@ export const SeriesNavigator = ({ series, currentPostId, currentOrder }: SeriesN
                   aria-current={isCurrent ? 'page' : undefined}
                   className={cn(
                     'hover:bg-muted flex items-center gap-3 px-4 py-3 transition-colors sm:px-5',
-                    isCurrent && 'bg-primary/10 text-primary font-medium'
+                    isCurrent && 'bg-tonal text-tonal-foreground font-medium'
                   )}
                 >
                   <span className='text-muted-foreground w-5 shrink-0 text-sm tabular-nums'>

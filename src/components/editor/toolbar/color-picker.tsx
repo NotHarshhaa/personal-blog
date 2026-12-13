@@ -94,7 +94,7 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
             'text-muted-foreground hover:bg-muted hover:text-foreground',
             'focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-hidden',
             (Boolean(currentColor) || Boolean(currentHighlight)) &&
-              'bg-foreground text-background font-semibold'
+              'bg-tonal text-tonal-foreground font-semibold'
           )}
           aria-label='Colors and highlighting'
         >

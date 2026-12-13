@@ -32,7 +32,7 @@ export const ToolbarButton = (props: ToolbarButtonProps) => {
         'focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-hidden',
         'disabled:pointer-events-none disabled:opacity-40',
         isActive
-          ? 'bg-foreground text-background font-semibold'
+          ? 'bg-tonal text-tonal-foreground font-semibold'
           : 'text-muted-foreground hover:bg-muted hover:text-foreground',
         className
       )}

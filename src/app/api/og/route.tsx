@@ -39,22 +39,22 @@ export const GET = async (req: Request) => {
   // Same palette as the site (hex, because the image renderer has no CSS variables)
   const colors = isDark
     ? {
-        background: '#071215',
-        card: '#0e1c20',
-        border: '#22343a',
-        foreground: '#ecf4f5',
-        muted: '#9fb0b4',
-        primary: '#7fdcda',
-        primarySoft: '#12343a'
+        background: '#0d1516',
+        card: '#1b2425',
+        border: '#3a494b',
+        foreground: '#d9e5e6',
+        muted: '#b8cacc',
+        primary: '#7dd4de',
+        primarySoft: '#2f4b4f'
       }
     : {
-        background: '#fbfdfd',
+        background: '#e8f1f2',
         card: '#ffffff',
-        border: '#d7dfe1',
-        foreground: '#0f1f24',
-        muted: '#51636a',
-        primary: '#00656d',
-        primarySoft: '#dcecee'
+        border: '#c3d5d7',
+        foreground: '#151d1e',
+        muted: '#455557',
+        primary: '#006972',
+        primarySoft: '#c7e9ec'
       }
 
   return new ImageResponse(

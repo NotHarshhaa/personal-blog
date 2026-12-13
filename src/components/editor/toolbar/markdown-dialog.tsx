@@ -406,7 +406,7 @@ export const MarkdownDialog = ({ editor, onMetadataExtracted }: MarkdownDialogPr
       <DialogContent className='max-h-[92vh] w-full max-w-[calc(100vw-2rem)] min-w-0 overflow-x-hidden overflow-y-auto sm:max-w-4xl lg:max-w-5xl xl:max-w-6xl'>
         <DialogHeader>
           <DialogTitle className='flex items-center gap-2'>
-            <div className='bg-primary/10 text-primary flex size-7 items-center justify-center rounded-md'>
+            <div className='bg-tonal text-tonal-foreground flex size-7 items-center justify-center rounded-md'>
               <FileCode2Icon className='size-4' />
             </div>
             <span>Raw Markdown Hub</span>

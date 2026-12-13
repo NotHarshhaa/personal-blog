@@ -247,7 +247,9 @@ const PostPage = async (props: PostPageProps) => {
 
           <ul className='mt-5 flex flex-wrap gap-1.5' aria-label='Article topics'>
             <li>
-              <span className={cn(tagClass, 'bg-primary/10 text-primary')}>{technicalDepth}</span>
+              <span className={cn(tagClass, 'bg-tonal text-tonal-foreground')}>
+                {technicalDepth}
+              </span>
             </li>
             {tags.map((tag) => (
               <li key={tag}>

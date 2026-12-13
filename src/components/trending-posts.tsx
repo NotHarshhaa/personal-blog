@@ -10,13 +10,13 @@ const TrendingPosts = async () => {
 
   return (
     <section aria-labelledby='trending-title'>
-      <h2 id='trending-title' className='mb-4 text-2xl font-semibold'>
+      <h2 id='trending-title' className='mb-4 px-2 text-2xl font-semibold'>
         Trending
       </h2>
-      <ol className='divide-border border-border divide-y border-y'>
+      <ol className='group-list'>
         {posts.map((post, index) => (
           <li key={post.id}>
-            <Link href={`/posts/${post.id}`} className='group flex gap-4 py-4'>
+            <Link href={`/posts/${post.id}`} className='state-layer flex h-full gap-4 px-4 py-4'>
               <span
                 aria-hidden
                 className='font-heading text-primary w-6 shrink-0 text-3xl leading-none font-semibold tabular-nums'
@@ -24,9 +24,7 @@ const TrendingPosts = async () => {
                 {index + 1}
               </span>
               <span className='min-w-0'>
-                <span className='group-hover:text-primary line-clamp-3 text-lg leading-snug font-medium'>
-                  {post.title}
-                </span>
+                <span className='line-clamp-3 leading-snug font-medium'>{post.title}</span>
                 <span className='text-muted-foreground mt-1.5 block text-sm'>
                   {post.views.toLocaleString()} views · {post.likeCount.toLocaleString()} likes
                 </span>

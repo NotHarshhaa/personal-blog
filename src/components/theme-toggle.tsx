@@ -62,7 +62,7 @@ const ThemeToggle = ({ className, variant = 'segmented' }: ThemeToggleProps) => 
             className={cn(
               'flex h-9 min-w-11 flex-1 cursor-pointer items-center justify-center rounded-full transition-colors',
               active
-                ? 'bg-foreground text-background'
+                ? 'bg-tonal text-tonal-foreground'
                 : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
