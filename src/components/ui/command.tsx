@@ -47,16 +47,13 @@ const CommandDialog = (props: CommandDialogProps) => {
       </DialogHeader>
       <DialogContent
         showCloseButton={false}
-        className='top-[12vh] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-2xl'
+        className='bg-popover top-[12vh] translate-y-0 gap-0 overflow-hidden border-0 p-0 sm:max-w-2xl'
       >
         <Command
           className={cn(
-            '**:data-[slot=command-input-wrapper]:h-14',
             '[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-medium',
             '[&_[cmdk-group]]:px-2 [&_[cmdk-group]]:py-1',
             '[&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-2',
-            '[&_[cmdk-input-wrapper]_svg]:size-5',
-            '[&_[cmdk-input]]:h-14 [&_[cmdk-input]]:text-base',
             '[&_[cmdk-item]]:px-3 [&_[cmdk-item]]:py-2.5'
           )}
         >
@@ -73,24 +70,16 @@ const CommandInput = (props: CommandInputProps) => {
   const { className, ...rest } = props
 
   return (
-    <div
-      data-slot='command-input-wrapper'
-      className='border-border flex h-14 items-center gap-3 border-b px-4'
-    >
-      <SearchIcon className='text-muted-foreground size-4 shrink-0' />
-      <CommandPrimitive.Input
-        data-slot='command-input'
-        className={cn(
-          'placeholder:text-muted-foreground flex h-12 w-full bg-transparent text-base',
-          'border-0 ring-0 outline-none focus:ring-0 focus:outline-none focus-visible:ring-0 focus-visible:outline-none!',
-          'disabled:cursor-not-allowed disabled:opacity-50',
-          className
-        )}
-        {...rest}
-      />
-      <kbd className='bg-muted text-muted-foreground hidden items-center rounded-md px-1.5 py-0.5 text-xs select-none sm:inline-flex'>
-        Esc
-      </kbd>
+    <div data-slot='command-input-wrapper' className='p-2 pb-1'>
+      <div className='search-bar'>
+        <span aria-hidden>
+          <SearchIcon />
+        </span>
+        <CommandPrimitive.Input data-slot='command-input' className={className} {...rest} />
+        <kbd className='bg-muted text-muted-foreground mr-2 hidden items-center rounded-lg px-2.5 py-1 text-xs select-none sm:inline-flex'>
+          Esc
+        </kbd>
+      </div>
     </div>
   )
 }
@@ -167,9 +156,9 @@ const CommandItem = (props: CommandItemProps) => {
     <CommandPrimitive.Item
       data-slot='command-item'
       className={cn(
-        'group relative flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors outline-none select-none',
+        'group relative flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 text-sm transition-colors outline-none select-none',
         'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
-        'data-[selected=true]:bg-muted data-[selected=true]:text-foreground',
+        'data-[selected=true]:bg-tonal data-[selected=true]:text-tonal-foreground',
         '[&_svg]:pointer-events-none [&_svg]:shrink-0',
         className
       )}

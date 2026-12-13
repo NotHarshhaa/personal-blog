@@ -279,34 +279,27 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
       </div>
 
       <div className='mt-4 flex gap-2'>
-        <div className='relative min-w-0 flex-1'>
-          <Search
-            aria-hidden
-            className='text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2'
-          />
+        <div className='search-bar min-w-0 flex-1'>
+          <span aria-hidden>
+            <Search />
+          </span>
           <input
             type='text'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder='Search articles'
             aria-label='Search articles'
-            className='bg-card placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-12 w-full rounded-full border border-transparent pr-11 pl-11 text-base outline-none focus:ring-3'
           />
           {searchQuery && (
-            <button
-              type='button'
-              onClick={() => setSearchQuery('')}
-              className='text-muted-foreground hover:text-foreground absolute top-0.5 right-0.5 flex size-11 cursor-pointer items-center justify-center'
-              aria-label='Clear search'
-            >
-              <X className='size-4' />
+            <button type='button' onClick={() => setSearchQuery('')} aria-label='Clear search'>
+              <X className='size-5' />
             </button>
           )}
         </div>
         <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
           <SelectTrigger
             aria-label='Sort articles'
-            className='bg-card h-12! shrink-0 rounded-full border-transparent px-5 sm:w-36'
+            className='bg-card h-14! shrink-0 rounded-full border-transparent px-5 sm:w-36'
           >
             <SelectValue />
           </SelectTrigger>

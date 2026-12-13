@@ -318,22 +318,22 @@ const ClientHeader = ({ user }: Props) => {
 
   const searchField = (
     <div className='relative'>
-      <Search
-        aria-hidden
-        className='text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2'
-      />
-      <input
-        ref={searchRef}
-        type='text'
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder='Search posts'
-        aria-label='Search posts'
-        className='bg-card placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 h-12 w-full rounded-full border border-transparent pr-4 pl-11 text-base outline-none focus:ring-3'
-        onFocus={() => search && setShowDropdown(true)}
-      />
+      <div className='search-bar'>
+        <span aria-hidden>
+          <Search />
+        </span>
+        <input
+          ref={searchRef}
+          type='text'
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder='Search posts'
+          aria-label='Search posts'
+          onFocus={() => search && setShowDropdown(true)}
+        />
+      </div>
       {showDropdown && (
-        <div className='border-border bg-popover absolute inset-x-0 z-50 mt-2 max-h-80 overflow-auto overscroll-contain rounded-2xl border shadow-lg'>
+        <div className='bg-popover absolute inset-x-0 z-50 mt-2 max-h-80 overflow-auto overscroll-contain rounded-2xl shadow-lg'>
           {loading && (
             <p className='text-muted-foreground p-4 text-center text-sm'>Searching posts...</p>
           )}
@@ -414,11 +414,12 @@ const ClientHeader = ({ user }: Props) => {
           <button
             type='button'
             onClick={() => setIsCommandOpen(true)}
-            className={iconButtonClass}
+            className='bg-tonal text-tonal-foreground hover:bg-tonal/70 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full text-sm font-medium transition-[background-color,border-radius] duration-200 active:rounded-xl xl:w-40 xl:justify-start xl:px-4'
             aria-label='Search articles and run commands'
             title='Search (Ctrl K)'
           >
             <Search className='size-5' />
+            <span className='max-xl:hidden'>Search</span>
           </button>
 
           <div className='relative hidden lg:block'>

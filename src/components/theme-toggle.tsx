@@ -4,7 +4,6 @@ import { Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 
-import { iconButtonClass } from '@/components/section'
 import { cn } from '@/lib/utils'
 
 const options = [
@@ -28,17 +27,19 @@ const ThemeToggle = ({ className, variant = 'segmented' }: ThemeToggleProps) => 
   }, [])
 
   if (variant === 'icon') {
-    // Icons swap through the `dark` class, which avoids a hydration mismatch.
+    // The `dark` class moves the switch, which avoids a hydration mismatch.
     return (
       <button
         type='button'
         onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
         aria-label='Toggle theme'
         title='Toggle theme'
-        className={cn(iconButtonClass, className)}
+        className={cn('theme-switch mx-2', className)}
       >
-        <Moon className='size-5 dark:hidden' />
-        <Sun className='hidden size-5 dark:block' />
+        <span>
+          <Sun className='dark:hidden' />
+          <Moon className='hidden dark:block' />
+        </span>
       </button>
     )
   }
@@ -47,7 +48,7 @@ const ThemeToggle = ({ className, variant = 'segmented' }: ThemeToggleProps) => 
     <div
       role='group'
       aria-label='Theme'
-      className={cn('border-border bg-card inline-flex rounded-full border p-1', className)}
+      className={cn('inline-flex gap-0.5 overflow-hidden rounded-full', className)}
     >
       {options.map(({ value, label, icon: Icon }) => {
         const active = mounted && theme === value
@@ -60,13 +61,13 @@ const ThemeToggle = ({ className, variant = 'segmented' }: ThemeToggleProps) => 
             aria-pressed={active}
             title={label}
             className={cn(
-              'flex h-9 min-w-11 flex-1 cursor-pointer items-center justify-center rounded-full transition-colors',
+              'flex h-11 min-w-14 flex-1 cursor-pointer items-center justify-center transition-[background-color,color,border-radius] duration-200 focus-visible:-outline-offset-4',
               active
-                ? 'bg-tonal text-tonal-foreground'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                ? 'bg-primary text-primary-foreground rounded-3xl'
+                : 'bg-tonal text-tonal-foreground hover:bg-tonal/70 rounded-md'
             )}
           >
-            <Icon className='size-4' />
+            <Icon className='size-5' />
           </button>
         )
       })}

@@ -8,7 +8,7 @@ import { toast } from 'sonner'
 import EmptyState from '@/components/empty-state'
 import { Frame } from '@/components/frame'
 import { pillClass, pillRowClass, tagClass } from '@/components/section'
-import { Button, buttonVariants, Input } from '@/components/ui'
+import { Button, buttonVariants } from '@/components/ui'
 import { useBookmarks } from '@/hooks/use-bookmarks'
 import { formatPostDate } from '@/utils/format-post-date'
 
@@ -161,15 +161,16 @@ export const BookmarksView = ({
       {!userId && <SignInNote />}
 
       <div className='flex flex-col gap-3 sm:flex-row sm:items-center'>
-        <div className='relative flex-1'>
-          <SearchIcon className='text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2' />
-          <Input
+        <div className='search-bar flex-1'>
+          <span aria-hidden>
+            <SearchIcon />
+          </span>
+          <input
             type='search'
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder='Search saved articles'
             aria-label='Search saved articles'
-            className='bg-card rounded-full pl-11'
           />
         </div>
         <div className='flex gap-2' role='group' aria-label='Sort'>

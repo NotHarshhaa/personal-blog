@@ -22,7 +22,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   Button,
-  Input,
   Select,
   SelectContent,
   SelectItem,
@@ -226,21 +225,22 @@ export const PostsClient = ({ posts, user }: ContentProps) => {
       )}
 
       <div className='flex flex-col gap-3 sm:flex-row'>
-        <div className='relative flex-1'>
-          <Search className='text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2' />
-          <Input
+        <div className='search-bar flex-1'>
+          <span aria-hidden>
+            <Search />
+          </span>
+          <input
             type='search'
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder='Search by title or tag'
             aria-label='Search posts'
-            className='bg-card rounded-full pl-11'
           />
         </div>
         <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
           <SelectTrigger
             aria-label='Sort posts'
-            className='border-input bg-background shrink-0 rounded-full px-4 sm:w-40'
+            className='bg-card h-14! shrink-0 rounded-full border-transparent px-5 sm:w-40'
           >
             <SelectValue />
           </SelectTrigger>
