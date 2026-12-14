@@ -11,9 +11,9 @@ import { buttonVariants } from '@/components/ui'
 import { getCurrentUser } from '@/lib/auth'
 
 export const metadata: Metadata = {
-  title: 'DevOps & AI Architecture Dispatch',
+  title: 'AI, Cloud & DevOps Dispatch',
   description:
-    'Bi-weekly technical engineering dispatch covering Kubernetes clustering, Terraform GitOps, distributed LLMOps, and production architecture.'
+    'Bi-weekly technical engineering dispatch covering AI agents, MCP, production RAG, distributed LLMOps, Kubernetes clustering, and Terraform GitOps.'
 }
 
 const TOPIC_PILLARS = [

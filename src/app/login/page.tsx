@@ -12,7 +12,7 @@ import LoginButton from './login-button'
 
 export const metadata: Metadata = {
   title: 'Log in',
-  description: 'Log in to DevOps, Cloud & AI Space'
+  description: 'Log in to AI, Cloud & DevOps Space'
 }
 
 const LoginPage = async () => {
@@ -27,7 +27,7 @@ const LoginPage = async () => {
       <Frame className='w-full max-w-md px-6 py-10 text-center sm:px-10'>
         <h1 className='text-3xl font-semibold'>Welcome back</h1>
         <p className='text-muted-foreground mt-2'>
-          Log in to DevOps, Cloud & AI Space to like and save articles, and manage your posts.
+          Log in to AI, Cloud & DevOps Space to like and save articles, and manage your posts.
         </p>
 
         <div className='mt-8'>

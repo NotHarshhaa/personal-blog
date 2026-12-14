@@ -118,7 +118,7 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
         whoami: () => {
           push(
             'output',
-            "guest — reader @ Harshhaa's DevOps, Cloud & AI Space (clearance: read-only)"
+            "guest — reader @ Harshhaa's AI, Cloud & DevOps Space (clearance: read-only)"
           )
         },
         ls: () => {

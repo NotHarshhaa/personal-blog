@@ -84,8 +84,8 @@ export const metadata: Metadata = {
     }
   },
   keywords: [...SITE_KEYWORDS],
-  creator: 'NotHarshhaa',
-  authors: [{ name: 'NotHarshhaa', url: SITE_URL }],
+  creator: 'Harshhaa Vardhan Reddy',
+  authors: [{ name: 'Harshhaa Vardhan Reddy', url: SITE_URL }],
   category: 'Technology',
   openGraph: {
     url: SITE_URL,
@@ -154,7 +154,7 @@ const RootLayout = (props: RootLayoutProps) => {
     url: SITE_URL,
     author: {
       '@type': 'Person',
-      name: 'NotHarshhaa',
+      name: 'Harshhaa Vardhan Reddy',
       url: SITE_URL
     },
     publisher: {

@@ -12,9 +12,9 @@ import { getAllSeries } from '@/queries/get-series'
 import { cn } from '@/utils'
 
 export const metadata: Metadata = {
-  title: 'DevOps & AI Architecture Roadmaps',
+  title: 'AI, Cloud & DevOps Roadmaps',
   description:
-    'Sequential, end-to-end learning roadmaps and structured series on Kubernetes, Cloud Platform Engineering, MLOps, and Production AI Infrastructure.'
+    'Sequential, end-to-end learning roadmaps and structured series on AI Engineering, Agentic Systems, MLOps, Kubernetes, and Cloud Infrastructure.'
 }
 
 type RoadmapTrack = {

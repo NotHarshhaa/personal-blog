@@ -54,12 +54,12 @@ const Footer = () => {
         <div className='max-w-md max-sm:col-span-2'>
           <h2 className='mb-2 font-sans font-semibold tracking-normal'>About this blog</h2>
           <p className='text-muted-foreground'>
-            Production-grade tutorials, architecture guides and field notes on DevOps, Kubernetes,
-            Terraform, platform engineering, AI/ML and LLMOps, for engineers running systems at
-            scale.
+            Production-grade tutorials, architecture guides and field notes on AI engineering,
+            agentic systems, MCP, RAG, LLMOps, MLOps, Kubernetes, Terraform, and cloud-native
+            DevOps.
           </p>
           <p className='text-muted-foreground mt-2'>
-            Written by <span className='text-foreground font-medium'>Harshhaa Reddy</span>.
+            Written by <span className='text-foreground font-medium'>Harshhaa Vardhan Reddy</span>.
           </p>
         </div>
         <FooterColumn title='Pages'>
@@ -85,7 +85,7 @@ const Footer = () => {
 
       <div className='border-border text-muted-foreground mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 border-t pt-4 text-sm'>
         <p suppressHydrationWarning className='mr-auto max-sm:w-full'>
-          © {new Date().getFullYear()} Harshhaa Reddy. All rights reserved.
+          © {new Date().getFullYear()} Harshhaa Vardhan Reddy. All rights reserved.
         </p>
         <Link
           href='/privacy'

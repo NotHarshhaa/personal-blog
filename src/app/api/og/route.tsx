@@ -17,7 +17,7 @@ const loadFonts = () => {
 export const GET = async (req: Request) => {
   const { fontBold, fontSemiBold } = await loadFonts()
   const { searchParams } = new URL(req.url)
-  const title = searchParams.get('title') ?? 'DevOps, Cloud & AI Space'
+  const title = searchParams.get('title') ?? 'AI, Cloud & DevOps Space'
   const description = searchParams.get('description') ?? ''
   const tagsParam = searchParams.get('tags')
   const isDark = searchParams.get('theme') === 'dark'
@@ -27,7 +27,7 @@ export const GET = async (req: Request) => {
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean)
-    : ['DevOps', 'Cloud', 'AI Platform']
+    : ['AI Engineering', 'MCP & Agents', 'Cloud & DevOps']
 
   let titleFontSize = '58px'
   if (title.length > 65) {
@@ -132,7 +132,7 @@ export const GET = async (req: Request) => {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '24px' }}>
           <span style={{ fontWeight: 700, color: colors.foreground }}>
-            Harshhaa, DevOps, Cloud & AI Space
+            Harshhaa, AI, Cloud & DevOps Space
           </span>
           <span style={{ fontWeight: 600, color: colors.muted }}>blog.harshhaareddy.com</span>
         </div>

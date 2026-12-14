@@ -42,9 +42,9 @@ const HomeHero = () => {
           {SITE_NAME}
         </h1>
         <p className='text-muted-foreground mt-6 max-w-3xl text-lg sm:text-xl'>
-          Deep dives into Kubernetes clustering, Terraform GitOps, distributed LLMOps, cloud
-          architecture, low-latency MLOps and Linux kernel internals, plus platform engineering and
-          high-reliability systems design.
+          Deep dives into AI engineering, tool-enabled AI agents, secure MCP platforms, production
+          RAG, distributed LLMOps and MLOps, alongside Kubernetes clustering, Terraform GitOps, and
+          cloud-native infrastructure.
         </p>
         <div className='mt-8 flex flex-wrap items-center gap-3'>
           <Button asChild>

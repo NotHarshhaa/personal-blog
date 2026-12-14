@@ -3,40 +3,45 @@ import { env } from '@/env'
 export const SITE_URL =
   env.NODE_ENV === 'production' ? 'https://blog.harshhaareddy.com' : 'http://localhost:3000'
 
-export const SITE_NAME = 'DevOps, Cloud & AI Space'
-export const SITE_TITLE = 'DevOps, Cloud & AI Space'
+export const SITE_NAME = 'AI, Cloud & DevOps Space'
+export const SITE_TITLE = 'AI, Cloud & DevOps Space'
 export const SITE_DESCRIPTION =
-  'Welcome to Harshhaa DevOps, Cloud & AI Space — tutorials and notes on DevOps, cloud computing, platform engineering, AI/ML, MLOps, LLMOps, GenAI, and AI infrastructure. Hands-on write-ups on Kubernetes, Terraform, Docker, AWS, and the systems that run modern AI.'
+  'Welcome to Harshhaa AI, Cloud & DevOps Space — tutorials and notes on AI engineering, multi-agent systems, Model Context Protocol (MCP), production RAG, MLOps, LLMOps, cloud computing, and DevOps. Hands-on write-ups on building tool-enabled AI agents, Kubernetes, Terraform, AWS, and the systems that run modern AI.'
 
 export const SITE_TOPICS = [
-  'DevOps',
-  'Cloud',
-  'Platform Engineering',
-  'AI / ML',
+  'AI Engineering',
+  'AI Agents',
+  'MCP',
+  'RAG',
   'MLOps',
   'LLMOps',
-  'GenAI',
-  'AI Infrastructure'
+  'Cloud',
+  'DevOps'
 ] as const
 
 export const SITE_KEYWORDS = [
   'blog',
-  'devops',
-  'cloud computing',
-  'platform engineering',
-  'artificial intelligence',
-  'machine learning',
+  'ai engineer',
+  'ai engineering',
+  'ai agents',
+  'multi-agent systems',
+  'model context protocol',
+  'mcp',
+  'rag',
+  'generative ai',
+  'genai',
   'mlops',
   'llmops',
-  'genai',
-  'generative ai',
+  'ai devops',
   'ai infrastructure',
+  'cloud computing',
+  'devops',
+  'platform engineering',
   'kubernetes',
   'terraform',
   'docker',
   'aws',
   'azure',
-  'infrastructure',
   'automation',
   'ci/cd',
   'nextjs blog',

@@ -1,8 +1,8 @@
-# **Harshhaa's Personal DevOps, Cloud & AI Space**
+# **Harshhaa's Personal AI, Cloud & DevOps Space**
 
 ![banner](https://imgur.com/sbilOwe.png)
 
-🚀 **Welcome to a personal space dedicated to DevOps, Cloud, platform engineering, AI/ML, MLOps, LLMOps, GenAI, and AI infrastructure. Discover hands-on tutorials, real-world engineering insights, and tools like Kubernetes, Terraform, Docker, and AWS.**
+🚀 **Welcome to a personal space dedicated to AI engineering, multi-agent systems, Model Context Protocol (MCP), production RAG, MLOps, LLMOps, Cloud, and DevOps. Discover hands-on tutorials, real-world engineering insights, and tools like Kubernetes, Terraform, Docker, and AWS.**
 
 <img src="https://img.shields.io/badge/Next.js-000000.svg?style=for-the-badge&logo=Next.js&labelColor=000" alt="Framework" /> <img src="https://img.shields.io/github/languages/top/notharshhaa/personal-blog?style=for-the-badge&labelColor=000" alt="Language" /> <img src="https://img.shields.io/github/license/notharshhaa/personal-blog?style=for-the-badge&labelColor=000" alt="License" />
 

@@ -5,7 +5,7 @@ import PageHeader from '@/components/page-header'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How we handle your data at DevOps, Cloud & AI Space.'
+  description: 'How we handle your data at AI, Cloud & DevOps Space.'
 }
 
 const PrivacyPage = () => (
