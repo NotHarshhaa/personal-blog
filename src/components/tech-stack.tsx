@@ -204,22 +204,22 @@ export const TechStack = ({ className }: { className?: string }) => {
         })}
       </div>
 
-        <ul className='group-list mt-4 sm:grid-cols-2 lg:grid-cols-3'>
-          {filteredItems.map((tech) => (
-            <li
-              key={tech.name}
-              className='flex items-center justify-between gap-3 px-5 py-3.5'
-            >
-              <span className='min-w-0'>
-                <span className='block font-medium'>{tech.name}</span>
-                <span className='text-muted-foreground block text-sm'>{tech.tag}</span>
-              </span>
-              <span className={cn(tagClass, 'shrink-0', PROFICIENCY_CLASS[tech.proficiency])}>
-                {tech.proficiency}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <ul className='group-list mt-4 sm:grid-cols-2 lg:grid-cols-3'>
+        {filteredItems.map((tech) => (
+          <li
+            key={tech.name}
+            className='flex items-center justify-between gap-3 px-5 py-3.5 sm:max-lg:last:odd:col-span-2 lg:last:nth-[3n+1]:col-span-3 lg:last:nth-[3n+2]:col-span-2'
+          >
+            <span className='min-w-0'>
+              <span className='block font-medium'>{tech.name}</span>
+              <span className='text-muted-foreground block text-sm'>{tech.tag}</span>
+            </span>
+            <span className={cn(tagClass, 'shrink-0', PROFICIENCY_CLASS[tech.proficiency])}>
+              {tech.proficiency}
+            </span>
+          </li>
+        ))}
+      </ul>
     </Section>
   )
 }

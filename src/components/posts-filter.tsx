@@ -18,6 +18,7 @@ import {
   SelectValue
 } from '@/components/ui'
 import { SITE_TOPICS } from '@/lib/constants'
+import { normalizeTag, type Topic, TOPIC_LABELS, TOPIC_TAGS } from '@/lib/topics'
 import { cn } from '@/utils'
 
 type PostsFilterProps = {
@@ -28,41 +29,14 @@ type PostsFilterProps = {
 
 type SortOption = 'newest' | 'oldest' | 'popular' | 'trending'
 
-type CategoryFilter = 'all' | 'devops' | 'ai' | 'tools'
+type CategoryFilter = 'all' | Topic
 
 const CATEGORY_TABS: Array<{ id: CategoryFilter; label: string }> = [
   { id: 'all', label: 'All topics' },
-  { id: 'devops', label: 'DevOps & Cloud' },
-  { id: 'ai', label: 'AI & LLMOps' },
-  { id: 'tools', label: 'Tools & infra' }
+  ...(['ai', 'devops', 'tools'] as const).map((id) => ({ id, label: TOPIC_LABELS[id] }))
 ]
 
 const MAX_VISIBLE_TAGS = 12
-
-const AI_TOPICS = new Set([
-  'ai / ml',
-  'ai infrastructure',
-  'llmops',
-  'mlops',
-  'genai',
-  'productivity'
-])
-
-const DEVOPS_TOPICS = new Set(['devops', 'cloud', 'platform engineering', 'ci/cd', 'automation'])
-
-const TOOL_TOPICS = new Set([
-  'kubernetes',
-  'aws',
-  'azure',
-  'docker',
-  'terraform',
-  'linux',
-  'python',
-  'bash',
-  'github actions',
-  'infrastructure',
-  'learning'
-])
 
 const SORT_OPTIONS: Array<{ value: SortOption; label: string }> = [
   { value: 'newest', label: 'Newest' },
@@ -71,16 +45,8 @@ const SORT_OPTIONS: Array<{ value: SortOption; label: string }> = [
   { value: 'trending', label: 'Trending' }
 ]
 
-/** Lead article plus three rows of two, about level with the sidebar */
-const HOME_POST_COUNT = 7
-
-const normalize = (tag: string) => tag.toLowerCase().trim()
-
-const CATEGORY_TOPICS: Record<Exclude<CategoryFilter, 'all'>, Set<string>> = {
-  devops: DEVOPS_TOPICS,
-  ai: AI_TOPICS,
-  tools: TOOL_TOPICS
-}
+/** Four rows of two, about level with the sidebar */
+const HOME_POST_COUNT = 8
 
 export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) => {
   const router = useRouter()
@@ -147,7 +113,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
   const visibleTags = useMemo(() => {
     if (activeCategory === 'all') return allTags
 
-    return allTags.filter((tag) => CATEGORY_TOPICS[activeCategory].has(normalize(tag)))
+    return allTags.filter((tag) => TOPIC_TAGS[activeCategory].has(normalizeTag(tag)))
   }, [allTags, activeCategory])
 
   // Filter posts by selected tag & search query
@@ -155,8 +121,8 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
     let result = posts
 
     if (activeCategory !== 'all') {
-      const topics = CATEGORY_TOPICS[activeCategory]
-      result = result.filter((post) => post.tags?.some((tag) => topics.has(normalize(tag))))
+      const topics = TOPIC_TAGS[activeCategory]
+      result = result.filter((post) => post.tags?.some((tag) => topics.has(normalizeTag(tag))))
     }
 
     if (selectedTag) {
@@ -216,11 +182,17 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
   }, [filteredPosts, sortBy])
 
   const hasActiveFilter = Boolean(selectedTag) || searchQuery !== '' || activeCategory !== 'all'
-  const showFeaturedLead = !hasActiveFilter && sortBy === 'newest' && sortedPosts.length > 2
+  const showFeaturedLead =
+    layout === 'full' && !hasActiveFilter && sortBy === 'newest' && sortedPosts.length > 2
 
   // The home page starts with a short list; filtering always shows every match
   const isCollapsed = !showAllPosts && !hasActiveFilter && sortedPosts.length > HOME_POST_COUNT
-  const postsToShow = isCollapsed ? sortedPosts.slice(0, HOME_POST_COUNT) : sortedPosts
+  // The newest article is already in the home page's header
+  const firstPost = sortBy === 'newest' ? 1 : 0
+  const postsToShow = isCollapsed
+    ? sortedPosts.slice(firstPost, firstPost + HOME_POST_COUNT)
+    : sortedPosts
+  const hasManyAuthors = new Set(posts.map((post) => post.user.id)).size > 1
 
   const getTitle = () => {
     if (selectedTag) return `Articles on ${selectedTag}`
@@ -242,7 +214,8 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
     ? visibleTags
     : visibleTags.filter(
         (tag, index) =>
-          index < MAX_VISIBLE_TAGS || (selectedTag && normalize(tag) === normalize(selectedTag))
+          index < MAX_VISIBLE_TAGS ||
+          (selectedTag && normalizeTag(tag) === normalizeTag(selectedTag))
       )
   const canExpandTags = visibleTags.length > MAX_VISIBLE_TAGS
   const Title = layout === 'full' ? 'h1' : 'h2'
@@ -329,8 +302,8 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
 
       <div className='mt-3 flex flex-wrap gap-1.5' role='group' aria-label='Topics'>
         {tagsToShow.map((topic) => {
-          const isSelected = selectedTag ? normalize(selectedTag) === normalize(topic) : false
-          const count = tagCounts.get(normalize(topic)) ?? 0
+          const isSelected = selectedTag ? normalizeTag(selectedTag) === normalizeTag(topic) : false
+          const count = tagCounts.get(normalizeTag(topic)) ?? 0
 
           return (
             <button
@@ -394,10 +367,11 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
               key={post.id}
               post={post}
               user={user}
+              showAuthor={hasManyAuthors}
               activeTag={selectedTag}
               onTagClick={handleSelectTag}
               featured={showFeaturedLead && index === 0}
-              wide={showFeaturedLead && index === 0 && layout === 'full'}
+              wide={showFeaturedLead && index === 0}
             />
           ))}
           {isCollapsed && (

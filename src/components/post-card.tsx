@@ -9,7 +9,9 @@ import { memo } from 'react'
 import readingTime from 'reading-time'
 
 import { tagClass } from '@/components/section'
+import TopicIcon from '@/components/topic-icon'
 import { Badge } from '@/components/ui/badge'
+import { getTopic, TOPIC_LABELS } from '@/lib/topics'
 import { cn } from '@/utils'
 import { formatPostDate } from '@/utils/format-post-date'
 
@@ -154,6 +156,7 @@ const PostCard = memo((props: PostCardProps) => {
 
   const href = `/${published ? 'posts' : 'editor'}/${id}`
   const readTime = post.content ? readingTime(post.content).text : null
+  const topic = getTopic(post)
   const isNew = published && Date.now() - createdAt.getTime() < 7 * 24 * 60 * 60 * 1000
   const isPopular = published && (views >= 1000 || likeCount >= 30)
   const isUserLiked = Boolean(
@@ -182,17 +185,22 @@ const PostCard = memo((props: PostCardProps) => {
       {banner && <PostBanner src={banner} featured={featured} wide={wide} />}
 
       <div className={cn('flex flex-1 flex-col p-5', featured && 'sm:p-6')}>
-        {(featured || isNew || !published) && (
-          <div className='mb-3 flex flex-wrap gap-1.5'>
-            {featured && <Badge>Latest</Badge>}
-            {isNew && (
-              <Badge variant='secondary' aria-label='Published within the last week'>
-                New
-              </Badge>
-            )}
-            {!published && <Badge variant='warning'>Draft</Badge>}
-          </div>
-        )}
+        <div className='mb-4 flex flex-wrap items-center gap-x-3 gap-y-2'>
+          <TopicIcon topic={topic} />
+          <p className='min-w-0 flex-1 text-sm leading-snug'>
+            <span className='block font-medium'>{TOPIC_LABELS[topic]}</span>
+            <time dateTime={createdAt.toISOString()} className='text-muted-foreground block'>
+              {formatPostDate(createdAt, { relative: true })}
+            </time>
+          </p>
+          {featured && <Badge>Latest</Badge>}
+          {isNew && (
+            <Badge variant='secondary' aria-label='Published within the last week'>
+              New
+            </Badge>
+          )}
+          {!published && <Badge variant='warning'>Draft</Badge>}
+        </div>
 
         <h3
           className={cn(
@@ -223,28 +231,23 @@ const PostCard = memo((props: PostCardProps) => {
 
         <div className='text-muted-foreground mt-auto flex items-end justify-between gap-2 pt-4 text-sm'>
           <div className='min-w-0 space-y-1.5'>
-            <p className='flex flex-wrap items-center gap-x-2 gap-y-1'>
-              {showAuthor && (
-                <Link
-                  href={`/users/${author.id}`}
-                  className='text-foreground relative z-10 inline-flex min-w-0 items-center gap-2 font-medium hover:underline'
-                  aria-label={`View posts by ${author.name}`}
-                >
-                  <UserAvatar
-                    width={24}
-                    height={24}
-                    src={author.image}
-                    alt=''
-                    userId={author.id}
-                    className='size-6 shrink-0'
-                  />
-                  <span className='truncate'>{author.name}</span>
-                </Link>
-              )}
-              <time dateTime={createdAt.toISOString()}>
-                {formatPostDate(createdAt, { relative: true })}
-              </time>
-            </p>
+            {showAuthor && (
+              <Link
+                href={`/users/${author.id}`}
+                className='text-foreground relative z-10 inline-flex min-w-0 items-center gap-2 font-medium hover:underline'
+                aria-label={`View posts by ${author.name}`}
+              >
+                <UserAvatar
+                  width={24}
+                  height={24}
+                  src={author.image}
+                  alt=''
+                  userId={author.id}
+                  className='size-6 shrink-0'
+                />
+                <span className='truncate'>{author.name}</span>
+              </Link>
+            )}
             <PostNumbers
               views={views}
               likeCount={likeCount}

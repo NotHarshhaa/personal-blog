@@ -199,9 +199,8 @@ const PostPage = async (props: PostPageProps) => {
       <ReadingResume postId={id} />
       <HeadingAnchors />
 
-      {/* Header, body and contents share one left edge on wide screens */}
       <article className='mx-auto max-w-3xl lg:max-w-none'>
-        <header className='lg:max-w-[min(48rem,calc(100%-18rem))]'>
+        <header className='panel rounded-3xl p-5 sm:p-8 lg:px-12 lg:py-10'>
           <Link
             href='/posts'
             className='text-muted-foreground hover:text-foreground inline-flex min-h-9 items-center gap-1.5 text-sm font-medium'
@@ -210,10 +209,12 @@ const PostPage = async (props: PostPageProps) => {
             All articles
           </Link>
 
-          <h1 className='mt-3 text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl lg:leading-[1.12]'>
+          <h1 className='mt-3 max-w-5xl text-3xl leading-tight font-semibold sm:text-5xl sm:leading-[1.08] lg:text-6xl'>
             {title}
           </h1>
-          {description && <p className='text-muted-foreground mt-4 text-lg'>{description}</p>}
+          {description && (
+            <p className='text-muted-foreground mt-5 max-w-3xl text-lg sm:text-xl'>{description}</p>
+          )}
 
           <div className='mt-6 flex items-center justify-between gap-3'>
             <div className='flex min-w-0 items-center gap-3'>
