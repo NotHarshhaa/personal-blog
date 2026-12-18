@@ -17,18 +17,23 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 
+import { Avatar, AvatarFallback, AvatarImage, buttonVariants } from '@/components/ui'
 import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  buttonVariants,
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/components/ui'
+} from '@/components/ui/dropdown-menu'
 import UserRoleBadge from '@/components/user-role-badge'
+import { cn } from '@/lib/utils'
+
+/**
+ * Hovering focuses an item, so the site-wide focus ring would show up under the mouse. The row's
+ * background marks it instead, for mouse and keyboard alike.
+ */
+const itemClass =
+  'min-h-11 gap-3 rounded-md px-4 font-medium outline-hidden! transition-colors data-[highlighted]:bg-[color-mix(in_oklab,var(--primary)_8%,var(--card))]'
 
 type MenuProps = {
   user: User | null
@@ -51,6 +56,17 @@ const Menu = ({ user }: MenuProps) => {
   const { id, email, role, name, image: rawImage } = user
   const image = rawImage ?? ''
 
+  const links = [
+    { href: `/users/${id}`, label: 'Profile', icon: UserIcon },
+    { href: '/me/posts', label: 'My posts', icon: FileText },
+    { href: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
+    { href: '/roadmaps', label: 'Roadmaps', icon: Compass },
+    { href: '/snippets', label: 'Snippet vault', icon: SquareTerminal },
+    { href: '/newsletter', label: 'Newsletter', icon: Mail },
+    { href: '/me/settings', label: 'Account settings', icon: Settings },
+    ...(role === 'admin' ? [{ href: '/admin', label: 'Admin', icon: ShieldCheck }] : [])
+  ]
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -68,80 +84,51 @@ const Menu = ({ user }: MenuProps) => {
         </button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align='end' className='w-72'>
-        <div className='flex items-center gap-3 px-2.5 py-2'>
-          <Avatar className='size-10'>
-            <AvatarImage src={image} alt={name} />
-            <AvatarFallback className='text-sm'>
+      <DropdownMenuContent
+        align='end'
+        sideOffset={8}
+        className='bg-muted w-80 space-y-1.5 rounded-[2.125rem] border-0'
+      >
+        <div className='bg-card flex items-center gap-3 rounded-2xl px-4 py-3'>
+          <Avatar className='size-11'>
+            <AvatarImage src={image} alt='' />
+            <AvatarFallback className='bg-tonal text-tonal-foreground text-sm font-medium'>
               {name.slice(0, 2).toUpperCase() || 'OP'}
             </AvatarFallback>
           </Avatar>
           <div className='min-w-0 flex-1'>
-            <p className='truncate font-medium'>{name}</p>
+            <div className='flex items-center justify-between gap-2'>
+              <p className='truncate font-semibold'>{name}</p>
+              {role && <UserRoleBadge role={role} compact />}
+            </div>
             <p className='text-muted-foreground truncate text-sm'>{email}</p>
           </div>
-          {role && <UserRoleBadge role={role} />}
         </div>
 
-        <DropdownMenuSeparator />
+        <DropdownMenuGroup className='group-list'>
+          {links.map(({ href, label, icon: Icon }) => (
+            <DropdownMenuItem
+              key={href}
+              asChild
+              className={cn(
+                itemClass,
+                'aria-[current=page]:bg-tonal aria-[current=page]:text-tonal-foreground aria-[current=page]:data-[highlighted]:bg-[color-mix(in_oklab,var(--primary)_14%,var(--tonal))]'
+              )}
+            >
+              <Link href={href} aria-current={pathname === href ? 'page' : undefined}>
+                <Icon />
+                <span>{label}</span>
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
 
-        <DropdownMenuItem asChild>
-          <Link href={`/users/${id}`}>
-            <UserIcon />
-            <span>Profile</span>
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href='/me/posts'>
-            <FileText />
-            <span>My posts</span>
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href='/bookmarks'>
-            <Bookmark />
-            <span>Bookmarks</span>
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href='/roadmaps'>
-            <Compass />
-            <span>Roadmaps</span>
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href='/snippets'>
-            <SquareTerminal />
-            <span>Snippet vault</span>
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href='/newsletter'>
-            <Mail />
-            <span>Newsletter</span>
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href='/me/settings'>
-            <Settings />
-            <span>Account settings</span>
-          </Link>
-        </DropdownMenuItem>
-        {role === 'admin' && (
-          <DropdownMenuItem asChild>
-            <Link href='/admin'>
-              <ShieldCheck />
-              <span>Admin</span>
-            </Link>
+        <DropdownMenuGroup className='group-list'>
+          <DropdownMenuItem variant='destructive' className={itemClass} onClick={() => signOut()}>
+            <LogOut />
+            <span>Log out</span>
           </DropdownMenuItem>
-        )}
-
-        <DropdownMenuSeparator />
-
-        <DropdownMenuItem variant='destructive' onClick={() => signOut()}>
-          <LogOut />
-          <span>Log out</span>
-        </DropdownMenuItem>
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )

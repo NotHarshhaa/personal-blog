@@ -74,7 +74,7 @@ export const AlignDropdown = ({ editor }: AlignDropdownProps) => {
           <DropdownMenuTrigger asChild>
             <button
               type='button'
-              className='text-muted-foreground hover:bg-muted hover:text-foreground inline-flex size-8 items-center justify-center gap-0.5 rounded-md'
+              className='text-muted-foreground hover:bg-primary/10 hover:text-foreground inline-flex size-9 items-center justify-center gap-0.5 rounded-full'
               aria-label='Text alignment'
             >
               {getActiveIcon()}

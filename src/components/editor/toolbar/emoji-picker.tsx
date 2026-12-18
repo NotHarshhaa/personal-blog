@@ -287,7 +287,7 @@ export const EmojiPicker = ({ editor }: EmojiPickerProps) => {
       <DropdownMenuTrigger asChild>
         <button
           type='button'
-          className='text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring inline-flex size-8 items-center justify-center rounded-lg transition-colors select-none focus-visible:ring-1 focus-visible:outline-hidden'
+          className='text-muted-foreground hover:bg-primary/10 hover:text-foreground focus-visible:ring-ring inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors select-none focus-visible:ring-1 focus-visible:outline-hidden'
           aria-label='Insert emoji'
         >
           <SmileIcon className='size-4' />

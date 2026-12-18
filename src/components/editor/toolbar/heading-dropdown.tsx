@@ -72,8 +72,8 @@ export const HeadingDropdown = ({ editor }: HeadingDropdownProps) => {
         <button
           type='button'
           className={cn(
-            'inline-flex h-8 items-center gap-1.5 px-2 text-xs font-medium transition-colors select-none',
-            'text-muted-foreground hover:bg-muted hover:text-foreground',
+            'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors select-none',
+            'text-muted-foreground hover:bg-primary/10 hover:text-foreground',
             'focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-hidden',
             activeOption && activeOption.level > 0 && 'text-foreground'
           )}

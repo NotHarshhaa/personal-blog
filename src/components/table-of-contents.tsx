@@ -14,6 +14,8 @@ import {
 import { useArticleProgress } from '@/hooks/use-article-progress'
 import { cn } from '@/utils'
 
+import { floatingButtonClass } from './section'
+
 /** Distance from the top of the window, just below the sticky header */
 const READING_LINE = 160
 
@@ -238,9 +240,8 @@ export const TableOfContents = ({ content, minutes, className }: TableOfContents
         <Dialog open={isMobileOpen} onOpenChange={setIsMobileOpen}>
           <DialogTrigger asChild>
             <Button
-              variant='outline'
-              size='icon-lg'
-              className='rounded-full shadow-md'
+              variant='secondary'
+              className={floatingButtonClass}
               aria-label='Open table of contents'
             >
               <List className='size-5' />

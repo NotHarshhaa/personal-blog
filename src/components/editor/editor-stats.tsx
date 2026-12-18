@@ -64,7 +64,7 @@ export const EditorStats = ({ text }: EditorStatsProps) => {
   const readingMinutes = Math.max(1, Math.ceil(words / 200))
 
   return (
-    <div className='border-border text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5 text-sm'>
+    <div className='text-muted-foreground flex flex-wrap items-center justify-between gap-2 px-5 pb-4 text-sm sm:px-6'>
       <div className='flex items-center gap-3'>
         <Dialog open={isHelpOpen} onOpenChange={setIsHelpOpen}>
           <DialogTrigger asChild>

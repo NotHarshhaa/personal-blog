@@ -90,8 +90,8 @@ export const ColorPicker = ({ editor }: ColorPickerProps) => {
         <button
           type='button'
           className={cn(
-            'inline-flex size-8 items-center justify-center text-sm font-medium transition-colors select-none',
-            'text-muted-foreground hover:bg-muted hover:text-foreground',
+            'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-sm font-medium transition-colors select-none',
+            'text-muted-foreground hover:bg-primary/10 hover:text-foreground',
             'focus-visible:ring-ring focus-visible:ring-1 focus-visible:outline-hidden',
             (Boolean(currentColor) || Boolean(currentHighlight)) &&
               'bg-tonal text-tonal-foreground font-semibold'

@@ -71,3 +71,10 @@ export const tagLinkClass = cn(tagClass, 'hover:bg-primary/10 hover:text-primary
 /** Round 44px icon button used in the header and footer. */
 export const iconButtonClass =
   'text-muted-foreground hover:bg-muted hover:text-foreground relative inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors'
+
+/**
+ * Round 44px button that floats over the page. Filled, because content scrolls behind it, so the
+ * hover color has to stay opaque too.
+ */
+export const floatingButtonClass =
+  'bg-tonal text-tonal-foreground hover:bg-primary hover:text-primary-foreground size-11 rounded-full p-0 shadow-md active:rounded-full'

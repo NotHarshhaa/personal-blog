@@ -4,6 +4,9 @@ import { ArrowUp } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui'
+import { cn } from '@/lib/utils'
+
+import { floatingButtonClass } from './section'
 
 const STROKE = 2 * Math.PI * 18
 
@@ -55,13 +58,12 @@ const ScrollToTop = () => {
   return (
     <Button
       onClick={scrollToTop}
-      size='icon'
-      variant='outline'
-      className='fixed right-4 bottom-4 z-30 size-11 rounded-full shadow-md sm:right-6 sm:bottom-6'
+      variant='secondary'
+      className={cn(floatingButtonClass, 'fixed right-4 bottom-4 z-30 sm:right-6 sm:bottom-6')}
       aria-label={`Scroll to top (${Math.round(progress * 100)}% read)`}
       title={`${Math.round(progress * 100)}% read`}
     >
-      <ArrowUp className='size-4' />
+      <ArrowUp className='size-5' />
       <svg
         aria-hidden
         viewBox='0 0 40 40'
@@ -72,7 +74,7 @@ const ScrollToTop = () => {
           cy='20'
           r='18'
           fill='none'
-          stroke='var(--primary)'
+          stroke='currentColor'
           strokeWidth='2'
           strokeLinecap='round'
           strokeDasharray={STROKE}

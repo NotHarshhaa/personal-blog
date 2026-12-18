@@ -39,7 +39,11 @@ type ToolbarProps = {
 
 export const Toolbar = ({ editor, onMetadataExtracted }: ToolbarProps) => {
   return (
-    <nav className='flex flex-wrap items-center gap-0.5' aria-label='Rich text editor toolbar'>
+    <nav
+      // One scrolling row on phones, where wrapping would cover half the screen
+      className='flex items-center gap-0.5 max-sm:[scrollbar-width:none]! max-sm:overflow-x-auto max-sm:*:shrink-0 sm:flex-wrap'
+      aria-label='Rich text editor toolbar'
+    >
       {/* History Actions */}
       <div className='flex items-center gap-0.5'>
         <ToolbarButton

@@ -6,7 +6,7 @@ import '@/styles/editor.css'
 
 import { EditorContent, type EditorEvents, type EditorOptions, useEditor } from '@tiptap/react'
 import { Loader2Icon } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 
 import { cn } from '@/utils'
 
@@ -38,7 +38,6 @@ export const Editor = (props: EditorProps) => {
     showBubbleMenu = true
   } = props
 
-  const [isFocused, setIsFocused] = useState(false)
   const editorRef = useRef<HTMLDivElement>(null)
 
   const isEditable = options?.editable !== false
@@ -50,7 +49,7 @@ export const Editor = (props: EditorProps) => {
       attributes: {
         class: cn(
           'prose max-w-none flex-1 transition-all focus:outline-none',
-          isEditable ? 'min-h-[320px] p-3 sm:min-h-[380px] sm:p-5' : 'min-h-0 p-0'
+          isEditable ? 'min-h-[320px] p-5 sm:min-h-[380px] sm:p-6' : 'min-h-0 p-0'
         ),
         placeholder
       }
@@ -65,7 +64,7 @@ export const Editor = (props: EditorProps) => {
 
   if (!editor) {
     return (
-      <div className='border-border bg-card/50 flex min-h-[220px] items-center justify-center rounded-xl border'>
+      <div className='flex min-h-[220px] items-center justify-center'>
         <Loader2Icon className='text-muted-foreground size-7 animate-spin' />
       </div>
     )
@@ -78,8 +77,6 @@ export const Editor = (props: EditorProps) => {
       ref={editorRef}
       className={cn(
         'group relative flex w-full flex-col overflow-x-clip transition-all duration-200',
-        isEditable && 'border-border bg-background rounded-xl border',
-        isFocused && isEditable && 'border-foreground/50',
         className
       )}
     >
@@ -88,7 +85,7 @@ export const Editor = (props: EditorProps) => {
 
       {/* Main Sticky Toolbar */}
       {isEditable && showToolbar && (
-        <div className='border-border/80 bg-card/95 sticky top-0 z-20 border-b px-2 py-1.5'>
+        <div className='bg-muted sticky top-16 z-20 mx-2 rounded-[1.375rem] p-1 sm:mx-3'>
           <Toolbar editor={editor} onMetadataExtracted={onMetadataExtracted} />
         </div>
       )}
@@ -98,8 +95,6 @@ export const Editor = (props: EditorProps) => {
         editor={editor}
         className='w-full flex-1 bg-transparent'
         aria-label='Rich text editor'
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
       />
 
       {/* Real-time word/char stats and shortcuts */}

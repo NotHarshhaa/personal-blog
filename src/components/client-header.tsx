@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import { buttonVariants } from '@/components/ui'
+import { Button, buttonVariants } from '@/components/ui'
 import { SITE_NAME } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 import { formatPostDate } from '@/utils/format-post-date'
@@ -242,9 +242,11 @@ const ClientHeader = ({ user }: Props) => {
 
   const notificationsList =
     notifications.length === 0 ? (
-      <p className='text-muted-foreground px-4 py-8 text-center text-sm'>No notifications yet</p>
+      <p className='bg-card text-muted-foreground rounded-2xl px-4 py-8 text-center text-sm'>
+        No notifications yet
+      </p>
     ) : (
-      <ul className='divide-border divide-y'>
+      <ul className='group-list'>
         {notifications.map((notif) => {
           const isRead = readIds.includes(notif.id)
           return (
@@ -252,7 +254,7 @@ const ClientHeader = ({ user }: Props) => {
               <button
                 type='button'
                 onClick={() => handleNotificationClick(notif.id, notif.postId)}
-                className='hover:bg-muted flex w-full cursor-pointer gap-3 px-4 py-3 text-left transition-colors focus-visible:-outline-offset-2'
+                className='flex w-full cursor-pointer gap-3 rounded-[inherit] px-4 py-3 text-left transition-colors hover:bg-[color-mix(in_oklab,var(--primary)_8%,var(--card))]'
               >
                 <span
                   aria-hidden
@@ -286,27 +288,25 @@ const ClientHeader = ({ user }: Props) => {
     )
 
   const notificationsPanel = (
-    <div className='border-border bg-popover overflow-hidden rounded-2xl border lg:shadow-lg'>
-      <div className='border-border flex min-h-12 items-center justify-between gap-3 border-b px-4 py-2'>
-        <h2 className='text-base font-semibold'>Notifications</h2>
-        {unread > 0 ? (
-          <button
-            type='button'
-            onClick={handleClearAll}
-            className='text-primary cursor-pointer text-sm font-medium hover:underline'
-          >
+    <div className='bg-muted space-y-1.5 rounded-[2.125rem] p-1.5 lg:shadow-lg'>
+      <div className='bg-card flex min-h-16 items-center justify-between gap-3 rounded-2xl py-2 pr-2.5 pl-5'>
+        <div>
+          <h2 className='text-base font-semibold'>Notifications</h2>
+          {notifications.length > 0 && (
+            <p className='text-muted-foreground text-sm'>
+              {unread > 0 ? `${notifications.length} total, ${unread} new` : 'All caught up'}
+            </p>
+          )}
+        </div>
+        {unread > 0 && (
+          <Button variant='secondary' size='sm' onClick={handleClearAll}>
             Mark all as read
-          </button>
-        ) : (
-          <span className='text-muted-foreground text-sm'>All caught up</span>
+          </Button>
         )}
       </div>
-      <div className='max-h-80 overflow-y-auto overscroll-contain'>{notificationsList}</div>
-      {notifications.length > 0 && (
-        <p className='border-border text-muted-foreground border-t px-4 py-2 text-sm'>
-          {notifications.length} total{unread > 0 && `, ${unread} new`}
-        </p>
-      )}
+      <div className='max-h-88 [scrollbar-width:none]! overflow-y-auto overscroll-contain rounded-2xl'>
+        {notificationsList}
+      </div>
     </div>
   )
 
