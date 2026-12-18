@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils'
 import { formatPostDate } from '@/utils/format-post-date'
 
 import CommandMenu from './command-menu'
+import KeyboardShortcuts from './keyboard-shortcuts'
 import Menu from './menu'
 import NewPostButton from './new-post-button.lazy'
 import { iconButtonClass } from './section'
@@ -517,6 +518,7 @@ const ClientHeader = ({ user }: Props) => {
         </div>
       )}
 
+      <KeyboardShortcuts onOpenSearch={() => setIsCommandOpen(true)} />
       <CommandMenu
         open={isCommandOpen}
         onOpenChange={setIsCommandOpen}

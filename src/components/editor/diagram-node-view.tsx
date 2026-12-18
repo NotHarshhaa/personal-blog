@@ -19,20 +19,7 @@ import { toast } from 'sonner'
 
 import { cn } from '@/lib/utils'
 
-export const DEFAULT_DIAGRAM_TEMPLATE = `flowchart LR
-    Client([Client / Browser]) --> WAF[Cloudflare / AWS WAF]
-    WAF --> Ingress[Traefik / NGINX Ingress]
-    
-    subgraph K8S ["Kubernetes Cluster (0px Radius)"]
-        direction TB
-        Ingress --> APIGateway[API Gateway]
-        APIGateway --> AuthSvc[Auth Service]
-        APIGateway --> CoreAPI[Core Service]
-        CoreAPI --> Cache[(Redis Cache)]
-    end
-    
-    CoreAPI --> DB[(PostgreSQL + pgvector)]
-    CoreAPI --> S3[(Object Store)]`
+import { DEFAULT_DIAGRAM_TEMPLATE } from './diagram-template'
 
 const ARCHITECTURE_TEMPLATES = [
   {
@@ -90,6 +77,7 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
 
   const reactId = useId().replaceAll(':', '_')
   const diagramId = `mermaid_diag_${reactId}`
+  const renderCountRef = useRef(0)
   const textareaId = `mermaid_input_${reactId}`
   const captionInputId = `mermaid_caption_${reactId}`
 
@@ -143,7 +131,10 @@ export const DiagramNodeView = ({ node, updateAttributes, editor }: ReactNodeVie
           themeVariables: isDark ? darkColors : lightColors
         })
 
-        const renderContainerId = `${diagramId}_render`
+        // Mermaid first removes any element that already has this id, so reusing
+        // it would delete the diagram on screen
+        renderCountRef.current += 1
+        const renderContainerId = `${diagramId}_render_${renderCountRef.current}`
         const { svg } = await mermaid.render(renderContainerId, codeToRender)
 
         setSvgHtml(svg)

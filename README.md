@@ -23,6 +23,10 @@
 - ❤️ **Like Button**: Like and unlike blog posts
 - 📝 **Drafts**: Save your blog posts as drafts
 - 🔒 **Visibility Control**: Choose public or private for your posts
+- 📖 **Continue Reading**: Pick up unfinished articles from the home page, and see which ones you have read
+- 🔠 **Reading Settings**: Change the text size, typeface and line spacing of articles
+- 🗂️ **Article List View**: Browse the archive by year, with filters you can share as a link
+- ⌨️ **Keyboard Shortcuts**: Press `?` to see them all
 
 ## 🚀 **Getting Started**
 

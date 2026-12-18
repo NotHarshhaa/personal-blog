@@ -5,6 +5,8 @@ import { db } from '@/db'
 import { posts } from '@/db/schema'
 import { withPostEngagement } from '@/utils/get-seeded-view-count'
 
+import { postExtras } from './post-extras'
+
 /** Shared by every section of a page, so one visit runs the query once */
 export const getPosts = cache(async () => {
   const result = await db.query.posts.findMany({
@@ -21,6 +23,7 @@ export const getPosts = cache(async () => {
       baselineLikes: true,
       tags: true
     },
+    extras: postExtras,
     with: {
       user: {
         columns: {

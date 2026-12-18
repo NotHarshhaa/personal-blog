@@ -182,7 +182,7 @@ const TerminalConsole = ({ posts, className }: Readonly<TerminalConsoleProps>) =
             return
           }
           push('output', `→ filtering by #${match}`)
-          router.push(`/?tag=${encodeURIComponent(match)}`)
+          router.push(`/posts?tag=${encodeURIComponent(match)}`)
         },
         goto: () => {
           if (!arg.startsWith('/')) {

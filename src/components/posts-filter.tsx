@@ -2,12 +2,13 @@
 
 import type { User } from '@/db/schema'
 
-import { Search, TagIcon, X } from 'lucide-react'
+import { LayoutGridIcon, ListIcon, Search, TagIcon, X } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Frame } from '@/components/frame'
 import PostCard, { type PostCardProps } from '@/components/post-card'
+import PostsArchive from '@/components/posts-archive'
 import { pillClass, pillRowClass, tagClass } from '@/components/section'
 import {
   Button,
@@ -18,7 +19,7 @@ import {
   SelectValue
 } from '@/components/ui'
 import { SITE_TOPICS } from '@/lib/constants'
-import { normalizeTag, type Topic, TOPIC_LABELS, TOPIC_TAGS } from '@/lib/topics'
+import { getTopic, normalizeTag, type Topic, TOPIC_LABELS, TOPIC_TAGS } from '@/lib/topics'
 import { cn } from '@/utils'
 
 type PostsFilterProps = {
@@ -45,6 +46,33 @@ const SORT_OPTIONS: Array<{ value: SortOption; label: string }> = [
   { value: 'trending', label: 'Trending' }
 ]
 
+const VIEW_OPTIONS = [
+  { value: null, label: 'Cards', icon: LayoutGridIcon },
+  { value: 'list', label: 'List', icon: ListIcon }
+] as const
+
+/** How fast articles drop down the trending order as they get older */
+const TRENDING_GRAVITY = 1.2
+const DAY_MS = 24 * 60 * 60 * 1000
+
+const getTrendingScore = (post: PostCardProps['post']) => {
+  const ageDays = Math.max(0, Date.now() - post.createdAt.getTime()) / DAY_MS
+  return (post.likeCount * 10 + post.views) / Math.pow(ageDays + 2, TRENDING_GRAVITY)
+}
+
+const SEARCH_DEBOUNCE_MS = 250
+
+const isSortOption = (value: string | null): value is SortOption =>
+  SORT_OPTIONS.some((option) => option.value === value)
+
+const isCategory = (value: string | null): value is CategoryFilter =>
+  CATEGORY_TABS.some((tab) => tab.id === value)
+
+const matchesSearch = (post: PostCardProps['post'], words: string[]) => {
+  const text = [post.title, post.description ?? '', ...(post.tags ?? [])].join(' ').toLowerCase()
+  return words.every((word) => text.includes(word))
+}
+
 /** Four rows of two, about level with the sidebar */
 const HOME_POST_COUNT = 8
 
@@ -52,62 +80,90 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const tagParam = searchParams.get('tag')
+  // Filters live in the URL, so they survive a reload and can be shared
+  const selectedTag = searchParams.get('tag')
+  const sortParam = searchParams.get('sort')
+  const sortBy = isSortOption(sortParam) ? sortParam : 'newest'
+  const topicParam = searchParams.get('topic')
+  const activeCategory = isCategory(topicParam) ? topicParam : 'all'
+  const isListView = layout === 'full' && searchParams.get('view') === 'list'
+  const searchParam = searchParams.get('q') ?? ''
 
-  const [sortBy, setSortBy] = useState<SortOption>('newest')
-  const [selectedTag, setSelectedTag] = useState<string | null>(tagParam)
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all')
-  const [searchQuery, setSearchQuery] = useState('')
+  // The field keeps its own value, because the URL is updated after typing stops
+  const [searchQuery, setSearchQuery] = useState(searchParam)
+  const lastSearchRef = useRef(searchParam)
   const [showAllTags, setShowAllTags] = useState(false)
   const [showAllPosts, setShowAllPosts] = useState(layout === 'full')
 
+  const replaceParams = (changes: Record<string, string | null>) => {
+    const params = new URLSearchParams(globalThis.location.search)
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) params.set(key, value)
+      else params.delete(key)
+    }
+    const query = params.toString()
+    globalThis.history.replaceState(null, '', query ? `${pathname}?${query}` : pathname)
+  }
+
+  // Follow the URL when something else changed it, such as a link or the back button
   useEffect(() => {
-    setSelectedTag(tagParam)
-  }, [tagParam])
+    if (searchParam === lastSearchRef.current) return
+    lastSearchRef.current = searchParam
+    setSearchQuery(searchParam)
+  }, [searchParam])
+
+  useEffect(() => {
+    const query = searchQuery.trim()
+    if (query === lastSearchRef.current) return
+
+    const timer = setTimeout(() => {
+      lastSearchRef.current = query
+      replaceParams({ q: query })
+    }, SEARCH_DEBOUNCE_MS)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only typing should start the timer
+  }, [searchQuery])
 
   const handleSelectTag = (tag: string | null) => {
-    setSelectedTag(tag)
-    const params = new URLSearchParams(searchParams.toString())
-    if (tag) {
-      params.set('tag', tag)
-    } else {
-      params.delete('tag')
-    }
-    const query = params.toString() ? `?${params.toString()}` : ''
-    router.push(`${pathname}${query}`, { scroll: false })
+    const params = new URLSearchParams(globalThis.location.search)
+    if (tag) params.set('tag', tag)
+    else params.delete('tag')
+    const query = params.toString()
+    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false })
   }
 
   const handleClearAllFilters = () => {
-    handleSelectTag(null)
+    lastSearchRef.current = ''
     setSearchQuery('')
-    setActiveCategory('all')
+    replaceParams({ tag: null, topic: null, q: null })
   }
-
-  // Derive all active tags from posts, prioritizing SITE_TOPICS
-  const allTags = useMemo(() => {
-    const postTagSet = new Set<string>()
-    for (const p of posts) {
-      if (p.tags) {
-        for (const t of p.tags) postTagSet.add(t)
-      }
-    }
-
-    return Array.from(new Set([...SITE_TOPICS, ...Array.from(postTagSet)]))
-  }, [posts])
 
   // Count posts per tag for visual tag counts
   const tagCounts = useMemo(() => {
     const map = new Map<string, number>()
-    for (const p of posts) {
-      if (p.tags) {
-        for (const t of p.tags) {
-          const lower = t.toLowerCase().trim()
-          map.set(lower, (map.get(lower) ?? 0) + 1)
-        }
-      }
+    for (const tag of posts.flatMap((post) => post.tags ?? [])) {
+      const key = normalizeTag(tag)
+      map.set(key, (map.get(key) ?? 0) + 1)
     }
     return map
   }, [posts])
+
+  // Tags in use: the site's main topics first, then the most used.
+  // Tags that differ only in case are one tag.
+  const allTags = useMemo(() => {
+    const used = new Map<string, string>()
+    for (const tag of [...SITE_TOPICS, ...posts.flatMap((post) => post.tags ?? [])]) {
+      const key = normalizeTag(tag)
+      if (tagCounts.has(key) && !used.has(key)) used.set(key, tag)
+    }
+
+    const mainKeys = new Set(SITE_TOPICS.map((topic) => normalizeTag(topic)))
+    const rank = (key: string) =>
+      mainKeys.has(key) ? Number.POSITIVE_INFINITY : (tagCounts.get(key) ?? 0)
+    return [...used]
+      .sort(([a], [b]) => (rank(a) === rank(b) ? 0 : rank(b) - rank(a)))
+      .map(([, tag]) => tag)
+  }, [posts, tagCounts])
 
   // Filter tags based on selected category tab
   const visibleTags = useMemo(() => {
@@ -122,7 +178,12 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
 
     if (activeCategory !== 'all') {
       const topics = TOPIC_TAGS[activeCategory]
-      result = result.filter((post) => post.tags?.some((tag) => topics.has(normalizeTag(tag))))
+      result = result.filter(
+        (post) =>
+          // The topic on the card, which articles without tags have as well
+          getTopic(post) === activeCategory ||
+          post.tags?.some((tag) => topics.has(normalizeTag(tag)))
+      )
     }
 
     if (selectedTag) {
@@ -132,15 +193,8 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
       )
     }
 
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim()
-      result = result.filter((post) => {
-        const matchTitle = post.title.toLowerCase().includes(q)
-        const matchDesc = post.description?.toLowerCase().includes(q) ?? false
-        const matchTags = post.tags?.some((t) => t.toLowerCase().includes(q)) ?? false
-        return matchTitle || matchDesc || matchTags
-      })
-    }
+    const words = searchQuery.toLowerCase().split(/\s+/).filter(Boolean)
+    if (words.length > 0) result = result.filter((post) => matchesSearch(post, words))
 
     return result
   }, [posts, activeCategory, selectedTag, searchQuery])
@@ -163,17 +217,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
         })
       }
       case 'trending': {
-        return sorted.sort((a, b) => {
-          const aScore =
-            a.likeCount * 10 +
-            a.views +
-            (Date.now() - a.createdAt.getTime()) / (1000 * 60 * 60 * 24)
-          const bScore =
-            b.likeCount * 10 +
-            b.views +
-            (Date.now() - b.createdAt.getTime()) / (1000 * 60 * 60 * 24)
-          return bScore - aScore
-        })
+        return sorted.sort((a, b) => getTrendingScore(b) - getTrendingScore(a))
       }
       default: {
         return sorted
@@ -181,7 +225,8 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
     }
   }, [filteredPosts, sortBy])
 
-  const hasActiveFilter = Boolean(selectedTag) || searchQuery !== '' || activeCategory !== 'all'
+  const hasActiveFilter =
+    Boolean(selectedTag) || searchQuery.trim() !== '' || activeCategory !== 'all'
   const showFeaturedLead =
     layout === 'full' && !hasActiveFilter && sortBy === 'newest' && sortedPosts.length > 2
 
@@ -249,6 +294,35 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
             )}
           </p>
         </div>
+        {layout === 'full' && (
+          <div
+            role='group'
+            aria-label='Layout'
+            className='flex gap-0.5 overflow-hidden rounded-full'
+          >
+            {VIEW_OPTIONS.map(({ value, label, icon: Icon }) => {
+              const isActive = isListView === (value === 'list')
+              return (
+                <button
+                  key={label}
+                  type='button'
+                  onClick={() => replaceParams({ view: value })}
+                  aria-label={label}
+                  aria-pressed={isActive}
+                  title={label}
+                  className={cn(
+                    'flex h-11 w-14 cursor-pointer items-center justify-center transition-[background-color,border-radius] duration-200 focus-visible:-outline-offset-4',
+                    isActive
+                      ? 'bg-primary text-primary-foreground rounded-3xl'
+                      : 'bg-tonal text-tonal-foreground hover:bg-tonal/70 rounded-md'
+                  )}
+                >
+                  <Icon className='size-5' />
+                </button>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       <div className='mt-4 flex gap-2'>
@@ -269,7 +343,12 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
             </button>
           )}
         </div>
-        <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
+        <Select
+          value={sortBy}
+          onValueChange={(value) =>
+            replaceParams({ sort: value === 'newest' ? null : (value as SortOption) })
+          }
+        >
           <SelectTrigger
             aria-label='Sort articles'
             className='bg-card h-14! shrink-0 rounded-full border-transparent px-5 sm:w-36'
@@ -291,7 +370,7 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
           <button
             key={tab.id}
             type='button'
-            onClick={() => setActiveCategory(tab.id)}
+            onClick={() => replaceParams({ topic: tab.id === 'all' ? null : tab.id })}
             className={pillClass(activeCategory === tab.id)}
             aria-pressed={activeCategory === tab.id}
           >
@@ -342,7 +421,14 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
         )}
       </div>
 
-      {sortedPosts.length === 0 ? (
+      {sortedPosts.length > 0 && isListView && (
+        <PostsArchive
+          posts={sortedPosts}
+          groupByYear={sortBy === 'newest' || sortBy === 'oldest'}
+        />
+      )}
+
+      {sortedPosts.length === 0 && (
         <Frame className='mt-6 flex flex-col items-center px-5 py-14 text-center'>
           <span className='bg-tonal text-tonal-foreground mb-4 flex size-14 items-center justify-center rounded-2xl'>
             <TagIcon className='size-6' />
@@ -358,7 +444,9 @@ export const PostsFilter = ({ posts, user, layout = 'full' }: PostsFilterProps) 
             ))}
           </div>
         </Frame>
-      ) : (
+      )}
+
+      {sortedPosts.length > 0 && !isListView && (
         <div
           className={cn('mt-6 grid gap-4 sm:grid-cols-2', layout === 'full' && 'lg:grid-cols-3')}
         >

@@ -1,7 +1,7 @@
 'use client'
 
 import { List } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import {
   Button,
@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger
 } from '@/components/ui'
+import { useArticleProgress } from '@/hooks/use-article-progress'
 import { cn } from '@/utils'
 
 /** Distance from the top of the window, just below the sticky header */
@@ -22,12 +23,23 @@ type Heading = {
   level: number
 }
 
+/** KaTeX repeats every formula as hidden MathML, which must not end up in the list. */
+const getVisibleText = (heading: Element) => {
+  const copy = heading.cloneNode(true) as Element
+  for (const hidden of copy.querySelectorAll('.katex-mathml')) hidden.remove()
+  return copy.textContent.trim()
+}
+
 type TableOfContentsProps = {
   content: string
+  /** Reading time of the whole article */
+  minutes: number
   className?: string
 }
 
-export const TableOfContents = ({ content, className }: TableOfContentsProps) => {
+export const TableOfContents = ({ content, minutes, className }: TableOfContentsProps) => {
+  const progress = useArticleProgress()
+  const minutesLeft = Math.ceil(minutes * (1 - progress))
   const [headings, setHeadings] = useState<Heading[]>([])
   const [activeId, setActiveId] = useState<string>('')
   const [isMobileOpen, setIsMobileOpen] = useState(false)
@@ -77,7 +89,7 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
           heading.id = id
         }
 
-        extractedHeadings.push({ id, text: text.trim(), level })
+        extractedHeadings.push({ id, text: getVisibleText(heading), level })
       }
 
       setHeadings(extractedHeadings)
@@ -153,11 +165,6 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
     }
   }
 
-  const activeIndex = useMemo(() => {
-    const idx = headings.findIndex((h) => h.id === activeId)
-    return idx === -1 ? 1 : idx + 1
-  }, [headings, activeId])
-
   // Keep the active entry visible in the sidebar. Only the sidebar scrolls:
   // scrollIntoView would also move the page itself.
   const sidebarRef = useRef<HTMLElement | null>(null)
@@ -221,7 +228,7 @@ export const TableOfContents = ({ content, className }: TableOfContentsProps) =>
         <p className='mb-3 flex items-baseline justify-between gap-2 font-semibold'>
           On this page
           <span className='text-muted-foreground text-sm font-normal tabular-nums'>
-            {activeIndex} of {headings.length}
+            {minutesLeft > 0 ? `${minutesLeft} min left` : 'Finished'}
           </span>
         </p>
         {renderTocItems()}

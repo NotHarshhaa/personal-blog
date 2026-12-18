@@ -3,13 +3,10 @@ import {
   InputRule,
   Node,
   type Range,
-  ReactNodeViewRenderer,
   type SingleCommands
-} from '@tiptap/react'
+} from '@tiptap/core'
 
-import { MathNodeView } from './math-node-view'
-
-declare module '@tiptap/react' {
+declare module '@tiptap/core' {
   interface Commands<ReturnType> {
     math: {
       setMath: (attrs: { latex: string; display?: boolean }) => ReturnType
@@ -66,10 +63,6 @@ export const MathExtension = Node.create({
         class: isDisplay ? 'tiptap-math-block my-4 text-center' : 'tiptap-math inline-block mx-0.5'
       }
     ]
-  },
-
-  addNodeView() {
-    return ReactNodeViewRenderer(MathNodeView)
   },
 
   addCommands() {

@@ -3,13 +3,12 @@ import {
   InputRule,
   Node,
   type Range,
-  ReactNodeViewRenderer,
   type SingleCommands
-} from '@tiptap/react'
+} from '@tiptap/core'
 
-import { DEFAULT_DIAGRAM_TEMPLATE, DiagramNodeView } from './diagram-node-view'
+import { DEFAULT_DIAGRAM_TEMPLATE } from './diagram-template'
 
-declare module '@tiptap/react' {
+declare module '@tiptap/core' {
   interface Commands<ReturnType> {
     diagram: {
       setDiagram: (attrs?: { code?: string; caption?: string }) => ReturnType
@@ -64,10 +63,6 @@ export const DiagramExtension = Node.create({
         class: 'tiptap-diagram my-6 w-full not-prose'
       }
     ]
-  },
-
-  addNodeView() {
-    return ReactNodeViewRenderer(DiagramNodeView)
   },
 
   addCommands() {

@@ -2,16 +2,24 @@ import { EyeIcon, HeartIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { Section, tagClass } from '@/components/section'
+import { getTopic } from '@/lib/topics'
 import { getPosts } from '@/queries/get-posts'
 import { formatPostDate } from '@/utils/format-post-date'
+import { getReadingMinutes } from '@/utils/get-reading-minutes'
 
 type RelatedPostsProps = {
   currentPostId: string
+  currentPostTitle: string
   currentPostTags: string[]
 }
 
-const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProps) => {
+const RelatedPosts = async ({
+  currentPostId,
+  currentPostTitle,
+  currentPostTags
+}: RelatedPostsProps) => {
   const { posts } = await getPosts()
+  const currentTopic = getTopic({ title: currentPostTitle, tags: currentPostTags })
 
   const candidates = posts
     .filter((post) => post.id !== currentPostId)
@@ -28,7 +36,8 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
           createdAt: new Date(post.createdAt)
         },
         sharedTags,
-        score: sharedTags.length
+        // Not every article has tags, so the topic counts as well
+        score: sharedTags.length * 2 + (getTopic(post) === currentTopic ? 1 : 0)
       }
     })
 
@@ -66,6 +75,7 @@ const RelatedPosts = async ({ currentPostId, currentPostTags }: RelatedPostsProp
                 <time dateTime={post.createdAt.toISOString()}>
                   {formatPostDate(post.createdAt, { relative: true })}
                 </time>
+                <span>{getReadingMinutes(post.wordCount)} min read</span>
                 <span className='inline-flex items-center gap-1.5 tabular-nums'>
                   <EyeIcon aria-hidden className='size-4' />
                   {post.views.toLocaleString()}

@@ -2,18 +2,21 @@
 
 import type { Like, Post, User } from '@/db/schema'
 
-import { EyeIcon, FlameIcon, HeartIcon } from 'lucide-react'
+import { CircleCheckIcon, EyeIcon, FlameIcon, HeartIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { memo } from 'react'
-import readingTime from 'reading-time'
 
+import ReadingMeter from '@/components/reading-meter'
 import { tagClass } from '@/components/section'
 import TopicIcon from '@/components/topic-icon'
 import { Badge } from '@/components/ui/badge'
+import { useReadingHistory } from '@/hooks/use-reading-history'
+import { isFinished, isInProgress } from '@/lib/reading-history'
 import { getTopic, TOPIC_LABELS } from '@/lib/topics'
 import { cn } from '@/utils'
 import { formatPostDate } from '@/utils/format-post-date'
+import { getReadingMinutes } from '@/utils/get-reading-minutes'
 
 import Controls from './controls'
 import UserAvatar from './user-avatar'
@@ -24,7 +27,7 @@ export type PostCardProps = {
     tags?: string[]
     likes: Array<Pick<Like, 'id'> & { userId?: string }>
     likeCount: number
-    content?: string | null
+    wordCount: number
   } & {
     user: Pick<User, 'name' | 'image' | 'id'>
   }
@@ -73,7 +76,7 @@ const PostTags = ({ tags, activeTag, onSelect }: PostTagsProps) => (
 type PostNumbersProps = {
   views: number
   likeCount: number
-  readTime: string | null
+  readTime: string
   isPopular: boolean
   isUserLiked: boolean
 }
@@ -102,7 +105,7 @@ const PostNumbers = ({ views, likeCount, readTime, isPopular, isUserLiked }: Pos
         {likeCount.toLocaleString()}
         <span className='sr-only'>likes</span>
       </span>
-      {readTime && <span>{readTime}</span>}
+      <span>{readTime}</span>
     </p>
   )
 }
@@ -153,9 +156,10 @@ const PostCard = memo((props: PostCardProps) => {
     user: author
   } = post
   const router = useRouter()
+  const reading = useReadingHistory()[id]
 
   const href = `/${published ? 'posts' : 'editor'}/${id}`
-  const readTime = post.content ? readingTime(post.content).text : null
+  const readTime = `${getReadingMinutes(post.wordCount)} min read`
   const topic = getTopic(post)
   const isNew = published && Date.now() - createdAt.getTime() < 7 * 24 * 60 * 60 * 1000
   const isPopular = published && (views >= 1000 || likeCount >= 30)
@@ -168,7 +172,7 @@ const PostCard = memo((props: PostCardProps) => {
     if (onTagClick) {
       onTagClick(tag)
     } else {
-      router.push(`/?tag=${encodeURIComponent(tag)}`)
+      router.push(`/posts?tag=${encodeURIComponent(tag)}`)
     }
   }
 
@@ -200,6 +204,12 @@ const PostCard = memo((props: PostCardProps) => {
             </Badge>
           )}
           {!published && <Badge variant='warning'>Draft</Badge>}
+          {isFinished(reading) && (
+            <span className='text-primary inline-flex items-center gap-1.5 text-sm font-medium'>
+              <CircleCheckIcon aria-hidden className='size-4' />
+              Read
+            </span>
+          )}
         </div>
 
         <h3
@@ -262,6 +272,10 @@ const PostCard = memo((props: PostCardProps) => {
           </div>
         </div>
       </div>
+
+      {reading && isInProgress(reading) && (
+        <ReadingMeter progress={reading.progress} className='absolute inset-x-0 bottom-0' />
+      )}
     </article>
   )
 })

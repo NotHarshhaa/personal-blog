@@ -8,6 +8,7 @@ import {
   DicesIcon,
   FileTextIcon,
   HomeIcon,
+  KeyboardIcon,
   LaptopIcon,
   Loader2Icon,
   MailIcon,
@@ -35,6 +36,7 @@ import {
   CommandShortcut
 } from '@/components/ui/command'
 import { SITE_TOPICS, SITE_URL } from '@/lib/constants'
+import { openShortcuts } from '@/lib/keyboard-shortcuts'
 
 type SearchPost = {
   id: string
@@ -65,7 +67,8 @@ const STATIC_ITEM_FILTERS = [
   'theme dark mode',
   'theme system mode auto',
   'copy url link share article',
-  'copy rss feed link subscribe'
+  'copy rss feed link subscribe',
+  'keyboard shortcuts hotkeys help keys'
 ]
 
 type StaticVisibilityArgs = {
@@ -332,7 +335,7 @@ export const CommandMenu = ({
                   key={topic}
                   value={`topic ${topic}`}
                   onSelect={() =>
-                    runCommand(() => router.push(`/?tag=${encodeURIComponent(topic)}`))
+                    runCommand(() => router.push(`/posts?tag=${encodeURIComponent(topic)}`))
                   }
                   className='cursor-pointer'
                 >
@@ -692,6 +695,18 @@ const ActionItems = ({
           <RssIcon className='text-muted-foreground size-4 shrink-0' />
         )}
         <span>Copy RSS link</span>
+      </CommandItem>
+    )}
+
+    {matches('keyboard shortcuts hotkeys help keys') && (
+      <CommandItem
+        value='keyboard shortcuts hotkeys help keys'
+        onSelect={() => runCommand(openShortcuts)}
+        className='cursor-pointer'
+      >
+        <KeyboardIcon className='text-muted-foreground size-4 shrink-0' />
+        <span>Keyboard shortcuts</span>
+        <CommandShortcut className='text-xs'>?</CommandShortcut>
       </CommandItem>
     )}
   </>

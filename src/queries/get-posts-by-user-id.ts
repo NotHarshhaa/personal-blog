@@ -4,6 +4,8 @@ import { db } from '@/db'
 import { posts } from '@/db/schema'
 import { withPostEngagement } from '@/utils/get-seeded-view-count'
 
+import { postExtras } from './post-extras'
+
 export const getPostsByUserId = async (userId: string) => {
   const result = await db.query.posts.findMany({
     where: eq(posts.authorId, userId),
@@ -19,6 +21,7 @@ export const getPostsByUserId = async (userId: string) => {
       baselineLikes: true,
       tags: true
     },
+    extras: postExtras,
     orderBy: desc(posts.createdAt),
     with: {
       likes: {

@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import readingTime from 'reading-time'
 
+import ArticleContent from '@/components/article-content'
 import {
   AudioDispatchHero,
   AudioDispatchProvider,
@@ -12,12 +12,13 @@ import {
 } from '@/components/audio-dispatch-player'
 import BookmarkButton from '@/components/bookmark-button'
 import Controls from '@/components/controls'
-import Editor from '@/components/editor'
 import { Frame } from '@/components/frame'
 import GiscusComments from '@/components/giscus-comments'
 import HeadingAnchors from '@/components/heading-anchors'
 import NewsletterCard from '@/components/newsletter-card'
+import PostPager from '@/components/post-pager'
 import PostViews from '@/components/post-views'
+import ReaderSettings from '@/components/reader-settings'
 import ReadingProgress from '@/components/reading-progress'
 import ReadingResume from '@/components/reading-resume'
 import RelatedPosts from '@/components/related-posts'
@@ -34,6 +35,7 @@ import { getPostById } from '@/queries/get-post-by-id'
 import { getPostMetadataById } from '@/queries/get-post-metadata-by-id'
 import { cn } from '@/utils'
 import { formatPostDate } from '@/utils/format-post-date'
+import { getReadingMinutes } from '@/utils/get-reading-minutes'
 
 import LikeButton from './like-button'
 
@@ -44,7 +46,7 @@ const resolveBannerUrl = (banner: string | null | undefined, fallback: string): 
 
 const getTechnicalDepth = (minutes: number): string => {
   if (minutes <= 3) return 'Quick guide'
-  if (minutes <= 7) return 'Tutorial'
+  if (minutes <= 5) return 'Tutorial'
   return 'Deep dive'
 }
 
@@ -131,12 +133,10 @@ const PostPage = async (props: PostPageProps) => {
     format: 'YYYY-MM-DD'
   })
 
-  const readStats = readingTime(content ?? '')
-  const minutes = Math.ceil(readStats.minutes)
-  const technicalDepth = getTechnicalDepth(minutes)
-
   const strippedContent = content ? content.replaceAll(/<[^>]*>?/g, ' ') : ''
   const wordCount = strippedContent.split(/\s+/).filter(Boolean).length
+  const minutes = getReadingMinutes(wordCount)
+  const technicalDepth = getTechnicalDepth(minutes)
 
   const bannerImageUrl = resolveBannerUrl(
     banner,
@@ -238,12 +238,15 @@ const PostPage = async (props: PostPageProps) => {
                 </Link>
                 <div className='text-muted-foreground flex flex-wrap items-center gap-x-3 text-sm'>
                   <time dateTime={dateTime}>{formatPostDate(createdAt, { relative: true })}</time>
-                  <span>{readStats.text}</span>
+                  <span>{minutes} min read</span>
                   <PostViews postId={id} initialViews={views} />
                 </div>
               </div>
             </div>
-            <Controls id={id} user={user} authorId={author.id} postTitle={title} />
+            <div className='flex shrink-0 items-center'>
+              <ReaderSettings />
+              <Controls id={id} user={user} authorId={author.id} postTitle={title} />
+            </div>
           </div>
 
           <ul className='mt-5 flex flex-wrap gap-1.5' aria-label='Article topics'>
@@ -254,7 +257,7 @@ const PostPage = async (props: PostPageProps) => {
             </li>
             {tags.map((tag) => (
               <li key={tag}>
-                <Link href={`/?tag=${encodeURIComponent(tag)}`} className={tagLinkClass}>
+                <Link href={`/posts?tag=${encodeURIComponent(tag)}`} className={tagLinkClass}>
                   {tag}
                 </Link>
               </li>
@@ -289,8 +292,8 @@ const PostPage = async (props: PostPageProps) => {
           <div className='mt-8 lg:grid lg:grid-cols-[minmax(0,48rem)_15rem] lg:items-start lg:justify-between lg:gap-12'>
             <div className='min-w-0'>
               <RunbookVariablesBar />
-              <div className='prose w-full max-w-none min-w-0'>
-                <Editor options={{ content, editable: false }} />
+              <div className='article-body prose w-full max-w-none min-w-0'>
+                <ArticleContent content={content ?? ''} />
               </div>
 
               <div className='border-border mt-12 flex flex-wrap items-center justify-between gap-4 border-t pt-6'>
@@ -350,13 +353,14 @@ const PostPage = async (props: PostPageProps) => {
                 </Link>
               </Frame>
             </div>
-            <TableOfContents content={content ?? ''} />
+            <TableOfContents content={content ?? ''} minutes={minutes} />
           </div>
         </RunbookProvider>
       </article>
 
       <div className='mt-14 space-y-12 sm:space-y-14'>
-        <RelatedPosts currentPostId={id} currentPostTags={tags} />
+        <PostPager currentPostId={id} />
+        <RelatedPosts currentPostId={id} currentPostTitle={title} currentPostTags={tags} />
         <NewsletterCard />
         <GiscusComments postId={id} postTitle={title} />
       </div>

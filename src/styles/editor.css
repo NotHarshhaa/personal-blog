@@ -25,6 +25,10 @@
 .ProseMirror {
   overflow-wrap: break-word;
   min-width: 0;
+  /* Tiptap adds these itself, but only once an editor is running */
+  white-space: break-spaces;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0;
 }
 
 .prose .table-wrapper,

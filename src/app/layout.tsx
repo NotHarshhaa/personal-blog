@@ -75,7 +75,8 @@ export const metadata: Metadata = {
     ]
   },
   alternates: {
-    canonical: SITE_URL,
+    // Relative to the page being viewed, so each page is its own canonical URL
+    canonical: './',
     types: {
       'application/rss+xml': [
         { url: '/feed.xml', title: `${SITE_TITLE} RSS Feed` },

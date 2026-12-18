@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import NewsletterCard from '@/components/newsletter-card'
+import { openShortcuts } from '@/lib/keyboard-shortcuts'
 
 const PAGES = [
   { href: '/posts', label: 'All articles' },
@@ -101,6 +102,13 @@ const Footer = () => {
         >
           RSS
         </a>
+        <button
+          type='button'
+          onClick={openShortcuts}
+          className='hover:text-foreground hidden min-h-9 cursor-pointer items-center hover:underline lg:inline-flex'
+        >
+          Keyboard shortcuts
+        </button>
         <button
           type='button'
           onClick={scrollToTop}

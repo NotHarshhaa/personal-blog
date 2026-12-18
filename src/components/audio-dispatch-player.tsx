@@ -298,7 +298,7 @@ const waitForVoices = (synth: SpeechSynthesis): Promise<SpeechSynthesisVoice[]> 
 
 export function AudioDispatchProvider(props: Readonly<AudioDispatchProviderProps>) {
   const { title, description, content, minutes, audioUrl, children } = props
-  const isDeepDive = minutes >= 7
+  const isDeepDive = minutes >= 5
 
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)

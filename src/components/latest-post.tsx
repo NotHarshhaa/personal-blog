@@ -5,6 +5,7 @@ import TopicIcon from '@/components/topic-icon'
 import { getTopic, TOPIC_LABELS } from '@/lib/topics'
 import { getPosts } from '@/queries/get-posts'
 import { formatPostDate } from '@/utils/format-post-date'
+import { getReadingMinutes } from '@/utils/get-reading-minutes'
 
 /** The newest article, shown beside the title on the home page. */
 const LatestPost = async () => {
@@ -32,7 +33,8 @@ const LatestPost = async () => {
               {TOPIC_LABELS[topic]} ·{' '}
               <time dateTime={post.createdAt.toISOString()}>
                 {formatPostDate(post.createdAt, { relative: true })}
-              </time>
+              </time>{' '}
+              · {getReadingMinutes(post.wordCount)} min read
             </span>
           </span>
         </span>

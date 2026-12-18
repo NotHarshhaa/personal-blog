@@ -10,7 +10,7 @@ import {
   LayersIcon,
   TerminalIcon
 } from 'lucide-react'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { toast } from 'sonner'
 
 import { DiagramNodeView } from '@/components/editor/diagram-node-view'
@@ -37,8 +37,13 @@ const LANGUAGES = [
   { label: 'Markdown', value: 'markdown' }
 ]
 
-export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
-  const { node, updateAttributes, editor } = props
+type CodeBlockNodeViewProps = ReactNodeViewProps & {
+  /** The highlighted code, when an article renders it without an editor */
+  children?: ReactNode
+}
+
+export const CodeBlockNodeView = (props: CodeBlockNodeViewProps) => {
+  const { node, updateAttributes, editor, children } = props
   const [copied, setCopied] = useState(false)
   const [showLineNumbers, setShowLineNumbers] = useState(node.attrs.showLineNumbers !== false)
 
@@ -244,7 +249,9 @@ export const CodeBlockNodeView = (props: ReactNodeViewProps) => {
           <NodeViewContent
             as='code'
             className={cn(`language-${currentLanguage}`, 'break-normal whitespace-pre')}
-          />
+          >
+            {children}
+          </NodeViewContent>
         </pre>
       </div>
     </NodeViewWrapper>

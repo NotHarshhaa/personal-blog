@@ -1,42 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useArticleProgress } from '@/hooks/use-article-progress'
 
 export const ReadingProgress = () => {
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    let animationFrameId: number
-
-    const updateProgress = () => {
-      const { scrollY } = globalThis
-      const { scrollHeight, clientHeight } = document.documentElement
-      const totalScrollable = scrollHeight - clientHeight
-
-      if (totalScrollable <= 0) {
-        setProgress(0)
-        return
-      }
-
-      const currentProgress = Math.min(100, Math.max(0, (scrollY / totalScrollable) * 100))
-      setProgress(currentProgress)
-    }
-
-    const onScroll = () => {
-      cancelAnimationFrame(animationFrameId)
-      animationFrameId = requestAnimationFrame(updateProgress)
-    }
-
-    globalThis.addEventListener('scroll', onScroll, { passive: true })
-    globalThis.addEventListener('resize', onScroll, { passive: true })
-    updateProgress()
-
-    return () => {
-      cancelAnimationFrame(animationFrameId)
-      globalThis.removeEventListener('scroll', onScroll)
-      globalThis.removeEventListener('resize', onScroll)
-    }
-  }, [])
+  const progress = useArticleProgress() * 100
 
   return (
     <div

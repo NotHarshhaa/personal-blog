@@ -189,3 +189,24 @@
     }
   }
 }
+
+/* Reader settings, chosen from the menu at the top of an article */
+[data-reader-size='small'] .article-body .prose {
+  font-size: 0.9375rem;
+}
+
+[data-reader-size='large'] .article-body .prose {
+  font-size: 1.1875rem;
+}
+
+[data-reader-size='largest'] .article-body .prose {
+  font-size: 1.3125rem;
+}
+
+[data-reader-font='serif'] .article-body .prose {
+  font-family: Charter, Georgia, Cambria, serif;
+}
+
+[data-reader-spacing='relaxed'] .article-body .prose {
+  line-height: 2;
+}

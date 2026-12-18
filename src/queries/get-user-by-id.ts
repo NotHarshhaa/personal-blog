@@ -4,6 +4,8 @@ import { db } from '@/db'
 import { posts, users } from '@/db/schema'
 import { withPostEngagement } from '@/utils/get-seeded-view-count'
 
+import { postExtras } from './post-extras'
+
 export const getUserById = async (id: string) => {
   const result = await db.query.users.findFirst({
     where: eq(users.id, id),
@@ -15,7 +17,7 @@ export const getUserById = async (id: string) => {
       github: true,
       twitter: true,
       linkedin: true,
-      createdAt: true,
+      createdAt: true
     },
     with: {
       posts: {
@@ -29,8 +31,10 @@ export const getUserById = async (id: string) => {
           createdAt: true,
           views: true,
           baselineViews: true,
-          baselineLikes: true
+          baselineLikes: true,
+          tags: true
         },
+        extras: postExtras,
         orderBy: desc(posts.createdAt),
         with: {
           likes: {

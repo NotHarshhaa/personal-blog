@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 
+import ContinueReading from '@/components/continue-reading'
 import DispatchTerminal from '@/components/dispatch-terminal'
 import GithubActivity from '@/components/github-activity'
 import HomeHero from '@/components/home-hero'
@@ -15,6 +16,10 @@ const HomePage = () => {
   return (
     <div className='space-y-16 sm:space-y-24'>
       <HomeHero />
+
+      <Suspense fallback={null}>
+        <ContinueReading />
+      </Suspense>
 
       <div className='grid min-w-0 gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start'>
         <section aria-label='Articles' id='archive' className='min-w-0 scroll-mt-24'>

@@ -89,11 +89,13 @@ export const MathNodeView = (props: ReactNodeViewProps) => {
       </form>
     )
   } else if (isBlock) {
+    // Block formulas live inside a paragraph. The HTML parser closes a <p> at
+    // a <div>, so server-rendered articles need spans here.
     mathContent = (
-      <div className='relative w-full max-w-full'>
+      <span className='relative block w-full max-w-full'>
         {/* Header bar with Edit button in edit mode */}
         {editor.isEditable && (
-          <div className='border-border text-muted-foreground flex items-center justify-between border-b px-3 py-1 text-sm'>
+          <span className='border-border text-muted-foreground flex items-center justify-between border-b px-3 py-1 text-sm'>
             <span>Formula</span>
             <button
               type='button'
@@ -104,20 +106,20 @@ export const MathNodeView = (props: ReactNodeViewProps) => {
               <Edit2Icon className='size-3' />
               <span>Edit</span>
             </button>
-          </div>
+          </span>
         )}
 
         {/* Horizontally scrollable formula content area */}
-        <div
-          className='w-full max-w-full touch-pan-x overflow-x-auto overflow-y-hidden px-4 py-2.5 text-center focus:outline-hidden'
+        <span
+          className='block w-full max-w-full touch-pan-x overflow-x-auto overflow-y-hidden px-4 py-2.5 text-center focus:outline-hidden'
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
-          <div
+          <span
             dangerouslySetInnerHTML={{ __html: renderedHtml }}
             className='tiptap-katex-render inline-block min-w-full text-center'
           />
-        </div>
-      </div>
+        </span>
+      </span>
     )
   } else {
     mathContent = (
@@ -146,7 +148,7 @@ export const MathNodeView = (props: ReactNodeViewProps) => {
 
   return (
     <NodeViewWrapper
-      as={isBlock ? 'div' : 'span'}
+      as='span'
       contentEditable={false}
       className={cn(
         'group/math not-prose relative max-w-full min-w-0 transition-all select-none',

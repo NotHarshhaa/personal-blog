@@ -4,6 +4,8 @@ import { db } from '@/db'
 import { likes, posts } from '@/db/schema'
 import { withPostEngagement } from '@/utils/get-seeded-view-count'
 
+import { postExtras } from './post-extras'
+
 export const getPostsLikedByUserId = async (userId: string) => {
   const likedPostIds = db
     .select({ postId: likes.postId })
@@ -28,6 +30,7 @@ export const getPostsLikedByUserId = async (userId: string) => {
       baselineLikes: true,
       tags: true
     },
+    extras: postExtras,
     orderBy: desc(posts.createdAt),
     with: {
       likes: {

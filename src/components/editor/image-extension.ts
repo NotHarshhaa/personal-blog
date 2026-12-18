@@ -1,13 +1,6 @@
 import { Image as BaseImage } from '@tiptap/extension-image'
-import { ReactNodeViewRenderer } from '@tiptap/react'
-
-import { ImageNodeView } from './image-node-view'
 
 export const CustomImage = BaseImage.extend({
-  addNodeView() {
-    return ReactNodeViewRenderer(ImageNodeView)
-  },
-
   parseHTML() {
     return [
       {

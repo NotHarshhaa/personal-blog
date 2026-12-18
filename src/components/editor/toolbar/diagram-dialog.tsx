@@ -5,7 +5,7 @@ import type { Editor } from '@tiptap/react'
 import { CheckIcon, LayersIcon } from 'lucide-react'
 import { useState } from 'react'
 
-import { DEFAULT_DIAGRAM_TEMPLATE } from '@/components/editor/diagram-node-view'
+import { DEFAULT_DIAGRAM_TEMPLATE } from '@/components/editor/diagram-template'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
